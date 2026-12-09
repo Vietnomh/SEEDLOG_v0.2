@@ -182,6 +182,41 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
 .chartbars{display:flex;align-items:flex-end;gap:8px;height:112px;padding:10px 3px 0}.chartcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px;min-width:0}.chartcol i{display:block;width:100%;max-width:30px;background:linear-gradient(180deg,#46d6ff,#1269ad);border-radius:6px 6px 2px 2px;min-height:3px}.chartcol small{font-size:8px;color:var(--muted)}
 .muted{color:var(--muted)}.tiny{font-size:10px}.divider{height:1px;background:#1c3b58;margin:13px 0}
 .installhint{border:1px solid #245d83;background:#0a2844;border-radius:14px;padding:12px;font-size:11px;color:#bfe4f8;line-height:1.5}
+.onboard-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+.onboard-step{min-height:44px;border:1px solid #1d4466;background:#07172a;color:var(--muted);border-radius:11px;padding:7px 8px;font-size:10px;font-weight:800;letter-spacing:.03em;display:flex;align-items:center;justify-content:center;gap:5px;text-align:center}
+.onboard-step.active{border-color:var(--cyan);background:linear-gradient(135deg,#0f3f69,#09213a);color:#ffffff;box-shadow:inset 0 0 0 1px #39c8ff44}
+.onboard-step.done{border-color:#29d18766;background:#0c2d27;color:#8ff3c6}
+.onboard-hero{padding:14px;border-radius:15px;border:1px solid #1d5782;background:linear-gradient(135deg,#0b2d4d,#07162a);margin-bottom:12px}
+.onboard-hero h3{font-family:'Orbitron','Exo 2',sans-serif;font-size:14px;font-style:italic;margin:4px 0 6px;color:#fff}
+.onboard-hero p{margin:0;font-size:11.5px;line-height:1.5;color:#b8d1ea}
+.choice-grid{display:grid;gap:9px;margin-top:10px}
+.choice-card{min-height:62px;width:100%;text-align:left;padding:12px 13px;border-radius:14px;border:1px solid #214563;background:#071629;display:flex;align-items:flex-start;gap:11px;transition:border-color .15s,background .15s}
+.choice-card.active{border-color:var(--cyan);background:linear-gradient(135deg,#0d3659,#081c33);box-shadow:0 0 0 1px #39c8ff44}
+.choice-ico{width:36px;height:36px;flex:none;border-radius:10px;display:grid;place-items:center;background:#0e2c49;border:1px solid #265c87;font-size:17px}
+.choice-card.active .choice-ico{background:#124a76;border-color:#39c8ff}
+.choice-body{min-width:0;flex:1}
+.choice-body b{display:block;font-size:12.5px;color:#f2f7ff}
+.choice-body small{display:block;font-size:10.5px;line-height:1.4;color:#9bb7d3;margin-top:3px}
+.seg-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.seg-btn{min-height:44px;border-radius:11px;border:1px solid #214563;background:#061427;color:#a7c2dc;font-weight:800;font-size:12px;transition:border-color .15s,background .15s}
+.seg-btn.active{border-color:var(--cyan);background:#0e3859;color:var(--cyan);box-shadow:inset 0 0 0 1px #39c8ff44}
+.onboard-summary{display:grid;gap:8px;padding:12px 14px;border-radius:14px;border:1px solid #1e4b70;background:#071629;margin-bottom:12px}
+.onboard-summary .metricline{margin:0}
+.rank-card{padding:13px 14px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#0b2038,#081629);display:grid;gap:9px;cursor:pointer;transition:border-color .15s,transform .12s}
+.rank-card.is-self{border-color:#29a8df;background:linear-gradient(145deg,#0d2b49,#08192e);box-shadow:0 0 0 1px #39c8ff22}
+.rank-top{display:flex;align-items:center;gap:10px}
+.rank-badge{font-family:'Orbitron','Exo 2',sans-serif;width:36px;height:36px;flex:none;border-radius:11px;display:grid;place-items:center;font-size:13px;font-weight:900;border:1px solid #285d87;background:#091f36;color:#d8efff}
+.rank-badge.r1{border-color:#ffc86b88;background:#33260e;color:#ffd982}
+.rank-badge.r2{border-color:#cbd5e188;background:#1d2b3e;color:#e2e8f0}
+.rank-badge.r3{border-color:#e08c5588;background:#2c1d17;color:#f3b083}
+.role-tag{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;font-size:8.5px;font-weight:800;letter-spacing:.05em;border:1px solid #2b6893;background:#0c2d4a;color:#9de3ff}
+.role-tag.self{border-color:#29d18788;background:#0e382a;color:#7ef5be}
+.h2h-row{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #15314d;font-size:11.5px}
+.h2h-row:last-child{border-bottom:0;padding-bottom:0}
+.h2h-val{font-family:'Orbitron','Exo 2',sans-serif;font-weight:800;font-size:13px}
+.h2h-lbl{font-size:9.5px;color:var(--muted);text-align:center;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.seg-row.cols4{grid-template-columns:repeat(4,1fr)}
+.codebox{width:100%;background:#051122;border:1px solid #214a6d;border-radius:11px;padding:10px 12px;color:#bde6ff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;line-height:1.45;word-break:break-all;max-height:94px;overflow:auto}
 @media(min-width:600px){.app{padding-top:8px}.stats{grid-template-columns:repeat(4,1fr)}.modalback{align-items:center}.modal{border-radius:22px}.hero{padding:24px}.hero-wr{font-size:50px}}
 </style>
 </head>
@@ -194,12 +229,14 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
 
 <section class="page active" id="page-home">
  <div class="hero">
-  <div class="herohead"><div><div class="eyebrow">GLOBAL PERFORMANCE / ALL TIME</div><h1>Tu historial de combate</h1><p id="heroRecord">59 partidas históricas importadas</p></div><div class="hero-wr" id="heroWr">—<small>%</small></div></div>
+  <div class="herohead"><div><div class="eyebrow" id="heroEyebrow">GLOBAL PERFORMANCE / ALL TIME</div><h1>Tu historial de combate</h1><p id="heroRecord">59 partidas históricas importadas</p></div><div class="hero-wr" id="heroWr">—<small>%</small></div></div>
   <div class="hero-foot"><span class="pill" id="heroWins">35 VICTORIAS</span><span class="pill" id="heroLosses">24 DERROTAS</span><span class="pill" id="heroTotal">59 MATCHES</span></div>
   <div class="hero-decks" id="heroDecks"></div>
  </div>
- <div class="actions single">
-  <button class="actiontile greenbox" onclick="openTournament()"><span class="actionicon">🏆</span><span><b>Nuevo torneo</b><small>Rondas, récord y posición</small></span></button>
+ <div class="actions">
+  <button class="actiontile greenbox" style="grid-column:1 / -1" onclick="openTournament()"><span class="actionicon">🏆</span><span><b>Nuevo torneo</b><small>Rondas, récord y posición</small></span></button>
+  <button class="actiontile" onclick="openShareCommunityModal()"><span class="actionicon">📤</span><span><b>Compartir datos</b><small>Enlace para tu amigo</small></span></button>
+  <button class="actiontile pink" onclick="go('community')"><span class="actionicon">👥</span><span><b>Comunidad</b><small id="homeCommSub">Ranking y meta grupal</small></span></button>
  </div>
  <div class="stats">
   <div class="stat"><small>VICTORIAS</small><strong class="green" id="statWins">35</strong><em>Partidas ganadas</em></div>
@@ -216,13 +253,24 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
 </section>
 
 <section class="page" id="page-matchups">
- <div class="toolbar"><div><h1>Matchups</h1><p>Detecta fortalezas y puntos débiles</p></div></div>
- <div class="sectionhead" style="margin-top:4px"><h2>Radar por Arquetipo</h2><span class="sub">Top 5 rivales (pentágono)</span></div>
- <div class="card" id="matchupRadarCard" style="margin-bottom:14px"></div>
- <div class="card" style="margin-bottom:12px"><div class="eyebrow">MOST PLAYED MATCHUPS</div><div class="tiny muted" style="margin-top:5px">Ordenados por cantidad de partidas. Los porcentajes con pocas partidas son orientativos.</div></div>
- <div class="list" id="matchupList"></div>
- <div class="sectionhead"><h2>Color breakdown</h2><span class="sub">Rival</span></div>
- <div class="list" id="colorList"></div>
+ <div class="toolbar"><div><h1>Matchups</h1><p>Radar rival y catálogo de arquetipos</p></div><button class="primary" id="btnNewArchetype" style="display:none" onclick="openArchetype()">＋ Añadir</button></div>
+ <div class="subtabs">
+  <button type="button" class="subtab active" data-subtab="matchups" onclick="setMatchupsSubtab('matchups')">Matchups</button>
+  <button type="button" class="subtab" data-subtab="archetypes" onclick="setMatchupsSubtab('archetypes')">Arquetipos (<span id="tabArchCount">14</span>)</button>
+ </div>
+ <div class="subpanel active" id="matchupsPanel-matchups">
+  <div class="sectionhead" style="margin-top:4px"><h2>Radar por Arquetipo</h2><span class="sub">Top 5 rivales (pentágono)</span></div>
+  <div class="card" id="matchupRadarCard" style="margin-bottom:14px"></div>
+  <div class="card" style="margin-bottom:12px"><div class="eyebrow">MOST PLAYED MATCHUPS</div><div class="tiny muted" style="margin-top:5px">Ordenados por cantidad de partidas. Los porcentajes con pocas partidas son orientativos.</div></div>
+  <div class="list" id="matchupList"></div>
+  <div class="sectionhead"><h2>Color breakdown</h2><span class="sub">Rival</span></div>
+  <div class="list" id="colorList"></div>
+ </div>
+ <div class="subpanel" id="matchupsPanel-archetypes">
+  <div class="installhint" style="margin-bottom:12px">Esta sección organiza arquetipos, colores y tipologías. No es un deck builder y no contiene construcción de listas.</div>
+  <div class="sectionhead" style="margin-top:4px"><h2>Opponent database</h2></div>
+  <div class="list" id="archetypeList"></div>
+ </div>
 </section>
 
 <section class="page" id="page-events">
@@ -250,11 +298,29 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
  </div>
 </section>
 
-<section class="page" id="page-archetypes">
- <div class="toolbar"><div><h1>Archetypes</h1><p>Catálogo de arquetipos y colores</p></div><button class="primary" onclick="openArchetype()">＋ Añadir</button></div>
- <div class="installhint">Esta sección organiza arquetipos y colores. No es un deck builder y no contiene construcción de listas.</div>
- <div class="sectionhead"><h2>Opponent database</h2></div>
- <div class="list" id="archetypeList"></div>
+<section class="page" id="page-community">
+ <div class="toolbar"><div><h1>Comunidad</h1><p>Ranking, amigos y meta competitivo compartido</p></div><div style="display:flex;gap:7px"><button class="secondary" onclick="openImportCommunityModal()">📥 Amigo</button><button class="primary" onclick="openShareCommunityModal()">📤 Compartir</button></div></div>
+ <div class="subtabs">
+  <button type="button" class="subtab active" data-subtab="ranking" onclick="setCommunitySubtab('ranking')">Ranking (<span id="tabCommCount">1</span>)</button>
+  <button type="button" class="subtab" data-subtab="meta" onclick="setCommunitySubtab('meta')">Meta y Actividad</button>
+ </div>
+ <div class="subpanel active" id="communityPanel-ranking">
+  <div class="card" id="myShareCard" style="margin-bottom:12px"></div>
+  <div class="field" style="margin-top:0">
+   <label>Ordenar ranking por</label>
+   <div class="seg-row cols4" id="commSortGroup">
+    <button type="button" class="seg-btn active" data-sort="wr" onclick="setCommunitySort('wr')">Win Rate</button>
+    <button type="button" class="seg-btn" data-sort="wins" onclick="setCommunitySort('wins')">Victorias</button>
+    <button type="button" class="seg-btn" data-sort="podiums" onclick="setCommunitySort('podiums')">Podios</button>
+    <button type="button" class="seg-btn" data-sort="matches" onclick="setCommunitySort('matches')">Partidas</button>
+   </div>
+  </div>
+  <div class="sectionhead"><h2>Tabla competitiva</h2><span class="sub" id="commRankSub">Toca un piloto para comparar</span></div>
+  <div class="list" id="communityLeaderboard"></div>
+ </div>
+ <div class="subpanel" id="communityPanel-meta">
+  <div id="communityMetaContent"></div>
+ </div>
 </section>
 
 <section class="page" id="page-stats">
@@ -270,7 +336,11 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
   <div class="actions"><button class="primary" onclick="exportBackup()">Exportar backup</button><button class="secondary" onclick="document.getElementById('importBackup').click()">Importar backup</button></div>
   <input id="importBackup" class="hidden" type="file" accept="application/json,.json">
   <div class="divider"></div>
-  <div class="metricline"><span>Versión</span><b>0.3 · Tournament Flow</b></div>
+  <div class="eyebrow">PERFIL Y PRIMERA EJECUCIÓN</div>
+  <div id="settingsProfileSummary" style="margin:6px 0 10px"></div>
+  <button type="button" class="secondary" style="width:100%" onclick="openFirstRun(true)">✦ Configurar perfil / Primera ejecución</button>
+  <div class="divider"></div>
+  <div class="metricline"><span>Versión</span><b>0.4 · First-Run Setup</b></div>
   <div class="metricline"><span>Partidas registradas</span><b id="settingsMatches">59</b></div>
   <div class="metricline"><span>Arquetipos registrados</span><b id="settingsArchetypes">14</b></div>
   <div class="metricline"><span>Almacenamiento</span><b>Local / Safari</b></div>
@@ -296,9 +366,9 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
 <nav class="bottomnav"><div class="navinner">
  <button class="navbtn active" data-page="home" onclick="go('home')"><span class="ico">⌂</span>Inicio</button>
  <button class="navbtn" data-page="events" onclick="go('events')"><span class="ico">♜</span>Torneos</button>
- <button class="navbtn" data-page="stats" onclick="go('stats')"><span class="ico">◔</span>Stats</button>
+ <button class="navbtn" data-page="community" onclick="go('community')"><span class="ico">👥</span>Comunidad</button>
  <button class="navbtn" data-page="matchups" onclick="go('matchups')"><span class="ico">⌁</span>Matchups</button>
- <button class="navbtn" data-page="archetypes" onclick="go('archetypes')"><span class="ico">◈</span>Archetypes</button>
+ <button class="navbtn" data-page="stats" onclick="go('stats')"><span class="ico">◔</span>Stats</button>
 </div></nav>
 </div>
 
@@ -380,6 +450,121 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
 <form id="archetypeForm"><div class="field"><label>Nombre</label><input class="input" name="name" placeholder="Ej. Sazabi Qubeley" required></div><div class="formgrid"><div class="field"><label>Color</label><input class="input" name="color" placeholder="RW / UG / UP"></div><div class="field"><label>Tipología</label><select class="select" name="type"><option value="">Sin especificar</option><option value="Aggro">Aggro</option><option value="Aggro/Midrange">Aggro/Midrange</option><option value="Midrange">Midrange</option><option value="Midrange/Combo">Midrange/Combo</option><option value="Midrange/Control">Midrange/Control</option><option value="Control">Control</option><option value="Control/Combo">Control/Combo</option><option value="Combo">Combo</option></select></div></div><div class="field"><label>Notas</label><textarea class="textarea" name="notes" rows="2"></textarea></div><div class="modalfoot"><button type="button" class="secondary" onclick="closeModal('archetypeModal')">Cancelar</button><button class="primary" type="submit">Guardar</button></div></form>
 </div></div>
 
+<!-- First Run / Onboarding modal -->
+<div class="modalback" id="firstRunModal"><div class="modal"><div class="modalhead"><h2 id="firstRunTitle">Primera ejecución · SEEDLOG</h2><button type="button" class="close" onclick="skipFirstRun()" aria-label="Omitir">×</button></div>
+ <div class="onboard-steps" id="firstRunSteps">
+  <button type="button" class="onboard-step active" data-step="1" onclick="setFirstRunStep(1)">1. Inicio</button>
+  <button type="button" class="onboard-step" data-step="2" onclick="setFirstRunStep(2)">2. Perfil</button>
+  <button type="button" class="onboard-step" data-step="3" onclick="setFirstRunStep(3)">3. Despegue</button>
+ </div>
+
+ <div id="firstRunStep1">
+  <div class="onboard-hero">
+   <div class="eyebrow">CONFIGURACIÓN INICIAL</div>
+   <h3>Prepara tu bitácora de Gundam TCG</h3>
+   <p>Todo se guarda localmente en tu dispositivo. Elige cómo quieres iniciar tu base de datos antes de comenzar.</p>
+  </div>
+  <div class="field" style="margin-bottom:6px"><label>Modo de inicio</label></div>
+  <div class="choice-grid" id="firstRunModeChoices"></div>
+  <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+   <button type="button" class="secondary" style="padding:8px 11px;font-size:11px" onclick="document.getElementById('importBackup').click()">📥 Importar backup (.json)</button>
+   <button type="button" class="secondary" style="padding:8px 11px;font-size:11px" onclick="skipFirstRun()">Omitir asistente</button>
+  </div>
+  <div class="modalfoot">
+   <button type="button" class="primary" onclick="setFirstRunStep(2)">Continuar →</button>
+  </div>
+ </div>
+
+ <div id="firstRunStep2" class="hidden">
+  <div class="field"><label>Piloto / Alias (opcional)</label><input class="input" id="firstRunPlayerInput" placeholder="Ej. vietnom" maxlength="28"></div>
+  <div class="field">
+   <label>Tu mazo principal</label>
+   <select class="select" id="firstRunDeckSelect" onchange="onFirstRunDeckChange()"></select>
+  </div>
+  <div class="field hidden" id="firstRunDeckCustomWrap"><label>Nombre de tu mazo</label><input class="input" id="firstRunDeckCustom" placeholder="Ej. Sazabi Qubeley"></div>
+  <div class="field">
+   <label>Tienda habitual</label>
+   <select class="select" id="firstRunStoreSelect" onchange="onStoreSelectChange('firstRun')"></select>
+  </div>
+  <div class="field hidden" id="firstRunStoreCustomWrap"><label>Otra tienda</label><input class="input" id="firstRunStoreCustom" placeholder="Ej. FENIX"></div>
+  <div class="field">
+   <label>Formato habitual</label>
+   <div class="seg-row" id="firstRunFormatGroup">
+    <button type="button" class="seg-btn active" data-fmt="BO1" onclick="pickFirstRunFormat('BO1')">BO1</button>
+    <button type="button" class="seg-btn" data-fmt="BO3" onclick="pickFirstRunFormat('BO3')">BO3</button>
+    <button type="button" class="seg-btn" data-fmt="BO5" onclick="pickFirstRunFormat('BO5')">BO5</button>
+   </div>
+  </div>
+  <div class="modalfoot">
+   <button type="button" class="secondary" onclick="setFirstRunStep(1)">← Atrás</button>
+   <button type="button" class="primary" onclick="setFirstRunStep(3)">Revisar resumen →</button>
+  </div>
+ </div>
+
+ <div id="firstRunStep3" class="hidden">
+  <div class="onboard-hero" style="margin-bottom:10px">
+   <div class="eyebrow">TODO LISTO PARA COMPETIR</div>
+   <h3>Tu configuración inicial</h3>
+   <p>Estos valores se aplicarán automáticamente al iniciar torneos y partidas. Podrás cambiarlos cuando quieras en Ajustes.</p>
+  </div>
+  <div class="onboard-summary" id="firstRunSummary"></div>
+  <div class="installhint" style="margin-bottom:6px"><b>Flujo rápido en torneo:</b> pulsa <b>Nuevo torneo</b> → agrega <b>Ronda 1, 2, 3…</b> en vivo → finaliza indicando tu puesto y cantidad de jugadores.</div>
+  <div class="modalfoot" style="flex-wrap:wrap">
+   <button type="button" class="secondary" onclick="setFirstRunStep(2)">← Atrás</button>
+   <button type="button" class="secondary" onclick="finishFirstRun(false)">Ir al Inicio</button>
+   <button type="button" class="primary" style="background:linear-gradient(135deg,#138a62,#0c4f3b);border-color:#29d187" onclick="finishFirstRun(true)">🏆 Crear primer torneo</button>
+  </div>
+ </div>
+</div></div>
+
+<!-- Share Community Snapshot modal -->
+<div class="modalback" id="shareCommunityModal"><div class="modal"><div class="modalhead"><h2>Compartir con amigo</h2><button type="button" class="close" onclick="closeModal('shareCommunityModal')">×</button></div>
+ <div class="field"><label>Tu nombre / alias público</label><input class="input" id="shareAliasInput" placeholder="Ej. vietnom" maxlength="28" oninput="refreshShareModalPreview()"></div>
+ <div class="onboard-summary" id="shareSnapshotPreview"></div>
+ <div class="actions">
+  <button type="button" class="primary" onclick="shareSnapshotNative()">📤 Enviar enlace</button>
+  <button type="button" class="secondary" onclick="copyShareLink()">🔗 Copiar enlace</button>
+ </div>
+ <div class="field" style="margin-top:12px">
+  <label>Código de comunidad (para pegar dentro de la app)</label>
+  <div class="codebox" id="shareCodePreview">Generando código…</div>
+ </div>
+ <div class="actions">
+  <button type="button" class="secondary" onclick="copyShareCode()">🔑 Copiar código</button>
+  <button type="button" class="secondary" onclick="downloadShareJson()">⬇ Snapshot (.json)</button>
+ </div>
+ <div class="divider"></div>
+ <div class="installhint"><b>¿Tu amigo aún no tiene la app?</b> Envíale el enlace limpio para que empiece desde cero y luego te mande su código.<div style="margin-top:8px"><button type="button" class="secondary" style="width:100%" onclick="inviteFriendCleanLink()">👋 Copiar invitación limpia</button></div></div>
+ <div class="modalfoot"><button type="button" class="secondary" onclick="closeModal('shareCommunityModal')">Cerrar</button></div>
+</div></div>
+
+<!-- Import Community Friend modal -->
+<div class="modalback" id="importCommunityModal"><div class="modal"><div class="modalhead"><h2>Agregar o actualizar amigo</h2><button type="button" class="close" onclick="closeModal('importCommunityModal')">×</button></div>
+ <div class="installhint" style="margin-bottom:12px">Pega el enlace o código <b>SEEDLOG1</b> que compartió tu amigo, o importa su archivo snapshot <b>.json</b>.</div>
+ <div class="field"><label>Enlace o código compartido</label><textarea class="textarea" id="importCommunityInput" rows="4" placeholder="Pega aquí https://...#seedshare=... o SEEDLOG1Z:..."></textarea></div>
+ <div class="actions">
+  <button type="button" class="secondary" onclick="document.getElementById('importCommunityFile').click()">📂 Subir .json</button>
+  <button type="button" class="primary" onclick="parsePastedCommunityToken()">Vista previa →</button>
+ </div>
+ <input id="importCommunityFile" class="hidden" type="file" accept="application/json,.json">
+ <div class="modalfoot"><button type="button" class="secondary" onclick="closeModal('importCommunityModal')">Cancelar</button></div>
+</div></div>
+
+<!-- Community Import Preview modal -->
+<div class="modalback" id="communityImportPreviewModal"><div class="modal"><div class="modalhead"><h2 id="commPreviewTitle">Snapshot recibido</h2><button type="button" class="close" onclick="closeModal('communityImportPreviewModal')">×</button></div>
+ <div id="commPreviewBody"></div>
+ <div class="modalfoot">
+  <button type="button" class="secondary" onclick="closeModal('communityImportPreviewModal')">Cancelar</button>
+  <button type="button" class="primary" style="background:linear-gradient(135deg,#138a62,#0c4f3b);border-color:#29d187" onclick="confirmImportCommunityMember()">✓ Guardar en Comunidad</button>
+ </div>
+</div></div>
+
+<!-- Community Member Detail & Comparison modal -->
+<div class="modalback" id="communityMemberModal"><div class="modal"><div class="modalhead"><h2 id="commMemberTitle">Detalle de piloto</h2><button type="button" class="close" onclick="closeModal('communityMemberModal')">×</button></div>
+ <div id="commMemberBody"></div>
+ <div class="modalfoot" id="commMemberFoot"></div>
+</div></div>
+
 <div class="toast" id="toast"></div>
 <script>
 const STORAGE_KEY='seedlog.v2';
@@ -458,6 +643,8 @@ function linkHistoricTournaments(d){
    if(!a.type&&ARCHETYPE_TYPE_DEFAULTS[up])a.type=ARCHETYPE_TYPE_DEFAULTS[up];
   });
  }
+ d.profile=normalizeProfile(d.profile);
+ d.community=normalizeCommunity(d.community);
  d.migratedHistoricTournaments=true;
  d.migratedHistoricSazabi=true;
  d.migratedHistoricBo3=true;
@@ -466,6 +653,34 @@ function linkHistoricTournaments(d){
  d.migratedStoresAndMfV1=true;
  d.migratedRoyalcardV2=true;
  return d;
+}
+function defaultProfile(){
+ return {playerId:'',playerName:'',mainDeck:'',homeStore:'',defaultFormat:'BO1',onboardingDone:false,onboardingCompletedAt:0};
+}
+function normalizeProfile(p){
+ const base=defaultProfile();
+ const raw=p&&typeof p==='object'?p:{};
+ const fmt=['BO1','BO3','BO5'].includes(String(raw.defaultFormat||'').toUpperCase())?String(raw.defaultFormat).toUpperCase():'BO1';
+ return {
+  playerId:String(raw.playerId||'').trim()||('p-'+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4)),
+  playerName:String(raw.playerName||'').trim(),
+  mainDeck:String(raw.mainDeck||'').trim().toUpperCase(),
+  homeStore:cleanStoreName(raw.homeStore||''),
+  defaultFormat:fmt,
+  onboardingDone:Boolean(raw.onboardingDone),
+  onboardingCompletedAt:Number(raw.onboardingCompletedAt)||0
+ };
+}
+function defaultCommunity(){
+ return {name:'Comunidad SEEDLOG',members:[]};
+}
+function normalizeCommunity(c){
+ const base=defaultCommunity();
+ if(!c||typeof c!=='object')return base;
+ return {
+  name:String(c.name||base.name).trim()||base.name,
+  members:Array.isArray(c.members)?c.members.filter(m=>m&&typeof m==='object'&&m.id&&m.st):[]
+ };
 }
 const CARD_COLORS={U:'#3b82f6',W:'#f8fafc',R:'#ef4444',G:'#22c55e',P:'#a855f7'};
 const CARD_COLOR_NAMES={U:'Azul',W:'Blanco',R:'Rojo',G:'Verde',P:'Morado'};
@@ -536,9 +751,42 @@ function typeGradient(typeStr='',alpha=1){
  if(cols.length===1)return `linear-gradient(90deg,${cols[0]},${cols[0]})`;
  return `linear-gradient(90deg,${cols[0]} 0%,${cols[0]} 45%,${cols[1]} 55%,${cols[1]} 100%)`;
 }
-let data=loadData();
-function freshData(){return linkHistoricTournaments({matches:HISTORIC_MATCHES.map(x=>({...x})),tournaments:[],archetypes:seedArchetypes.map((a,i)=>({id:'arch-'+i,name:a[0],color:a[1],type:a[2]||'',notes:''}))})}
-function loadData(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.matches)&&Array.isArray(parsed.tournaments)&&Array.isArray(parsed.archetypes)){const needsHistoric=!parsed.migratedHistoricTournaments||!parsed.migratedHistoricSazabi||!parsed.migratedHistoricBo3||!parsed.migratedArchetypeTypesV1||!parsed.migratedLiveFlowV1||!parsed.migratedStoresAndMfV1||!parsed.migratedRoyalcardV2||(parsed.tournaments.length===0&&parsed.matches.some(m=>String(m.id).startsWith('hist-')));if(needsHistoric){linkHistoricTournaments(parsed);localStorage.setItem(STORAGE_KEY,JSON.stringify(parsed))}return parsed}}}catch(e){}return freshData()}
+let data=null;
+data=loadData();
+function freshData(withHistoric=true){
+ const prevComm=data&&data.community?normalizeCommunity(data.community):defaultCommunity();
+ const prevPid=data&&data.profile&&data.profile.playerId?data.profile.playerId:'';
+ const prof=defaultProfile();
+ if(prevPid)prof.playerId=prevPid; else prof.playerId=normalizeProfile({}).playerId;
+ const base={
+  matches:withHistoric?HISTORIC_MATCHES.map(x=>({...x})):[],
+  tournaments:[],
+  archetypes:seedArchetypes.map((a,i)=>({id:'arch-'+i,name:a[0],color:a[1],type:a[2]||'',notes:''})),
+  profile:prof,
+  community:prevComm
+ };
+ return withHistoric?linkHistoricTournaments(base):base;
+}
+function loadData(){
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY);
+  if(raw){
+   const parsed=JSON.parse(raw);
+   if(parsed&&Array.isArray(parsed.matches)&&Array.isArray(parsed.tournaments)&&Array.isArray(parsed.archetypes)){
+    const needsHistoric=!parsed.migratedHistoricTournaments||!parsed.migratedHistoricSazabi||!parsed.migratedHistoricBo3||!parsed.migratedArchetypeTypesV1||!parsed.migratedLiveFlowV1||!parsed.migratedStoresAndMfV1||!parsed.migratedRoyalcardV2||(parsed.tournaments.length===0&&parsed.matches.some(m=>String(m.id).startsWith('hist-')));
+    if(needsHistoric){linkHistoricTournaments(parsed);localStorage.setItem(STORAGE_KEY,JSON.stringify(parsed))}
+    const hadPid=Boolean(parsed.profile&&parsed.profile.playerId);
+    parsed.profile=normalizeProfile(parsed.profile);
+    parsed.community=normalizeCommunity(parsed.community);
+    if(!hadPid)localStorage.setItem(STORAGE_KEY,JSON.stringify(parsed));
+    if(!parsed.profile.onboardingDone)window.shouldAutoOpenFirstRun=true;
+    return parsed;
+   }
+  }
+ }catch(e){}
+ window.shouldAutoOpenFirstRun=true;
+ return freshData(true);
+}
 function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data));renderAll()}
 function uid(){return 'm-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)}
 function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
@@ -549,14 +797,31 @@ function showToast(msg){const el=document.getElementById('toast');el.textContent
 window.activeEventsSubtab=window.activeEventsSubtab||'events';
 function setEventsSubtab(tab){
  window.activeEventsSubtab=tab==='matches'?'matches':'events';
- document.querySelectorAll('.subtab').forEach(b=>b.classList.toggle('active',b.dataset.subtab===window.activeEventsSubtab));
- document.querySelectorAll('.subpanel').forEach(p=>p.classList.toggle('active',p.id==='eventsPanel-'+window.activeEventsSubtab));
+ document.querySelectorAll('#page-events .subtab').forEach(b=>b.classList.toggle('active',b.dataset.subtab===window.activeEventsSubtab));
+ document.querySelectorAll('#page-events .subpanel').forEach(p=>p.classList.toggle('active',p.id==='eventsPanel-'+window.activeEventsSubtab));
  const be=document.getElementById('btnNewEvent'),bm=document.getElementById('btnNewMatch');
  if(be&&bm){be.style.display=window.activeEventsSubtab==='events'?'':'none';bm.style.display=window.activeEventsSubtab==='matches'?'':'none'}
 }
+window.activeMatchupsSubtab=window.activeMatchupsSubtab||'matchups';
+function setMatchupsSubtab(tab){
+ window.activeMatchupsSubtab=tab==='archetypes'?'archetypes':'matchups';
+ document.querySelectorAll('#page-matchups .subtab').forEach(b=>b.classList.toggle('active',b.dataset.subtab===window.activeMatchupsSubtab));
+ document.querySelectorAll('#page-matchups .subpanel').forEach(p=>p.classList.toggle('active',p.id==='matchupsPanel-'+window.activeMatchupsSubtab));
+ const ba=document.getElementById('btnNewArchetype');
+ if(ba)ba.style.display=window.activeMatchupsSubtab==='archetypes'?'':'none';
+}
+window.activeCommunitySubtab=window.activeCommunitySubtab||'ranking';
+function setCommunitySubtab(tab){
+ window.activeCommunitySubtab=tab==='meta'?'meta':'ranking';
+ document.querySelectorAll('#page-community .subtab').forEach(b=>b.classList.toggle('active',b.dataset.subtab===window.activeCommunitySubtab));
+ document.querySelectorAll('#page-community .subpanel').forEach(p=>p.classList.toggle('active',p.id==='communityPanel-'+window.activeCommunitySubtab));
+}
 function go(page,subtab){
  if(page==='matches'){page='events';subtab=subtab||'matches'}
+ if(page==='archetypes'){page='matchups';subtab=subtab||'archetypes'}
  if(page==='events'&&subtab)setEventsSubtab(subtab);
+ if(page==='matchups'&&subtab)setMatchupsSubtab(subtab);
+ if(page==='community'&&subtab)setCommunitySubtab(subtab);
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  const target=document.getElementById('page-'+page);
  if(target)target.classList.add('active');
@@ -582,7 +847,7 @@ function getKnownStores(){
 function refreshStoreSelects(){
  const stores=getKnownStores();
  const opts='<option value="">Selecciona tienda</option>'+stores.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('')+'<option value="__OTHER__">Otra tienda…</option>';
- ['matchStoreSelect','tournamentStoreSelect'].forEach(id=>{
+ ['matchStoreSelect','tournamentStoreSelect','firstRunStoreSelect'].forEach(id=>{
   const el=document.getElementById(id);
   if(!el)return;
   const prev=el.value;
@@ -674,26 +939,30 @@ function openMatch(){
  window.returnToTournamentMatches=false;
  const titleEl=document.getElementById('matchModalTitle');if(titleEl)titleEl.textContent='Registrar partida';
  f.elements.date.value=today();
- f.elements.format.value='BO1';
- const topDeck=getMyDecksSummary()[0]?.name||'';
+ const prof=normalizeProfile(data.profile);
+ f.elements.format.value=prof.defaultFormat||'BO1';
+ const topDeck=prof.mainDeck||getMyDecksSummary()[0]?.name||'';
  f.elements.myDeck.value=topDeck;
  f.elements.tournamentId.value='';
  f.elements.round.value='1';
  refreshOpponentSelect();
  refreshStoreSelects();
  onOpponentSelectChange();
- onStoreSelectChange('match');
+ if(prof.homeStore)setStoreFieldValue('match',prof.homeStore);
+ else onStoreSelectChange('match');
  openModal('matchModal');
 }
 function openTournament(){
  const f=document.getElementById('tournamentForm');
  f.reset();
  f.elements.date.value=today();
- f.elements.format.value='BO1';
+ const prof=normalizeProfile(data.profile);
+ f.elements.format.value=prof.defaultFormat||'BO1';
  refreshDeckSelects();
  refreshStoreSelects();
- onStoreSelectChange('tournament');
- const topDeck=getMyDecksSummary()[0]?.name||'';
+ if(prof.homeStore)setStoreFieldValue('tournament',prof.homeStore);
+ else onStoreSelectChange('tournament');
+ const topDeck=prof.mainDeck||getMyDecksSummary()[0]?.name||'';
  if(topDeck&&[...f.elements.deck.options].some(o=>o.value===topDeck))f.elements.deck.value=topDeck;
  openModal('tournamentModal');
 }
@@ -864,8 +1133,11 @@ function getMyDecksSummary(){
  });
 }
 function renderHome(){
+ const prof=normalizeProfile(data.profile);
+ const ey=document.getElementById('heroEyebrow');
+ if(ey)ey.textContent=prof.playerName?`PILOTO: ${prof.playerName.toUpperCase()} · GLOBAL PERFORMANCE`:'GLOBAL PERFORMANCE / ALL TIME';
  const s=calcStats(data.matches);document.getElementById('heroWr').innerHTML=`${s.wr.toLocaleString('es-CL',{minimumFractionDigits:1,maximumFractionDigits:1})}<small>%</small>`;
- document.getElementById('heroRecord').textContent=`${s.n} partidas · Récord ${s.w}-${s.l}`;
+ document.getElementById('heroRecord').textContent=s.n?`${s.n} partidas · Récord ${s.w}-${s.l}`:'Perfil listo · Registra tu primer torneo o partida';
  document.getElementById('heroWins').textContent=`${s.w} VICTORIAS`;document.getElementById('heroLosses').textContent=`${s.l} DERROTAS`;document.getElementById('heroTotal').textContent=`${s.n} MATCHES`;
  const myDecks=getMyDecksSummary();
  document.getElementById('heroDecks').innerHTML=`<div class="eyebrow">MIS MAZOS MÁS JUGADOS</div>`+(myDecks.length?myDecks.slice(0,3).map(d=>{
@@ -977,7 +1249,7 @@ function renderEvents(){
   return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><div class="event-title">${esc(evTitle)}</div>${stPill}</div><div class="tiny muted" style="margin-top:6px">${t.date?fmtDate(t.date)+' · ':''}${sum.format} · ${t.rounds||sum.roundCount||0} rondas${t.players?' · '+t.players+' jugadores':''}${t.deck?' · '+esc(t.deck):''}</div><div style="font-size:21px;font-weight:900;margin-top:8px"><span class="green">${sum.w}W</span> – <span class="red">${sum.l}L</span>${sum.isBo3?` <span class="tiny muted" style="font-weight:700">(${sum.gw}W-${sum.gl}L en games · BO3)</span>`:''}</div>${placeText?`<div>${placementBadge(placeText)}</div>`:''}${t.notes?`<p class="tiny muted">${esc(t.notes)}</p>`:''}<div class="matchactions"><button class="primary" onclick="openTournamentMatches('${esc(t.id)}')">${btnLbl}</button><button class="dangerbtn" onclick="deleteTournament('${esc(t.id)}')">Eliminar evento</button></div></div>`;
  }).join('')||'<div class="empty">Todavía no has registrado torneos.</div>';
 }
-function renderArchetypes(){const used=Object.entries(groupBy(data.matches,'opponent'));const count=Object.fromEntries(used.map(([n,ms])=>[n,ms.length]));document.getElementById('archetypeList').innerHTML=[...data.archetypes].sort((a,b)=>(count[b.name]||0)-(count[a.name]||0)).map(a=>{const grad=colorGradient(a.color);const stripe=a.type?typeGradient(a.type,1,'180deg'):colorGradient(a.color,1,'180deg');const bg=colorGradient(a.color,0.24);return `<div class="card" style="padding:12px 12px 12px 17px;position:relative;overflow:hidden"><span class="deck-stripe" style="background:${stripe}"></span><div style="display:flex;align-items:center;gap:10px"><div class="matchglyph" style="border-color:transparent;background:${grad};color:#050d1b;font-weight:900;text-shadow:0 0 6px #fff8">◈</div><div class="matchmain"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b>${esc(a.name)}</b>${colorChip(a.color)}${typeChip(a.type)}</div><small>${esc(formatColorLabel(a.color))} (${esc(a.color||'—')}) · ${count[a.name]||0} partidas registradas</small></div><button class="secondary" style="padding:7px 10px;font-size:10px" onclick="editArchetype('${esc(a.id)}')">Editar</button><button class="secondary" style="padding:7px 10px" onclick="removeArchetype('${esc(a.id)}')">×</button></div><div class="bar" style="background:${bg}"><span style="width:100%;background:${grad}"></span></div></div>`}).join('')||'<div class="empty">Añade tu primer arquetipo.</div>'}
+function renderArchetypes(){const tac=document.getElementById('tabArchCount');if(tac)tac.textContent=data.archetypes.length;const used=Object.entries(groupBy(data.matches,'opponent'));const count=Object.fromEntries(used.map(([n,ms])=>[n,ms.length]));document.getElementById('archetypeList').innerHTML=[...data.archetypes].sort((a,b)=>(count[b.name]||0)-(count[a.name]||0)).map(a=>{const grad=colorGradient(a.color);const stripe=a.type?typeGradient(a.type,1,'180deg'):colorGradient(a.color,1,'180deg');const bg=colorGradient(a.color,0.24);return `<div class="card" style="padding:12px 12px 12px 17px;position:relative;overflow:hidden"><span class="deck-stripe" style="background:${stripe}"></span><div style="display:flex;align-items:center;gap:10px"><div class="matchglyph" style="border-color:transparent;background:${grad};color:#050d1b;font-weight:900;text-shadow:0 0 6px #fff8">◈</div><div class="matchmain"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b>${esc(a.name)}</b>${colorChip(a.color)}${typeChip(a.type)}</div><small>${esc(formatColorLabel(a.color))} (${esc(a.color||'—')}) · ${count[a.name]||0} partidas registradas</small></div><button class="secondary" style="padding:7px 10px;font-size:10px" onclick="editArchetype('${esc(a.id)}')">Editar</button><button class="secondary" style="padding:7px 10px" onclick="removeArchetype('${esc(a.id)}')">×</button></div><div class="bar" style="background:${bg}"><span style="width:100%;background:${grad}"></span></div></div>`}).join('')||'<div class="empty">Añade tu primer arquetipo.</div>'}
 function buildCumulativeSvg(chron){
  if(chron.length<2)return '<div class="empty">Registra al menos 2 partidas para graficar la curva.</div>';
  const W=340,H=142,PL=28,PR=14,PT=18,PB=24,IW=W-PL-PR,IH=H-PT-PB;
@@ -1379,8 +1651,21 @@ function renderStats(){
  </div>`;
  bindWrChartEvents();
 }
-function renderSettings(){document.getElementById('settingsMatches').textContent=data.matches.length;document.getElementById('settingsArchetypes').textContent=data.archetypes.length}
-function renderAll(){renderHome();renderMatches();renderStats();renderMatchups();renderEvents();renderArchetypes();renderSettings();refreshTournamentSelect();refreshDeckSelects();refreshStoreSelects();refreshOpponentSelect()}
+function renderSettings(){
+ document.getElementById('settingsMatches').textContent=data.matches.length;
+ document.getElementById('settingsArchetypes').textContent=data.archetypes.length;
+ const ps=document.getElementById('settingsProfileSummary');
+ if(ps){
+  const prof=normalizeProfile(data.profile);
+  ps.innerHTML=`
+   <div class="metricline"><span>Piloto</span><b>${esc(prof.playerName||'Sin definir')}</b></div>
+   <div class="metricline"><span>Mazo principal</span><b>${esc(prof.mainDeck||'Automático')}</b></div>
+   <div class="metricline"><span>Tienda habitual</span><b>${esc(prof.homeStore||'Sin definir')}</b></div>
+   <div class="metricline" style="margin-bottom:0"><span>Formato por defecto</span><b>${esc(prof.defaultFormat||'BO1')}</b></div>
+  `;
+ }
+}
+function renderAll(){renderHome();renderMatches();renderStats();renderMatchups();renderEvents();renderArchetypes();renderCommunity();renderSettings();refreshTournamentSelect();refreshDeckSelects();refreshStoreSelects();refreshOpponentSelect()}
 function editMatch(id){
  const m=data.matches.find(x=>x.id===id);if(!m)return;
  const f=document.getElementById('matchForm');
@@ -1490,14 +1775,599 @@ document.getElementById('finishTournamentForm').addEventListener('submit',e=>{
  showToast(t.dropped?'Torneo finalizado (Drop)':'Torneo finalizado');
 });
 document.getElementById('archetypeForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const obj={id:f.dataset.editId||uid(),name:f.name.value.trim().toUpperCase(),color:f.color.value.trim().toUpperCase(),type:f.elements.type.value.trim(),notes:f.notes.value.trim()};if(f.dataset.editId){const i=data.archetypes.findIndex(a=>a.id===f.dataset.editId);if(i>=0)data.archetypes[i]=obj;delete f.dataset.editId;showToast('Arquetipo actualizado')}else{data.archetypes.push(obj);showToast('Arquetipo añadido')}closeModal('archetypeModal');persist();f.reset()});
-function exportBackup(){const blob=new Blob([JSON.stringify({version:2,exportedAt:new Date().toISOString(),...data},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='seedlog-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url);showToast('Backup exportado')}
+function exportBackup(){const blob=new Blob([JSON.stringify({version:3,exportedAt:new Date().toISOString(),...data},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='seedlog-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url);showToast('Backup exportado')}
 function triggerBlobDownload(blob,filename){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 async function downloadProjectZip(){try{showToast('Generando ZIP…');const res=await fetch('/api/download-zip?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);const blob=await res.blob();triggerBlobDownload(blob,'SEEDLOG_v0.2.zip');showToast('ZIP descargado (SEEDLOG_v0.2.zip)')}catch(err){showToast('Bloqueado aquí · usa Bajar/Copiar Index.html o Exportar de AI Studio')}}
 async function downloadSingleFile(path,filename){try{const res=await fetch(path+'?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);const blob=await res.blob();triggerBlobDownload(blob,filename);showToast('Descargado: '+filename)}catch(err){showToast('Error al descargar: '+err.message)}}
 async function copySourceFile(path,label){try{const res=await fetch(path+'?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);const txt=await res.text();await navigator.clipboard.writeText(txt);showToast(label+' copiado al portapapeles')}catch(err){showToast('No se pudo copiar: '+err.message)}}
-document.getElementById('importBackup').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const x=JSON.parse(await file.text());if(!Array.isArray(x.matches)||!Array.isArray(x.tournaments)||!Array.isArray(x.archetypes))throw Error('Formato inválido');if(confirm('Importar reemplazará los datos actuales. ¿Continuar?')){data={matches:x.matches,tournaments:x.tournaments,archetypes:x.archetypes};if(data.tournaments.length===0&&data.matches.some(m=>String(m.id).startsWith('hist-')))linkHistoricTournaments(data);else linkHistoricTournaments(data);persist();showToast('Backup importado')}}catch(err){alert('No se pudo importar: '+err.message)}e.target.value=''});
-function resetAll(){if(confirm('Esto borrará todos los datos, incluidas las 59 partidas iniciales. ¿Continuar?')){localStorage.removeItem(STORAGE_KEY);data=freshData();persist();showToast('Datos reiniciados')}}
+document.getElementById('importBackup').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const x=JSON.parse(await file.text());if(!Array.isArray(x.matches)||!Array.isArray(x.tournaments)||!Array.isArray(x.archetypes))throw Error('Formato inválido');if(confirm('Importar reemplazará los datos actuales. ¿Continuar?')){const importedProf=normalizeProfile(x.profile);importedProf.onboardingDone=true;const importedComm=normalizeCommunity(x.community);data={matches:x.matches,tournaments:x.tournaments,archetypes:x.archetypes,profile:importedProf,community:importedComm};if(data.tournaments.length===0&&data.matches.some(m=>String(m.id).startsWith('hist-')))linkHistoricTournaments(data);else linkHistoricTournaments(data);closeModal('firstRunModal');persist();showToast('Backup importado')}}catch(err){showToast('No se pudo importar: '+err.message)}e.target.value=''});
+
+/* ===== COMUNIDAD COMPETITIVA & COMPARTIR CON AMIGOS ===== */
+window.communitySort=window.communitySort||'wr';
+window.pendingCommunitySnapshot=null;
+window.pendingShareTokenOnBoot='';
+
+function buildMyCommunitySnapshot(overrideAlias=''){
+ const prof=normalizeProfile(data.profile);
+ const ms=data.matches||[];
+ const s=calcStats(ms);
+ const f=calcStats(ms.filter(m=>m.position==='first'));
+ const sec=calcStats(ms.filter(m=>m.position==='second'));
+ const chron=[...ms].sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.created||0)-(b.created||0));
+ let bestStreak=0,curW=0;
+ chron.forEach(m=>{if(m.result==='W'){curW++;if(curW>bestStreak)bestStreak=curW}else curW=0});
+ const desc=[...ms].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));
+ let streak=0;for(const m of desc){if(m.result==='W')streak++;else break}
+ const tRows=data.tournaments.map(t=>{
+  const tms=ms.filter(m=>m.tournamentId===t.id);
+  const sum=getTournamentSummary(t,tms);
+  return {t,sum,place:parsePlacement(t.placement)};
+ });
+ const p1=tRows.filter(r=>r.place===1).length,p2=tRows.filter(r=>r.place===2).length,p3=tRows.filter(r=>r.place===3).length;
+ const placed=tRows.filter(r=>r.place!==null).sort((a,b)=>a.place-b.place);
+ const myDecks=getMyDecksSummary();
+ const storeCounts={};
+ ms.forEach(m=>{const st=cleanStoreName(m.store||'');if(st)storeCounts[st]=(storeCounts[st]||0)+1});
+ const topStore=Object.entries(storeCounts).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';
+ const oppGroups=Object.entries(groupBy(ms,'opponent')).filter(([k])=>k&&k!=='Sin especificar').sort((a,b)=>b[1].length-a[1].length);
+ const recentTourns=[...tRows].sort((a,b)=>(b.t.date||'').localeCompare(a.t.date||'')||(b.t.id||'').localeCompare(a.t.id||'')).slice(0,12).map(({t,sum})=>[
+  t.name||'',t.date||'',cleanStoreName(t.store||''),sum.format||'BO1',sum.w,sum.l,Number(t.rounds)||sum.roundCount||0,t.placement||'',Number(t.players)||0,t.deck||'',t.dropped?1:0
+ ]);
+ const recentMatches=desc.slice(0,15).map(m=>[
+  m.date||'',m.opponent||'',m.color||getArchetypeColor(m.opponent)||'',m.position==='first'?1:2,m.result||'W',cleanStoreName(m.store||''),Number(m.round)||0,m.myDeck||''
+ ]);
+ const name=(String(overrideAlias||'').trim()||prof.playerName||'Piloto').slice(0,28);
+ return {
+  v:1,
+  id:prof.playerId,
+  name,
+  deck:prof.mainDeck||myDecks[0]?.name||'',
+  store:prof.homeStore||topStore||'',
+  fmt:prof.defaultFormat||'BO1',
+  ts:Date.now(),
+  st:{w:s.w,l:s.l,n:s.n,wr:s.wr,fW:f.w,fL:f.l,sW:sec.w,sL:sec.l,streak,bestStreak},
+  pod:{p1,p2,p3,total:p1+p2+p3,best:placed[0]?placed[0].place:0},
+  decks:myDecks.slice(0,5).map(d=>[d.name,d.color||'',d.st.w,d.st.l,d.tCount]),
+  opps:oppGroups.slice(0,8).map(([oppName,arr])=>{const st=calcStats(arr);return [oppName,getArchetypeColor(oppName,arr),st.w,st.l]}),
+  tourns:recentTourns,
+  recent:recentMatches
+ };
+}
+function bytesToB64Url(bytes){
+ let bin='';
+ for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
+ return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function b64UrlToBytes(b64u){
+ const b64=b64u.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((b64u.length+3)%4);
+ const bin=atob(b64);
+ const out=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);
+ return out;
+}
+async function encodeSnapshotToken(snap){
+ const json=JSON.stringify(snap);
+ const rawBytes=new TextEncoder().encode(json);
+ if(typeof CompressionStream!=='undefined'){
+  try{
+   const cs=new CompressionStream('deflate-raw');
+   const w=cs.writable.getWriter();
+   w.write(rawBytes);w.close();
+   const buf=await new Response(cs.readable).arrayBuffer();
+   return 'SEEDLOG1Z:'+bytesToB64Url(new Uint8Array(buf));
+  }catch(e){}
+ }
+ return 'SEEDLOG1R:'+bytesToB64Url(rawBytes);
+}
+async function decodeSnapshotToken(input){
+ const txt=String(input||'').trim();
+ if(!txt)throw Error('Pega un enlace o código válido');
+ let token=txt;
+ const hashMatch=txt.match(/seedshare=([A-Za-z0-9_:-]+)/);
+ if(hashMatch)token=decodeURIComponent(hashMatch[1]);
+ let parsed=null;
+ if(token.startsWith('SEEDLOG1Z:')){
+  if(typeof DecompressionStream==='undefined')throw Error('Este navegador no soporta códigos comprimidos');
+  const bytes=b64UrlToBytes(token.slice(10));
+  const ds=new DecompressionStream('deflate-raw');
+  const w=ds.writable.getWriter();
+  w.write(bytes);w.close();
+  const text=await new Response(ds.readable).text();
+  parsed=JSON.parse(text);
+ }else if(token.startsWith('SEEDLOG1R:')){
+  const bytes=b64UrlToBytes(token.slice(10));
+  parsed=JSON.parse(new TextDecoder().decode(bytes));
+ }else if(txt.startsWith('{')){
+  const j=JSON.parse(txt);
+  if(j&&j.v===1&&j.st&&j.id)parsed=j;
+  else if(j&&Array.isArray(j.matches)&&Array.isArray(j.tournaments)){
+   parsed=snapshotFromFullBackup(j);
+  }
+ }
+ if(!parsed||!parsed.id||!parsed.st||typeof parsed.st.w!=='number')throw Error('El código o archivo no corresponde a un perfil SEEDLOG');
+ return normalizeMemberSnapshot(parsed);
+}
+function snapshotFromFullBackup(j){
+ const ms=Array.isArray(j.matches)?j.matches:[];
+ const ts=Array.isArray(j.tournaments)?j.tournaments:[];
+ const prof=normalizeProfile(j.profile);
+ const s=calcStats(ms);
+ const f=calcStats(ms.filter(m=>m.position==='first'));
+ const sec=calcStats(ms.filter(m=>m.position==='second'));
+ const tRows=ts.map(t=>{const tms=ms.filter(m=>m.tournamentId===t.id);const sum=getTournamentSummary(t,tms);return {t,sum,place:parsePlacement(t.placement)}});
+ const p1=tRows.filter(r=>r.place===1).length,p2=tRows.filter(r=>r.place===2).length,p3=tRows.filter(r=>r.place===3).length;
+ const placed=tRows.filter(r=>r.place!==null).sort((a,b)=>a.place-b.place);
+ const desc=[...ms].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));
+ return normalizeMemberSnapshot({
+  v:1,id:prof.playerId,name:prof.playerName||'Amigo',deck:prof.mainDeck||'',store:prof.homeStore||'',fmt:prof.defaultFormat||'BO1',ts:Date.now(),
+  st:{w:s.w,l:s.l,n:s.n,wr:s.wr,fW:f.w,fL:f.l,sW:sec.w,sL:sec.l,streak:0,bestStreak:0},
+  pod:{p1,p2,p3,total:p1+p2+p3,best:placed[0]?placed[0].place:0},
+  decks:[],opps:[],
+  tourns:tRows.slice(0,12).map(({t,sum})=>[t.name||'',t.date||'',cleanStoreName(t.store||''),sum.format||'BO1',sum.w,sum.l,Number(t.rounds)||sum.roundCount||0,t.placement||'',Number(t.players)||0,t.deck||'',t.dropped?1:0]),
+  recent:desc.slice(0,15).map(m=>[m.date||'',m.opponent||'',m.color||'',m.position==='first'?1:2,m.result||'W',cleanStoreName(m.store||''),Number(m.round)||0,m.myDeck||''])
+ });
+}
+function normalizeMemberSnapshot(s){
+ const w=Number(s.st?.w)||0,l=Number(s.st?.l)||0,n=w+l;
+ return {
+  v:1,
+  id:String(s.id||'').trim(),
+  name:String(s.name||'Piloto').trim().slice(0,28)||'Piloto',
+  deck:String(s.deck||'').trim().toUpperCase(),
+  store:cleanStoreName(s.store||''),
+  fmt:['BO1','BO3','BO5'].includes(String(s.fmt||'').toUpperCase())?String(s.fmt).toUpperCase():'BO1',
+  ts:Number(s.ts)||Date.now(),
+  st:{w,l,n,wr:pct(w,l),fW:Number(s.st?.fW)||0,fL:Number(s.st?.fL)||0,sW:Number(s.st?.sW)||0,sL:Number(s.st?.sL)||0,streak:Number(s.st?.streak)||0,bestStreak:Number(s.st?.bestStreak)||0},
+  pod:{p1:Number(s.pod?.p1)||0,p2:Number(s.pod?.p2)||0,p3:Number(s.pod?.p3)||0,total:Number(s.pod?.total)||0,best:Number(s.pod?.best)||0},
+  decks:Array.isArray(s.decks)?s.decks:[],
+  opps:Array.isArray(s.opps)?s.opps:[],
+  tourns:Array.isArray(s.tourns)?s.tourns:[],
+  recent:Array.isArray(s.recent)?s.recent:[]
+ };
+}
+function getAppBaseUrl(){return location.origin&&location.origin!=='null'?(location.origin+location.pathname):'./'}
+async function openShareCommunityModal(){
+ const inp=document.getElementById('shareAliasInput');
+ const prof=normalizeProfile(data.profile);
+ if(inp)inp.value=prof.playerName||'';
+ openModal('shareCommunityModal');
+ await refreshShareModalPreview();
+}
+async function refreshShareModalPreview(){
+ const inp=document.getElementById('shareAliasInput');
+ const alias=inp?inp.value.trim():'';
+ const snap=buildMyCommunitySnapshot(alias);
+ window._lastShareSnap=snap;
+ const prev=document.getElementById('shareSnapshotPreview');
+ if(prev){
+  prev.innerHTML=`
+   <div class="metricline"><span>Piloto</span><b>${esc(snap.name)}</b></div>
+   <div class="metricline"><span>Rendimiento</span><b><span class="${snap.st.wr>=50?'green':'red'}">${snap.st.wr}%</span> (${snap.st.w}W-${snap.st.l}L)</b></div>
+   <div class="metricline"><span>Podios Top 3</span><b>${snap.pod.total} (${snap.pod.p1}🥇 · ${snap.pod.p2}🥈 · ${snap.pod.p3}🥉)</b></div>
+   <div class="metricline"><span>Mazo / Tienda</span><b>${esc(snap.deck||'—')} · ${esc(snap.store||'—')}</b></div>
+  `;
+ }
+ const token=await encodeSnapshotToken(snap);
+ window._lastShareToken=token;
+ window._lastShareUrl=getAppBaseUrl()+'#seedshare='+encodeURIComponent(token);
+ const box=document.getElementById('shareCodePreview');
+ if(box)box.textContent=token;
+}
+function syncAliasFromShare(){
+ const alias=(document.getElementById('shareAliasInput')?.value||'').trim();
+ if(alias&&alias!==data.profile.playerName){data.profile.playerName=alias;persist()}
+}
+async function shareSnapshotNative(){
+ await refreshShareModalPreview();
+ syncAliasFromShare();
+ const url=window._lastShareUrl,snap=window._lastShareSnap;
+ if(navigator.share){
+  try{
+   await navigator.share({title:`SEEDLOG · ${snap.name}`,text:`Mis estadísticas de Gundam TCG (${snap.st.wr}% WR · ${snap.st.w}-${snap.st.l}). Ábrelo para sumarme a tu Comunidad SEEDLOG:`,url});
+   showToast('Enlace compartido');return;
+  }catch(e){if(e&&e.name==='AbortError')return}
+ }
+ await copyShareLink();
+}
+async function copyShareLink(){
+ await refreshShareModalPreview();
+ syncAliasFromShare();
+ try{await navigator.clipboard.writeText(window._lastShareUrl);showToast('Enlace de comunidad copiado')}
+ catch(e){showToast('Copia el código manualmente desde el recuadro')}
+}
+async function copyShareCode(){
+ await refreshShareModalPreview();
+ syncAliasFromShare();
+ try{await navigator.clipboard.writeText(window._lastShareToken);showToast('Código SEEDLOG copiado')}
+ catch(e){showToast('No se pudo copiar automático')}
+}
+async function downloadShareJson(){
+ await refreshShareModalPreview();
+ syncAliasFromShare();
+ const snap=window._lastShareSnap;
+ const blob=new Blob([JSON.stringify(snap,null,2)],{type:'application/json'});
+ const safeName=(snap.name||'piloto').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+ triggerBlobDownload(blob,`seedlog-perfil-${safeName}-${today()}.json`);
+ showToast('Snapshot .json descargado');
+}
+async function inviteFriendCleanLink(){
+ const cleanUrl=getAppBaseUrl();
+ if(navigator.share){
+  try{await navigator.share({title:'SEEDLOG · Gundam TCG',text:'Usa SEEDLOG para registrar tus torneos de Gundam TCG y luego comparte tu código conmigo:',url:cleanUrl});return}catch(e){if(e&&e.name==='AbortError')return}
+ }
+ try{await navigator.clipboard.writeText(cleanUrl);showToast('Enlace de invitación copiado')}catch(e){showToast('Comparte esta URL: '+cleanUrl)}
+}
+function openImportCommunityModal(){
+ const inp=document.getElementById('importCommunityInput');
+ if(inp)inp.value='';
+ openModal('importCommunityModal');
+}
+async function parsePastedCommunityToken(){
+ const inp=document.getElementById('importCommunityInput');
+ try{
+  const snap=await decodeSnapshotToken(inp?inp.value:'');
+  closeModal('importCommunityModal');
+  showCommunityImportPreview(snap);
+ }catch(err){showToast(err.message||'No se pudo leer el código')}
+}
+document.getElementById('importCommunityFile').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  const snap=await decodeSnapshotToken(await f.text());
+  closeModal('importCommunityModal');
+  showCommunityImportPreview(snap);
+ }catch(err){showToast('Archivo inválido: '+err.message)}
+ e.target.value='';
+});
+function showCommunityImportPreview(snap){
+ if(snap.id===data.profile.playerId){showToast('Ese enlace corresponde a tu propio perfil');return}
+ window.pendingCommunitySnapshot=snap;
+ const comm=normalizeCommunity(data.community);
+ const existing=comm.members.find(m=>m.id===snap.id);
+ const tEl=document.getElementById('commPreviewTitle');
+ if(tEl)tEl.textContent=existing?`Actualizar a ${snap.name}`:`Nuevo piloto: ${snap.name}`;
+ const bEl=document.getElementById('commPreviewBody');
+ if(bEl){
+  bEl.innerHTML=`
+   <div class="onboard-hero" style="margin-bottom:10px">
+    <div class="eyebrow">${existing?'ACTUALIZACIÓN DE AMIGO':'INVITACIÓN DE COMUNIDAD'}</div>
+    <h3>${esc(snap.name)}</h3>
+    <p>${existing?'Este piloto ya está en tu comunidad; al guardar se actualizarán sus métricas y torneos.':'Se añadirá a tu tabla de ranking, feed de actividad y meta grupal.'}</p>
+   </div>
+   <div class="onboard-summary">
+    <div class="metricline"><span>Win Rate</span><b class="${snap.st.wr>=50?'green':'red'}">${snap.st.wr}% (${snap.st.w}W-${snap.st.l}L)</b></div>
+    <div class="metricline"><span>Podios Top 3</span><b>${snap.pod.total} (${snap.pod.p1}🥇 · ${snap.pod.p2}🥈 · ${snap.pod.p3}🥉)</b></div>
+    <div class="metricline"><span>Mazo principal</span><b>${esc(snap.deck||'—')}</b></div>
+    <div class="metricline"><span>Tienda habitual</span><b>${esc(snap.store||'—')}</b></div>
+    <div class="metricline"><span>Torneos compartidos</span><b>${snap.tourns.length}</b></div>
+   </div>
+  `;
+ }
+ openModal('communityImportPreviewModal');
+}
+function confirmImportCommunityMember(){
+ const snap=window.pendingCommunitySnapshot;if(!snap)return;
+ data.community=normalizeCommunity(data.community);
+ const idx=data.community.members.findIndex(m=>m.id===snap.id);
+ if(idx>=0)data.community.members[idx]=snap;
+ else data.community.members.push(snap);
+ window.pendingCommunitySnapshot=null;
+ closeModal('communityImportPreviewModal');
+ persist();
+ go('community','ranking');
+ showToast(`${snap.name} guardado en tu Comunidad`);
+}
+function setCommunitySort(s){
+ window.communitySort=s;
+ document.querySelectorAll('#commSortGroup .seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.sort===s));
+ renderCommunity();
+}
+function openCommunityMember(id){
+ const me=buildMyCommunitySnapshot();
+ const comm=normalizeCommunity(data.community);
+ const member=id===me.id?me:comm.members.find(m=>m.id===id);
+ if(!member)return;
+ const isSelf=member.id===me.id;
+ document.getElementById('commMemberTitle').textContent=isSelf?`${member.name} (Tú)`:member.name;
+ const mf=pct(member.st.fW,member.st.fL),ms=pct(member.st.sW,member.st.sL);
+ const myF=pct(me.st.fW,me.st.fL),myS=pct(me.st.sW,me.st.sL);
+ const cmp=(a,b,suffix='%')=>`<span class="h2h-val ${a>=b?'green':'muted'}">${a}${suffix}</span>`;
+ const h2hHtml=!isSelf?`
+  <div class="sectionhead"><h2>Comparativa vs Tú</h2><span class="sub">Cara a cara</span></div>
+  <div class="card">
+   <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:6px"><b>${esc(me.name)} (TÚ)</b><b>${esc(member.name)}</b></div>
+   <div class="h2h-row">${cmp(me.st.wr,member.st.wr)}<span class="h2h-lbl">Win Rate</span>${cmp(member.st.wr,me.st.wr)}</div>
+   <div class="h2h-row">${cmp(myF,mf)}<span class="h2h-lbl">1° Primero</span>${cmp(mf,myF)}</div>
+   <div class="h2h-row">${cmp(myS,ms)}<span class="h2h-lbl">2° Segundo</span>${cmp(ms,myS)}</div>
+   <div class="h2h-row">${cmp(me.pod.total,member.pod.total,'')}<span class="h2h-lbl">Podios Top 3</span>${cmp(member.pod.total,me.pod.total,'')}</div>
+   <div class="h2h-row">${cmp(me.st.bestStreak,member.st.bestStreak,'')}<span class="h2h-lbl">Mejor Racha</span>${cmp(member.st.bestStreak,me.st.bestStreak,'')}</div>
+  </div>
+ `:'';
+ const decksHtml=member.decks.length?member.decks.map(([dn,dc,dw,dl,dt])=>{
+  const dwr=pct(dw,dl);const grad=colorGradient(dc);const bg=colorGradient(dc,0.22);
+  return `<div><div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;gap:6px"><span style="display:flex;align-items:center;gap:6px"><b>${esc(dn)}</b>${colorChip(dc)}</span><span>${dw}W-${dl}L · <b class="${dwr>=50?'green':'red'}">${dwr}%</b></span></div><div class="bar" style="background:${bg}"><span style="width:${dwr}%;background:${grad}"></span></div></div>`;
+ }).join(''):'<div class="tiny muted">Sin mazos registrados</div>';
+ const tournsHtml=member.tourns.length?member.tourns.slice(0,6).map(([tn,td,ts,tf,tw,tl,tr,tp,tpl,tdk,tdrop])=>`
+  <div class="matchrow"><div class="matchglyph">${tw}-${tl}</div><div class="matchmain"><b>${esc((ts?ts+' ':'')+(tn||'TORNEO'))}</b><small>${td?fmtDate(td)+' · ':''}${esc(tf)} · ${tr} rondas${tpl?' · '+tpl+' jug.':''}${tdk?' · '+esc(tdk):''}</small></div>${tp?`<span class="badge">${esc(tp)}</span>`:''}</div>
+ `).join(''):'<div class="tiny muted">Sin torneos compartidos</div>';
+ document.getElementById('commMemberBody').innerHTML=`
+  <div class="stats" style="margin-top:0">
+   <div class="stat"><small>WIN RATE</small><strong class="${member.st.wr>=50?'green':'red'}">${member.st.wr}%</strong><em>${member.st.w}W - ${member.st.l}L</em></div>
+   <div class="stat"><small>PODIOS TOP 3</small><strong class="gold">${member.pod.total}</strong><em>${member.pod.p1}🥇 ${member.pod.p2}🥈 ${member.pod.p3}🥉</em></div>
+   <div class="stat"><small>1° / 2°</small><strong class="cyan">${mf}%</strong><em>2°: ${ms}%</em></div>
+   <div class="stat"><small>MEJOR PUESTO</small><strong class="gold">${member.pod.best?'#'+member.pod.best:'—'}</strong><em>Racha: ${member.st.bestStreak}</em></div>
+  </div>
+  ${h2hHtml}
+  <div class="sectionhead"><h2>Mazos de ${esc(member.name)}</h2></div>
+  <div class="card"><div class="list" style="gap:8px">${decksHtml}</div></div>
+  <div class="sectionhead"><h2>Últimos torneos</h2></div>
+  <div class="list">${tournsHtml}</div>
+ `;
+ const foot=document.getElementById('commMemberFoot');
+ if(foot){
+  foot.innerHTML=isSelf
+   ?`<button type="button" class="secondary" onclick="closeModal('communityMemberModal')">Cerrar</button><button type="button" class="primary" onclick="closeModal('communityMemberModal');openShareCommunityModal()">📤 Compartir perfil</button>`
+   :`<button type="button" class="secondary" onclick="closeModal('communityMemberModal')">Cerrar</button><button type="button" class="dangerbtn" onclick="removeCommunityMember('${esc(member.id)}')">Eliminar amigo</button>`;
+ }
+ openModal('communityMemberModal');
+}
+function removeCommunityMember(id){
+ if(!confirm('¿Quitar a este piloto de tu Comunidad?'))return;
+ data.community=normalizeCommunity(data.community);
+ data.community.members=data.community.members.filter(m=>m.id!==id);
+ closeModal('communityMemberModal');
+ persist();
+ showToast('Piloto eliminado de la comunidad');
+}
+function renderCommunity(){
+ const me=buildMyCommunitySnapshot();
+ const comm=normalizeCommunity(data.community);
+ const allMembers=[me,...comm.members.filter(m=>m.id!==me.id)];
+ const tc=document.getElementById('tabCommCount');if(tc)tc.textContent=allMembers.length;
+ const hcs=document.getElementById('homeCommSub');
+ if(hcs)hcs.textContent=comm.members.length?`${allMembers.length} pilotos activos`:'Invita y compara datos';
+ const myCard=document.getElementById('myShareCard');
+ if(myCard){
+  myCard.innerHTML=`
+   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+    <div><div class="eyebrow">TU PERFIL EN LA COMUNIDAD</div><div style="font-size:16px;font-weight:900;margin-top:4px">${esc(me.name)} <span class="role-tag self">TÚ</span></div><div class="tiny muted" style="margin-top:4px">${esc(me.deck||'Sin mazo fijo')} · ${esc(me.store||'Sin tienda')} · ${me.st.w}W-${me.st.l}L (${me.st.wr}%)</div></div>
+    <button type="button" class="primary" style="padding:9px 12px" onclick="openShareCommunityModal()">📤 Enviar a amigo</button>
+   </div>
+  `;
+ }
+ const sortKey=window.communitySort||'wr';
+ const sorted=[...allMembers].sort((a,b)=>{
+  if(sortKey==='wins')return b.st.w-a.st.w||b.st.wr-a.st.wr;
+  if(sortKey==='podiums')return b.pod.total-a.pod.total||b.pod.p1-a.pod.p1||b.st.wr-a.st.wr;
+  if(sortKey==='matches')return b.st.n-a.st.n||b.st.wr-a.st.wr;
+  return b.st.wr-a.st.wr||b.st.n-a.st.n;
+ });
+ const rSub=document.getElementById('commRankSub');
+ if(rSub)rSub.textContent=comm.members.length?`${allMembers.length} pilotos · Toca para comparar`:'Agrega a un amigo para competir';
+ const lb=document.getElementById('communityLeaderboard');
+ if(lb){
+  lb.innerHTML=sorted.map((m,idx)=>{
+   const rank=idx+1;
+   const rCls=rank<=3?'r'+rank:'';
+   const medal=rank===1?'🥇':(rank===2?'🥈':(rank===3?'🥉':`#${rank}`));
+   const isSelf=m.id===me.id;
+   const deckColor=m.deck?getArchetypeColor(m.deck)||(m.decks[0]?.[1]||''):'';
+   return `<div class="rank-card${isSelf?' is-self':''}" onclick="openCommunityMember('${esc(m.id)}')">
+    <div class="rank-top">
+     <div class="rank-badge ${rCls}">${medal}</div>
+     <div class="matchmain">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b>${esc(m.name)}</b><span class="role-tag ${isSelf?'self':''}">${isSelf?'TÚ':'AMIGO'}</span>${deckColor?colorChip(deckColor):''}</div>
+      <small>${esc(m.deck||'Mazo libre')}${m.store?' · '+esc(m.store):''} · Podios: ${m.pod.total} (${m.pod.p1}🥇)</small>
+     </div>
+     <div style="text-align:right;flex:none"><div class="${m.st.wr>=50?'green':'red'}" style="font-family:'Orbitron','Exo 2',sans-serif;font-size:17px;font-weight:900">${m.st.wr}%</div><div class="tiny muted">${m.st.w}W-${m.st.l}L</div></div>
+    </div>
+    <div class="bar" style="margin-top:0"><span style="width:${m.st.wr}%"></span></div>
+   </div>`;
+  }).join('')+(comm.members.length===0?`<div class="empty" style="margin-top:6px">Todavía no hay amigos en tu comunidad.<br>Pulsa <b>📤 Compartir</b> para enviar tu enlace o <b>📥 Amigo</b> para importar el de un amigo.</div>`:'');
+ }
+ const metaEl=document.getElementById('communityMetaContent');
+ if(metaEl){
+  const totW=allMembers.reduce((a,m)=>a+m.st.w,0);
+  const totL=allMembers.reduce((a,m)=>a+m.st.l,0);
+  const totN=totW+totL;
+  const totPod=allMembers.reduce((a,m)=>a+m.pod.total,0);
+  const deckAgg={};
+  allMembers.forEach(m=>{
+   (m.decks||[]).forEach(([dn,dc,dw,dl])=>{
+    if(!dn)return;
+    deckAgg[dn]??={name:dn,color:dc||getArchetypeColor(dn),w:0,l:0,pilots:new Set()};
+    deckAgg[dn].w+=Number(dw)||0;
+    deckAgg[dn].l+=Number(dl)||0;
+    if(!deckAgg[dn].color&&dc)deckAgg[dn].color=dc;
+    deckAgg[dn].pilots.add(m.name);
+   });
+  });
+  const topDecks=Object.values(deckAgg).sort((a,b)=>(b.w+b.l)-(a.w+a.l)).slice(0,8);
+  const feed=[];
+  allMembers.forEach(m=>{
+   (m.tourns||[]).forEach(([tn,td,ts,tf,tw,tl,tr,tp,tpl,tdk])=>{
+    feed.push({pilot:m.name,isSelf:m.id===me.id,name:tn,date:td,store:ts,fmt:tf,w:tw,l:tl,rounds:tr,place:tp,players:tpl,deck:tdk});
+   });
+  });
+  feed.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  metaEl.innerHTML=`
+   <div class="stats" style="margin-top:0">
+    <div class="stat"><small>PILOTOS</small><strong class="cyan">${allMembers.length}</strong><em>En comunidad</em></div>
+    <div class="stat"><small>PARTIDAS</small><strong>${totN}</strong><em>${totW}W - ${totL}L</em></div>
+    <div class="stat"><small>WR GRUPAL</small><strong class="${pct(totW,totL)>=50?'green':'red'}">${pct(totW,totL)}%</strong><em>Promedio</em></div>
+    <div class="stat"><small>PODIOS TOP 3</small><strong class="gold">${totPod}</strong><em>Acumulados</em></div>
+   </div>
+   <div class="sectionhead"><h2>Mazos de la Comunidad</h2><span class="sub">Meta compartido</span></div>
+   <div class="card"><div class="list" style="gap:9px">${topDecks.length?topDecks.map(d=>{
+    const dwr=pct(d.w,d.l);const grad=colorGradient(d.color);const bg=colorGradient(d.color,0.22);
+    return `<div><div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;gap:6px"><span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b>${esc(d.name)}</b>${colorChip(d.color)}<span class="tiny muted">(${d.pilots.size} ${d.pilots.size===1?'piloto':'pilotos'})</span></span><span>${d.w}W-${d.l}L · <b class="${dwr>=50?'green':'red'}">${dwr}%</b></span></div><div class="bar" style="background:${bg}"><span style="width:${dwr}%;background:${grad}"></span></div></div>`;
+   }).join(''):'<div class="empty">Aún no hay mazos registrados en la comunidad.</div>'}</div></div>
+   <div class="sectionhead"><h2>Actividad de Torneos</h2><span class="sub">Últimos eventos del grupo</span></div>
+   <div class="list">${feed.length?feed.slice(0,15).map(ev=>`
+    <div class="matchrow"><div class="matchglyph">${ev.w}-${ev.l}</div><div class="matchmain"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b>${esc(ev.pilot)}</b><span class="role-tag ${ev.isSelf?'self':''}">${ev.isSelf?'TÚ':'AMIGO'}</span><span class="tiny muted">${esc((ev.store?ev.store+' ':'')+(ev.name||'TORNEO'))}</span></div><small>${ev.date?fmtDate(ev.date)+' · ':''}${esc(ev.fmt)}${ev.deck?' · '+esc(ev.deck):''}${ev.players?' · '+ev.players+' jug.':''}</small></div>${ev.place?`<span class="badge">${esc(ev.place)}</span>`:''}</div>
+   `).join(''):'<div class="empty">Los torneos compartidos aparecerán aquí.</div>'}</div>
+  `;
+ }
+}
+async function checkShareHash(){
+ const rawHash=String(location.hash||'');
+ const rawSearch=String(location.search||'');
+ const m=(rawHash+'&'+rawSearch).match(/seedshare=([A-Za-z0-9_%:-]+)/);
+ if(!m)return;
+ try{
+  const token=decodeURIComponent(m[1]);
+  if(history&&history.replaceState)history.replaceState(null,'',location.pathname+(rawSearch.replace(/[?&]?seedshare=[^&]+/g,'')));
+  const snap=await decodeSnapshotToken(token);
+  if(document.getElementById('firstRunModal').classList.contains('open'))window.pendingShareImport=snap;
+  else showCommunityImportPreview(snap);
+ }catch(err){showToast('Enlace compartido inválido')}
+}
+
+window.firstRunState={step:1,mode:'clean',format:'BO1',isEdit:false};
+function hasCustomUserMatches(){return data.matches.some(m=>!String(m.id||'').startsWith('hist-'))}
+function renderFirstRunModeChoices(){
+ const wrap=document.getElementById('firstRunModeChoices');if(!wrap)return;
+ const hasCustom=hasCustomUserMatches();
+ const opts=hasCustom?[
+  {id:'keep',ico:'💾',title:`Conservar tus datos actuales (${data.matches.length} partidas)`,desc:'Mantiene todo tu historial y torneos registrados; solo actualiza tu perfil y valores por defecto.'},
+  {id:'clean',ico:'✨',title:'Reiniciar perfil en blanco (0 partidas)',desc:'Borra las partidas actuales y deja los 14 arquetipos y 12 tiendas listos para empezar desde cero.'}
+ ]:[
+  {id:'clean',ico:'🚀',title:'Empezar en blanco (0 partidas)',desc:'Base limpia con 14 arquetipos y 12 tiendas precargadas, lista para registrar tu primer torneo.'},
+  {id:'historic',ico:'📊',title:'Cargar historial de ejemplo (59 partidas)',desc:'Incluye 59 partidas y 12 torneos para explorar el radar, evolución de Win Rate y podio al instante.'}
+ ];
+ if(!opts.some(o=>o.id===window.firstRunState.mode))window.firstRunState.mode=opts[0].id;
+ wrap.innerHTML=opts.map(o=>`<button type="button" class="choice-card${window.firstRunState.mode===o.id?' active':''}" onclick="pickFirstRunMode('${o.id}')"><span class="choice-ico">${o.ico}</span><span class="choice-body"><b>${esc(o.title)}</b><small>${esc(o.desc)}</small></span></button>`).join('');
+}
+function pickFirstRunMode(mode){window.firstRunState.mode=mode;renderFirstRunModeChoices()}
+function refreshFirstRunDeckSelect(){
+ const sel=document.getElementById('firstRunDeckSelect');if(!sel)return;
+ const prev=sel.value;
+ sel.innerHTML='<option value="">Sin mazo fijo (automático)</option>'+data.archetypes.map(a=>`<option value="${esc(a.name)}">${esc(a.name)}${a.color?' · '+esc(a.color):''}${a.type?' ('+esc(a.type)+')':''}</option>`).join('')+'<option value="__OTHER__">Otro mazo…</option>';
+ if(prev)sel.value=prev;
+}
+function onFirstRunDeckChange(){
+ const sel=document.getElementById('firstRunDeckSelect'),wrap=document.getElementById('firstRunDeckCustomWrap'),inp=document.getElementById('firstRunDeckCustom');
+ if(!sel||!wrap)return;
+ const isOther=sel.value==='__OTHER__';
+ wrap.classList.toggle('hidden',!isOther);
+ if(!isOther&&inp)inp.value='';
+}
+function setFirstRunDeckValue(rawDeck){
+ refreshFirstRunDeckSelect();
+ const sel=document.getElementById('firstRunDeckSelect'),inp=document.getElementById('firstRunDeckCustom');
+ const up=String(rawDeck||'').trim().toUpperCase();
+ if(!sel)return;
+ if(!up){sel.value='';if(inp)inp.value='';onFirstRunDeckChange();return}
+ const matchOpt=[...sel.options].find(o=>o.value.toUpperCase()===up);
+ if(matchOpt){sel.value=matchOpt.value;if(inp)inp.value=''}
+ else{sel.value='__OTHER__';if(inp)inp.value=up}
+ onFirstRunDeckChange();
+}
+function readFirstRunDeckValue(){
+ const sel=document.getElementById('firstRunDeckSelect'),inp=document.getElementById('firstRunDeckCustom');
+ if(!sel)return '';
+ if(sel.value==='__OTHER__')return String(inp?inp.value:'').trim().toUpperCase();
+ return String(sel.value||'').trim().toUpperCase();
+}
+function pickFirstRunFormat(fmt){
+ window.firstRunState.format=['BO1','BO3','BO5'].includes(fmt)?fmt:'BO1';
+ document.querySelectorAll('#firstRunFormatGroup .seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.fmt===window.firstRunState.format));
+}
+function renderFirstRunSummary(){
+ const box=document.getElementById('firstRunSummary');if(!box)return;
+ const modeLbl=window.firstRunState.mode==='clean'?'Perfil limpio (0 partidas)':(window.firstRunState.mode==='historic'?'Historial base (59 partidas)':`Conservar historial (${data.matches.length} partidas)`);
+ const pName=(document.getElementById('firstRunPlayerInput')?.value||'').trim()||'Sin definir';
+ const deck=readFirstRunDeckValue()||'Automático';
+ const store=readStoreFieldValue('firstRun')||'Sin definir';
+ const fmt=window.firstRunState.format||'BO1';
+ box.innerHTML=`
+  <div class="metricline"><span>Base inicial</span><b>${esc(modeLbl)}</b></div>
+  <div class="metricline"><span>Piloto</span><b>${esc(pName)}</b></div>
+  <div class="metricline"><span>Mazo principal</span><b>${esc(deck)}</b></div>
+  <div class="metricline"><span>Tienda habitual</span><b>${esc(store)}</b></div>
+  <div class="metricline"><span>Formato por defecto</span><b>${esc(fmt)}</b></div>
+ `;
+}
+function setFirstRunStep(step){
+ const s=Math.max(1,Math.min(3,Number(step)||1));
+ window.firstRunState.step=s;
+ [1,2,3].forEach(n=>{
+  const panel=document.getElementById('firstRunStep'+n);
+  if(panel)panel.classList.toggle('hidden',n!==s);
+  const tab=document.querySelector(`#firstRunSteps .onboard-step[data-step="${n}"]`);
+  if(tab){
+   tab.classList.toggle('active',n===s);
+   tab.classList.toggle('done',n<s);
+  }
+ });
+ if(s===3)renderFirstRunSummary();
+}
+function openFirstRun(isEdit=false){
+ const prof=normalizeProfile(data.profile);
+ const hasCustom=hasCustomUserMatches();
+ window.firstRunState={
+  step:1,
+  mode:hasCustom?'keep':(isEdit?(data.matches.length?'historic':'clean'):'clean'),
+  format:prof.defaultFormat||'BO1',
+  isEdit:Boolean(isEdit)
+ };
+ const titleEl=document.getElementById('firstRunTitle');
+ if(titleEl)titleEl.textContent=isEdit?'Editar perfil y primera ejecución':'Primera ejecución · SEEDLOG';
+ renderFirstRunModeChoices();
+ const pInp=document.getElementById('firstRunPlayerInput');
+ if(pInp)pInp.value=prof.playerName||'';
+ refreshFirstRunDeckSelect();
+ setFirstRunDeckValue(prof.mainDeck||'');
+ refreshStoreSelects();
+ setStoreFieldValue('firstRun',prof.homeStore||'');
+ pickFirstRunFormat(prof.defaultFormat||'BO1');
+ setFirstRunStep(1);
+ openModal('firstRunModal');
+}
+function finishFirstRun(launchTournament=false){
+ const mode=window.firstRunState.mode;
+ const pName=(document.getElementById('firstRunPlayerInput')?.value||'').trim();
+ const deck=readFirstRunDeckValue();
+ const store=readStoreFieldValue('firstRun');
+ const fmt=window.firstRunState.format||'BO1';
+ const prevPid=data.profile&&data.profile.playerId?data.profile.playerId:normalizeProfile({}).playerId;
+ if(mode==='clean'){
+  data=freshData(false);
+ }else if(mode==='historic'){
+  data=freshData(true);
+ }
+ if(deck&&!data.archetypes.some(a=>String(a.name||'').trim().toUpperCase()===deck)){
+  data.archetypes.push({id:uid(),name:deck,color:'',type:'',notes:'Añadido en primera ejecución'});
+ }
+ data.profile={
+  playerId:prevPid,
+  playerName:pName,
+  mainDeck:deck,
+  homeStore:store,
+  defaultFormat:fmt,
+  onboardingDone:true,
+  onboardingCompletedAt:Date.now()
+ };
+ closeModal('firstRunModal');
+ persist();
+ showToast(mode==='clean'?'Perfil limpio configurado':'Configuración inicial guardada');
+ if(window.pendingShareImport){const s=window.pendingShareImport;window.pendingShareImport=null;showCommunityImportPreview(s)}
+ else if(launchTournament)openTournament();
+}
+function skipFirstRun(){
+ data.profile=normalizeProfile(data.profile);
+ data.profile.onboardingDone=true;
+ if(!data.profile.onboardingCompletedAt)data.profile.onboardingCompletedAt=Date.now();
+ closeModal('firstRunModal');
+ persist();
+ showToast('Puedes configurar tu perfil en Ajustes cuando quieras');
+ if(window.pendingShareImport){const s=window.pendingShareImport;window.pendingShareImport=null;showCommunityImportPreview(s)}
+}
+function resetAll(){if(confirm('Esto borrará todos los datos locales. ¿Reiniciar e iniciar el asistente desde cero?')){localStorage.removeItem(STORAGE_KEY);data=freshData(false);persist();openFirstRun(false);showToast('Datos reiniciados')}}
 renderAll();
-if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!sessionStorage.getItem('seedlog_sw_rel_v18')){sessionStorage.setItem('seedlog_sw_rel_v18','1');location.reload()}});navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r&&r.update&&r.update()).catch(()=>{})})}
+if(window.shouldAutoOpenFirstRun){window.shouldAutoOpenFirstRun=false;openFirstRun(false)}
+checkShareHash();
+window.addEventListener('hashchange',checkShareHash);
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!sessionStorage.getItem('seedlog_sw_rel_v20')){sessionStorage.setItem('seedlog_sw_rel_v20','1');location.reload()}});navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r&&r.update&&r.update()).catch(()=>{})})}
 </script>
 </body></html>
