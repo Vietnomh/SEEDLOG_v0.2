@@ -1,4 +1,4 @@
-const CACHE='seedlog-v10-cache';
+const CACHE='seedlog-v15-cache';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./apple-touch-icon.png','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install',e=>{
@@ -14,7 +14,7 @@ self.addEventListener('activate',e=>{
 self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET')return;
  const url=new URL(e.request.url);
- if(url.pathname.startsWith('/api/'))return;
+ if(url.origin!==location.origin||url.pathname.startsWith('/api/'))return;
  const isHtml=e.request.mode==='navigate'||url.pathname.endsWith('/')||url.pathname.endsWith('.html');
  if(isHtml){
   e.respondWith(
