@@ -110,10 +110,15 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
 .color-dots{display:inline-flex;align-items:center;gap:3px}
 .color-dot{width:8px;height:8px;border-radius:999px;display:inline-block;border:1px solid #ffffff38}
 .type-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;font-size:8.5px;font-weight:800;letter-spacing:.03em;border:1px solid #2b5478;background:#0a223a;color:#d6ecff;vertical-align:middle;white-space:nowrap}
-.type-chip.t-aggro{border-color:#ff5d7366;background:#3a1423;color:#ff9aa8}
-.type-chip.t-midrange{border-color:#f5b94266;background:#33260f;color:#ffd885}
-.type-chip.t-control{border-color:#39c8ff66;background:#0c2e4a;color:#9de3ff}
-.type-chip.t-combo{border-color:#a855f766;background:#2a1742;color:#dfb8ff}
+.type-chip.t-aggro{border-color:#ff5d7388;background:#3a1423;color:#ff9aa8}
+.type-chip.t-midrange{border-color:#f8fafc88;background:#1e293b;color:#ffffff}
+.type-chip.t-control{border-color:#39c8ff88;background:#0c2e4a;color:#9de3ff}
+.type-chip.t-combo{border-color:#a855f788;background:#2a1742;color:#dfb8ff}
+.opp-preview{margin-top:8px;padding:8px 11px 8px 14px;border-radius:11px;border:1px solid #1e476b;background:#07172b;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;position:relative;overflow:hidden}
+.opp-preview .deck-stripe{width:4px}
+.wr-chart-wrap{position:relative;user-select:none;-webkit-user-select:none}
+.wr-tooltip{position:absolute;z-index:5;pointer-events:none;background:#07182ef2;border:1px solid #39c8ffaa;border-radius:11px;padding:7px 10px;box-shadow:0 10px 24px #000a;font-size:10px;line-height:1.35;min-width:142px;max-width:210px;transform:translate(-50%,-100%);opacity:0;transition:opacity .1s ease}
+.wr-tooltip.show{opacity:1}
 .macro-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
 @media(min-width:520px){.macro-grid{grid-template-columns:repeat(4,1fr)}}
 .podium-card{margin-top:11px;background:linear-gradient(150deg,#0c233f,#071528);border-color:#265b84}
@@ -134,6 +139,14 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
 .place-pill.p1{border-color:#ffc86b88;background:#32260f;color:#ffd982}
 .place-pill.p2{border-color:#cbd5e188;background:#1d2b3e;color:#e2e8f0}
 .place-pill.p3{border-color:#e08c5588;background:#2c1d17;color:#f3b083}
+.status-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}
+.status-pill.live{border:1px solid #29d18788;background:#0f3a2b;color:#6ef5b6}
+.status-pill.drop{border:1px solid #ff6d8288;background:#3a1624;color:#ff9aa8}
+.status-pill.done{border:1px solid #2b5a80;background:#0a233d;color:#9bd8ff}
+.quick-picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.quick-pick{border:1px solid #25567c;background:#091d33;color:#cbe5fb;border-radius:9px;padding:6px 10px;font-size:11px;font-weight:700}
+.quick-pick.active{border-color:#39c8ff;background:#103a5c;color:#ffffff}
+.hidden{display:none!important}
 .matchup-card{cursor:pointer;transition:border-color .15s;position:relative;overflow:hidden;padding-left:18px}
 .deck-stripe{position:absolute;left:0;top:0;bottom:0;width:5px}
 .matchup-card.open{border-color:var(--line2)}
@@ -290,50 +303,90 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
 </div>
 
 <!-- Match modal -->
-<div class="modalback" id="matchModal"><div class="modal"><div class="modalhead"><h2>Registrar partida</h2><button class="close" onclick="closeMatchModal()">×</button></div>
+<div class="modalback" id="matchModal"><div class="modal"><div class="modalhead"><h2 id="matchModalTitle">Registrar partida</h2><button class="close" onclick="closeMatchModal()">×</button></div>
 <form id="matchForm">
- <div class="formgrid"><div class="field"><label>Fecha</label><input class="input" type="date" name="date"></div><div class="field"><label>Formato</label><select class="select" name="format"><option>BO1</option><option>BO3</option><option>BO5</option></select></div></div>
- <div class="field"><label>Ronda</label><input class="input" type="number" min="1" name="round" placeholder="1"></div>
- <div class="field"><label>Mi arquetipo / mazo</label><select class="select" name="myDeck" id="matchMyDeck"><option value="">Selecciona tu arquetipo</option></select></div>
- <div class="formgrid"><div class="field"><label>Arquetipo rival</label><input class="input" name="opponent" placeholder="Ej. Aerial ZZ" required></div><div class="field"><label>Color rival</label><select class="select" name="color"><option value="">No indicado</option><option>RW</option><option>UG</option><option>UW</option><option>GP</option><option>UP</option><option>UR</option><option>PW</option><option>Otros</option></select></div></div>
+ <input type="hidden" name="date">
+ <input type="hidden" name="format" value="BO1">
+ <input type="hidden" name="myDeck">
+ <input type="hidden" name="tournamentId">
+ <input type="hidden" name="color" value="">
+ <div class="field"><label>Ronda</label><input class="input" type="number" min="1" name="round" placeholder="1" required></div>
+ <div class="field">
+  <label>Mazo rival</label>
+  <select class="select" name="opponentSelect" id="matchOpponentSelect" onchange="onOpponentSelectChange()" required></select>
+  <div id="matchOppPreview" class="opp-preview hidden"></div>
+ </div>
+ <div class="field hidden" id="matchOpponentCustomWrap"><label>Otro mazo rival</label><input class="input" name="opponentCustom" id="matchOpponentCustom" placeholder="Nombre del mazo rival"></div>
  <div class="formgrid"><div class="field"><label>Posición</label><select class="select" name="position"><option value="first">Primero</option><option value="second">Segundo</option></select></div><div class="field"><label>Resultado</label><select class="select" name="result"><option value="W">Victoria</option><option value="L">Derrota</option></select></div></div>
- <div class="formgrid"><div class="field"><label>Marcador BO3 (opcional)</label><input class="input" name="score" placeholder="2-1"></div><div class="field"><label>Mulligan</label><select class="select" name="mulligan"><option value="">No informado</option><option value="yes">Sí (hice mulligan)</option><option value="no">No (sin mulligan)</option></select></div></div>
- <div class="formgrid"><div class="field"><label>Tienda / evento</label><input class="input" name="store" placeholder="Ej. FENIX"></div><div class="field"><label>Torneo (opcional)</label><select class="select" name="tournamentId" id="matchTournament"><option value="">No asignado</option></select></div></div>
+ <div class="formgrid">
+  <div class="field"><label>Mulligan</label><select class="select" name="mulligan"><option value="">No informado</option><option value="yes">Sí (hice mulligan)</option><option value="no">No (sin mulligan)</option></select></div>
+  <div class="field"><label>Tienda</label><select class="select" name="storeSelect" id="matchStoreSelect" onchange="onStoreSelectChange('match')"></select></div>
+ </div>
+ <div class="field hidden" id="matchStoreCustomWrap"><label>Otra tienda</label><input class="input" name="storeCustom" id="matchStoreCustom" placeholder="Ej. FENIX"></div>
  <div class="field"><label>Notas de partida</label><textarea class="textarea" name="notes" rows="3" placeholder="Mulligan, secuencia clave, shields, errores, condición de victoria…"></textarea></div>
  <div class="modalfoot"><button type="button" class="secondary" onclick="closeMatchModal()">Cancelar</button><button class="primary" type="submit">Guardar partida</button></div>
 </form></div></div>
 
-<!-- Tournament modal -->
-<div class="modalback" id="tournamentModal"><div class="modal"><div class="modalhead"><h2>Nuevo torneo</h2><button class="close" onclick="closeModal('tournamentModal')">×</button></div>
+<!-- Tournament modal (registro en vivo) -->
+<div class="modalback" id="tournamentModal"><div class="modal"><div class="modalhead"><h2>Nuevo torneo en vivo</h2><button class="close" onclick="closeModal('tournamentModal')">×</button></div>
 <form id="tournamentForm">
- <div class="field"><label>Tipo de evento</label><select class="select" name="name" required><option value="">Selecciona el evento</option><option>Casual</option><option>Local</option><option>Newtype</option><option>Regional</option><option>Finals</option></select></div>
- <div class="formgrid"><div class="field"><label>Fecha</label><input class="input" type="date" name="date"></div><div class="field"><label>Rondas</label><input class="input" name="rounds" type="number" min="1" placeholder="5" required></div></div>
- <div class="formgrid"><div class="field"><label>Victorias</label><input class="input" name="wins" type="number" min="0" value="0"></div><div class="field"><label>Derrotas</label><input class="input" name="losses" type="number" min="0" value="0"></div></div>
- <div class="formgrid"><div class="field"><label>Puesto final</label><input class="input" name="placement" placeholder="Top 16 / 27.º"></div><div class="field"><label>Tienda / ciudad</label><input class="input" name="store" placeholder="FENIX"></div></div>
+ <div class="field"><label>Tipo de evento</label><select class="select" name="name" required><option value="">Selecciona el evento</option><option>Casual</option><option>Local</option><option>2v2</option><option>3v3</option><option>Newtype</option><option>Regional</option><option>Finals</option></select></div>
+ <div class="formgrid">
+  <div class="field"><label>Formato</label><select class="select" name="format"><option value="BO1">BO1</option><option value="BO3">BO3</option><option value="BO5">BO5</option></select></div>
+  <div class="field"><label>Fecha</label><input class="input" type="date" name="date"></div>
+ </div>
+ <div class="field"><label>Tienda</label><select class="select" name="storeSelect" id="tournamentStoreSelect" onchange="onStoreSelectChange('tournament')" required></select></div>
+ <div class="field hidden" id="tournamentStoreCustomWrap"><label>Otra tienda</label><input class="input" name="storeCustom" id="tournamentStoreCustom" placeholder="Ej. FENIX"></div>
  <div class="field"><label>Mazo utilizado</label><select class="select" name="deck" id="tournamentDeck" required><option value="">Selecciona tu arquetipo</option></select></div>
- <div class="field"><label>Notas</label><textarea class="textarea" name="notes" rows="2"></textarea></div>
- <div class="modalfoot"><button type="button" class="secondary" onclick="closeModal('tournamentModal')">Cancelar</button><button class="primary" type="submit">Guardar torneo</button></div>
+ <div class="field"><label>Notas</label><textarea class="textarea" name="notes" rows="2" placeholder="Observaciones del torneo…"></textarea></div>
+ <div class="modalfoot"><button type="button" class="secondary" onclick="closeModal('tournamentModal')">Cancelar</button><button class="primary" type="submit">Comenzar torneo →</button></div>
 </form></div></div>
 
 <!-- Tournament matches modal -->
 <div class="modalback" id="tournamentMatchesModal"><div class="modal"><div class="modalhead"><h2 id="tournamentMatchesTitle">Matches del torneo</h2><button class="close" onclick="closeModal('tournamentMatchesModal')">×</button></div>
  <div id="tournamentMatchesSummary" class="card" style="margin-bottom:12px"></div>
- <div class="sectionhead"><h2>Partidas registradas</h2><span class="sub" id="tournamentMatchCount">0 matches</span></div>
+ <div class="sectionhead"><h2>Rondas del torneo</h2><span class="sub" id="tournamentMatchCount">0 rondas</span></div>
  <div id="tournamentMatchesList" class="list"></div>
- <div class="modalfoot"><button type="button" class="secondary" onclick="closeModal('tournamentMatchesModal')">Cerrar</button><button type="button" class="primary" onclick="addTournamentMatch()">＋ Registrar match</button></div>
+ <div class="modalfoot" style="flex-wrap:wrap">
+  <button type="button" class="secondary" onclick="closeModal('tournamentMatchesModal')">Cerrar</button>
+  <button type="button" class="primary" id="btnAddNextRound" onclick="addTournamentMatch()">＋ Ronda 1</button>
+  <button type="button" class="primary" id="btnFinishTournament" style="background:linear-gradient(135deg,#138a62,#0c4f3b);border-color:#29d187" onclick="openFinishTournament()">🏁 Terminar torneo</button>
+ </div>
 </div></div>
+
+ <!-- Finish tournament modal -->
+<div class="modalback" id="finishTournamentModal"><div class="modal"><div class="modalhead"><h2>Terminar torneo</h2><button class="close" onclick="closeModal('finishTournamentModal')">×</button></div>
+<form id="finishTournamentForm">
+ <div id="finishTournamentRecap" class="card" style="margin-bottom:12px"></div>
+ <div class="field"><label>Estado de cierre</label><select class="select" name="dropped"><option value="false">Completado (terminé el torneo)</option><option value="true">Drop (me retiré antes)</option></select></div>
+ <div class="formgrid">
+  <div class="field"><label>Puesto final</label><input class="input" name="placement" id="finishPlacementInput" placeholder="Ej. 1.º / Top 4 / 5.º"></div>
+  <div class="field"><label>Cantidad de jugadores</label><input class="input" type="number" min="2" name="players" id="finishPlayersInput" placeholder="Ej. 16"></div>
+ </div>
+ <div class="quick-picks" style="margin-top:-2px;margin-bottom:12px">
+  <button type="button" class="quick-pick" onclick="pickFinishPlacement('1.º')">1.º</button>
+  <button type="button" class="quick-pick" onclick="pickFinishPlacement('2.º')">2.º</button>
+  <button type="button" class="quick-pick" onclick="pickFinishPlacement('3.º')">3.º</button>
+  <button type="button" class="quick-pick" onclick="pickFinishPlacement('Top 4')">Top 4</button>
+  <button type="button" class="quick-pick" onclick="pickFinishPlacement('Top 8')">Top 8</button>
+  <button type="button" class="quick-pick" onclick="pickFinishPlacement('Top 16')">Top 16</button>
+ </div>
+ <div class="field"><label>Notas finales</label><textarea class="textarea" name="notes" rows="2" placeholder="Balance final, premios, ajustes al mazo…"></textarea></div>
+ <div class="modalfoot"><button type="button" class="secondary" onclick="closeModal('finishTournamentModal')">Volver</button><button type="submit" class="primary" style="background:linear-gradient(135deg,#138a62,#0c4f3b);border-color:#29d187">Guardar cierre</button></div>
+</form></div></div>
 
 <!-- Archetype modal -->
 <div class="modalback" id="archetypeModal"><div class="modal"><div class="modalhead"><h2 id="archetypeModalTitle">Añadir arquetipo</h2><button class="close" onclick="closeModal('archetypeModal')">×</button></div>
-<form id="archetypeForm"><div class="field"><label>Nombre</label><input class="input" name="name" placeholder="Ej. Sazabi Qubeley" required></div><div class="formgrid"><div class="field"><label>Color</label><input class="input" name="color" placeholder="RW / UG / UP"></div><div class="field"><label>Tipo de arquetipo</label><select class="select" name="type"><option value="">Sin especificar</option><option value="Aggro">Aggro</option><option value="Aggro/Midrange">Aggro/Midrange</option><option value="Midrange">Midrange</option><option value="Midrange/Combo">Midrange/Combo</option><option value="Midrange/Control">Midrange/Control</option><option value="Control">Control</option><option value="Control/Combo">Control/Combo</option><option value="Combo">Combo</option></select></div></div><div class="field"><label>Notas</label><textarea class="textarea" name="notes" rows="2"></textarea></div><div class="modalfoot"><button type="button" class="secondary" onclick="closeModal('archetypeModal')">Cancelar</button><button class="primary" type="submit">Guardar</button></div></form>
+<form id="archetypeForm"><div class="field"><label>Nombre</label><input class="input" name="name" placeholder="Ej. Sazabi Qubeley" required></div><div class="formgrid"><div class="field"><label>Color</label><input class="input" name="color" placeholder="RW / UG / UP"></div><div class="field"><label>Tipología</label><select class="select" name="type"><option value="">Sin especificar</option><option value="Aggro">Aggro</option><option value="Aggro/Midrange">Aggro/Midrange</option><option value="Midrange">Midrange</option><option value="Midrange/Combo">Midrange/Combo</option><option value="Midrange/Control">Midrange/Control</option><option value="Control">Control</option><option value="Control/Combo">Control/Combo</option><option value="Combo">Combo</option></select></div></div><div class="field"><label>Notas</label><textarea class="textarea" name="notes" rows="2"></textarea></div><div class="modalfoot"><button type="button" class="secondary" onclick="closeModal('archetypeModal')">Cancelar</button><button class="primary" type="submit">Guardar</button></div></form>
 </div></div>
 
 <div class="toast" id="toast"></div>
 <script>
 const STORAGE_KEY='seedlog.v2';
-const HISTORIC_MATCHES=[{"id":"hist-001","created":1795824000000,"date":"2026-11-28","myDeck":"SAZABI QUBELEY","opponent":"SAZABI QUBELEY","color":"GP","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"FENIX","event":"LOCAL 10","round":1,"placement":"1.º (3-0)","notes":"","source":"historical-image"},{"id":"hist-002","created":1795824000001,"date":"2026-11-28","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM BLOQUER","color":"UW","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"FENIX","event":"LOCAL 10","round":2,"placement":"1.º (3-0)","notes":"","source":"historical-image"},{"id":"hist-003","created":1795824000002,"date":"2026-11-28","myDeck":"SAZABI QUBELEY","opponent":"MF","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FENIX","event":"LOCAL 10","round":3,"placement":"1.º (3-0)","notes":"","source":"historical-image"},{"id":"hist-004","created":1795824000003,"date":"2026-11-28","myDeck":"SAZABI QUBELEY","opponent":"MF","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 15","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-005","created":1795824000004,"date":"2026-11-28","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM TEKKADAN","color":"UP","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 15","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-006","created":1795824000005,"date":"2026-11-28","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 15","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-007","created":1795824000006,"date":"2026-11-28","myDeck":"SAZABI QUBELEY","opponent":"UNICORN BANAGER","color":"UG","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 15","round":4,"placement":"","notes":"","source":"historical-image"},{"id":"hist-008","created":1795910400007,"date":"2026-11-29","myDeck":"SAZABI QUBELEY","opponent":"ORB AGGRO","color":"UR","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"ROYALCARDS","event":"LOCAL 11","round":1,"placement":"3.º","notes":"","source":"historical-image"},{"id":"hist-009","created":1795910400008,"date":"2026-11-29","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"ROYALCARDS","event":"LOCAL 11","round":2,"placement":"3.º","notes":"","source":"historical-image"},{"id":"hist-010","created":1795910400009,"date":"2026-11-29","myDeck":"SAZABI QUBELEY","opponent":"LONDO BELL","color":"UG","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"ROYALCARDS","event":"LOCAL 11","round":3,"placement":"3.º","notes":"","source":"historical-image"},{"id":"hist-011","created":1795910400010,"date":"2026-11-29","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"ROYALCARDS","event":"LOCAL 11","round":4,"placement":"3.º","notes":"","source":"historical-image"},{"id":"hist-012","created":1795996800011,"date":"2026-11-30","myDeck":"SAZABI QUBELEY","opponent":"MF","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"FILECITY","event":"LOCAL 15","round":1,"placement":"5.º","notes":"","source":"historical-image"},{"id":"hist-013","created":1795996800012,"date":"2026-11-30","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"LOCAL 15","round":2,"placement":"5.º","notes":"","source":"historical-image"},{"id":"hist-014","created":1795996800013,"date":"2026-11-30","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"LOCAL 15","round":3,"placement":"5.º","notes":"","source":"historical-image"},{"id":"hist-015","created":1795996800014,"date":"2026-11-30","myDeck":"SAZABI QUBELEY","opponent":"MARINES","color":"UP","position":"second","format":"BO1","result":"L","score":"","tournamentId":"","store":"FILECITY","event":"LOCAL 15","round":4,"placement":"5.º","notes":"","source":"historical-image"},{"id":"hist-016","created":1796083200015,"date":"2026-12-01","myDeck":"SAZABI QUBELEY","opponent":"LONDO BELL","color":"UG","position":"second","format":"BO1","result":"L","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 18","round":1,"placement":"10.º","notes":"","source":"historical-image"},{"id":"hist-017","created":1796083200016,"date":"2026-12-01","myDeck":"SAZABI QUBELEY","opponent":"LONDO BELL","color":"UG","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 18","round":2,"placement":"10.º","notes":"","source":"historical-image"},{"id":"hist-018","created":1796083200017,"date":"2026-12-01","myDeck":"SAZABI QUBELEY","opponent":"SAZABI QUBELEY","color":"GP","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 18","round":3,"placement":"10.º","notes":"","source":"historical-image"},{"id":"hist-019","created":1796083200018,"date":"2026-12-01","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 18","round":4,"placement":"10.º","notes":"","source":"historical-image"},{"id":"hist-020","created":1796169600019,"date":"2026-12-02","myDeck":"SAZABI QUBELEY","opponent":"MF","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"FENIX","event":"LOCAL 20","round":1,"placement":"9.º","notes":"","source":"historical-image"},{"id":"hist-021","created":1796169600020,"date":"2026-12-02","myDeck":"SAZABI QUBELEY","opponent":"LONDO BELL","color":"UG","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FENIX","event":"LOCAL 20","round":2,"placement":"9.º","notes":"","source":"historical-image"},{"id":"hist-022","created":1796169600021,"date":"2026-12-02","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"FENIX","event":"LOCAL 20","round":3,"placement":"9.º","notes":"","source":"historical-image"},{"id":"hist-023","created":1796169600022,"date":"2026-12-02","myDeck":"SAZABI QUBELEY","opponent":"MF","color":"RW","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"FENIX","event":"LOCAL 20","round":4,"placement":"9.º","notes":"","source":"historical-image"},{"id":"hist-024","created":1796256000023,"date":"2026-12-03","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM BANSHEE","color":"UR","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"OOPS","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-025","created":1796256000024,"date":"2026-12-03","myDeck":"SAZABI QUBELEY","opponent":"SAZABI QUBELEY","color":"GP","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"OOPS","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-026","created":1796256000025,"date":"2026-12-03","myDeck":"SAZABI QUBELEY","opponent":"MARINES","color":"UP","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-027","created":1796256000026,"date":"2026-12-03","myDeck":"SAZABI QUBELEY","opponent":"GJALLARHORN","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":4,"placement":"","notes":"","source":"historical-image"},{"id":"hist-028","created":1796342400027,"date":"2026-12-04","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM BLOQUER","color":"UW","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-029","created":1796342400028,"date":"2026-12-04","myDeck":"SAZABI QUBELEY","opponent":"SAZABI QUBELEY","color":"GP","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"FILECITY","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-030","created":1796342400029,"date":"2026-12-04","myDeck":"SAZABI QUBELEY","opponent":"LONDO BELL","color":"UG","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-031","created":1796428800030,"date":"2026-12-05","myDeck":"SAZABI QUBELEY","opponent":"X","color":"UP","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-032","created":1796428800031,"date":"2026-12-05","myDeck":"SAZABI QUBELEY","opponent":"ONE YEAR","color":"UG","position":"second","format":"BO1","result":"L","score":"","tournamentId":"","store":"FILECITY","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-033","created":1796428800032,"date":"2026-12-05","myDeck":"SAZABI QUBELEY","opponent":"LONDO BELL","color":"UG","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"FILECITY","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-034","created":1796428800033,"date":"2026-12-05","myDeck":"SAZABI QUBELEY","opponent":"DESTINY BLOQUER","color":"PW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":4,"placement":"","notes":"","source":"historical-image"},{"id":"hist-035","created":1796428800034,"date":"2026-12-05","myDeck":"SAZABI QUBELEY","opponent":"SAZABI QUBELEY","color":"GP","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"M4E","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-036","created":1796428800035,"date":"2026-12-05","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"M4E","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-037","created":1796428800036,"date":"2026-12-05","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM BLOQUER","color":"UW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"M4E","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-038","created":1796428800037,"date":"2026-12-05","myDeck":"SAZABI QUBELEY","opponent":"SAZABI QUBELEY","color":"GP","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"M4E","event":"","round":4,"placement":"","notes":"","source":"historical-image"},{"id":"hist-039","created":1796428800038,"date":"2026-12-05","myDeck":"SAZABI QUBELEY","opponent":"MF","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"M4E","event":"","round":5,"placement":"","notes":"","source":"historical-image"},{"id":"hist-040","created":1796515200039,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM BLOQUER","color":"UW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-041","created":1796515200040,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM BLOQUER","color":"UW","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-042","created":1796515200041,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"LONDO BELL","color":"UG","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"OOPS","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-043","created":1796515200042,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"LONDO BELL","color":"UG","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-044","created":1796515200043,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"LONDO BELL","color":"UG","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"OOPS","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-045","created":1796515200044,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"OOPS","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-046","created":1796515200045,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-047","created":1796515200046,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-048","created":1796515200047,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":4,"placement":"","notes":"","source":"historical-image"},{"id":"hist-049","created":1796515200048,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":4,"placement":"","notes":"","source":"historical-image"},{"id":"hist-050","created":1796515200049,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"MF","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":5,"placement":"","notes":"","source":"historical-image"},{"id":"hist-051","created":1796515200050,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"MF","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"OOPS","event":"","round":5,"placement":"","notes":"","source":"historical-image"},{"id":"hist-052","created":1796515200051,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"MF","color":"RW","position":"second","format":"BO1","result":"L","score":"","tournamentId":"","store":"OOPS","event":"","round":5,"placement":"","notes":"","source":"historical-image"},{"id":"hist-053","created":1796601600052,"date":"2026-12-07","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM BLOQUER","color":"UW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-054","created":1796601600053,"date":"2026-12-07","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM BLOQUER","color":"UW","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-055","created":1796601600054,"date":"2026-12-07","myDeck":"SAZABI QUBELEY","opponent":"LONDO BELL","color":"UG","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-056","created":1796601600055,"date":"2026-12-07","myDeck":"SAZABI QUBELEY","opponent":"LONDO BELL","color":"UG","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-057","created":1796601600056,"date":"2026-12-07","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM BLOQUER","color":"UW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-058","created":1796601600057,"date":"2026-12-07","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM BLOQUER","color":"UW","position":"second","format":"BO1","result":"L","score":"","tournamentId":"","store":"FILECITY","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-059","created":1796601600058,"date":"2026-12-07","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM BLOQUER","color":"UW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"FILECITY","event":"","round":3,"placement":"","notes":"","source":"historical-image"}];
+const HISTORIC_MATCHES=[{"id":"hist-001","created":1795824000000,"date":"2026-11-28","myDeck":"SAZABI QUBELEY","opponent":"SAZABI QUBELEY","color":"GP","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"FENIX","event":"LOCAL 10","round":1,"placement":"1.º (3-0)","notes":"","source":"historical-image"},{"id":"hist-002","created":1795824000001,"date":"2026-11-28","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM BLOQUER","color":"UW","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"FENIX","event":"LOCAL 10","round":2,"placement":"1.º (3-0)","notes":"","source":"historical-image"},{"id":"hist-003","created":1795824000002,"date":"2026-11-28","myDeck":"SAZABI QUBELEY","opponent":"G F1GHTERS (MF)","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FENIX","event":"LOCAL 10","round":3,"placement":"1.º (3-0)","notes":"","source":"historical-image"},{"id":"hist-004","created":1795824000003,"date":"2026-11-28","myDeck":"SAZABI QUBELEY","opponent":"G F1GHTERS (MF)","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 15","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-005","created":1795824000004,"date":"2026-11-28","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM TEKKADAN","color":"UP","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 15","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-006","created":1795824000005,"date":"2026-11-28","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 15","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-007","created":1795824000006,"date":"2026-11-28","myDeck":"SAZABI QUBELEY","opponent":"UNICORN BANAGER","color":"UG","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 15","round":4,"placement":"","notes":"","source":"historical-image"},{"id":"hist-008","created":1795910400007,"date":"2026-11-29","myDeck":"SAZABI QUBELEY","opponent":"ORB AGGRO","color":"UR","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"ROYALCARD","event":"LOCAL 11","round":1,"placement":"3.º","notes":"","source":"historical-image"},{"id":"hist-009","created":1795910400008,"date":"2026-11-29","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"ROYALCARD","event":"LOCAL 11","round":2,"placement":"3.º","notes":"","source":"historical-image"},{"id":"hist-010","created":1795910400009,"date":"2026-11-29","myDeck":"SAZABI QUBELEY","opponent":"LONDO BELL","color":"UG","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"ROYALCARD","event":"LOCAL 11","round":3,"placement":"3.º","notes":"","source":"historical-image"},{"id":"hist-011","created":1795910400010,"date":"2026-11-29","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"ROYALCARD","event":"LOCAL 11","round":4,"placement":"3.º","notes":"","source":"historical-image"},{"id":"hist-012","created":1795996800011,"date":"2026-11-30","myDeck":"SAZABI QUBELEY","opponent":"G F1GHTERS (MF)","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"FILECITY","event":"LOCAL 15","round":1,"placement":"5.º","notes":"","source":"historical-image"},{"id":"hist-013","created":1795996800012,"date":"2026-11-30","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"LOCAL 15","round":2,"placement":"5.º","notes":"","source":"historical-image"},{"id":"hist-014","created":1795996800013,"date":"2026-11-30","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"LOCAL 15","round":3,"placement":"5.º","notes":"","source":"historical-image"},{"id":"hist-015","created":1795996800014,"date":"2026-11-30","myDeck":"SAZABI QUBELEY","opponent":"MARINES","color":"UP","position":"second","format":"BO1","result":"L","score":"","tournamentId":"","store":"FILECITY","event":"LOCAL 15","round":4,"placement":"5.º","notes":"","source":"historical-image"},{"id":"hist-016","created":1796083200015,"date":"2026-12-01","myDeck":"SAZABI QUBELEY","opponent":"LONDO BELL","color":"UG","position":"second","format":"BO1","result":"L","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 18","round":1,"placement":"10.º","notes":"","source":"historical-image"},{"id":"hist-017","created":1796083200016,"date":"2026-12-01","myDeck":"SAZABI QUBELEY","opponent":"LONDO BELL","color":"UG","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 18","round":2,"placement":"10.º","notes":"","source":"historical-image"},{"id":"hist-018","created":1796083200017,"date":"2026-12-01","myDeck":"SAZABI QUBELEY","opponent":"SAZABI QUBELEY","color":"GP","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 18","round":3,"placement":"10.º","notes":"","source":"historical-image"},{"id":"hist-019","created":1796083200018,"date":"2026-12-01","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 18","round":4,"placement":"10.º","notes":"","source":"historical-image"},{"id":"hist-020","created":1796169600019,"date":"2026-12-02","myDeck":"SAZABI QUBELEY","opponent":"G F1GHTERS (MF)","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"FENIX","event":"LOCAL 20","round":1,"placement":"9.º","notes":"","source":"historical-image"},{"id":"hist-021","created":1796169600020,"date":"2026-12-02","myDeck":"SAZABI QUBELEY","opponent":"LONDO BELL","color":"UG","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FENIX","event":"LOCAL 20","round":2,"placement":"9.º","notes":"","source":"historical-image"},{"id":"hist-022","created":1796169600021,"date":"2026-12-02","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"FENIX","event":"LOCAL 20","round":3,"placement":"9.º","notes":"","source":"historical-image"},{"id":"hist-023","created":1796169600022,"date":"2026-12-02","myDeck":"SAZABI QUBELEY","opponent":"G F1GHTERS (MF)","color":"RW","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"FENIX","event":"LOCAL 20","round":4,"placement":"9.º","notes":"","source":"historical-image"},{"id":"hist-024","created":1796256000023,"date":"2026-12-03","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM BANSHEE","color":"UR","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"OOPS","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-025","created":1796256000024,"date":"2026-12-03","myDeck":"SAZABI QUBELEY","opponent":"SAZABI QUBELEY","color":"GP","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"OOPS","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-026","created":1796256000025,"date":"2026-12-03","myDeck":"SAZABI QUBELEY","opponent":"MARINES","color":"UP","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-027","created":1796256000026,"date":"2026-12-03","myDeck":"SAZABI QUBELEY","opponent":"GJALLARHORN","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":4,"placement":"","notes":"","source":"historical-image"},{"id":"hist-028","created":1796342400027,"date":"2026-12-04","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM BLOQUER","color":"UW","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-029","created":1796342400028,"date":"2026-12-04","myDeck":"SAZABI QUBELEY","opponent":"SAZABI QUBELEY","color":"GP","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"FILECITY","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-030","created":1796342400029,"date":"2026-12-04","myDeck":"SAZABI QUBELEY","opponent":"LONDO BELL","color":"UG","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-031","created":1796428800030,"date":"2026-12-05","myDeck":"SAZABI QUBELEY","opponent":"X","color":"UP","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-032","created":1796428800031,"date":"2026-12-05","myDeck":"SAZABI QUBELEY","opponent":"ONE YEAR","color":"UG","position":"second","format":"BO1","result":"L","score":"","tournamentId":"","store":"FILECITY","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-033","created":1796428800032,"date":"2026-12-05","myDeck":"SAZABI QUBELEY","opponent":"LONDO BELL","color":"UG","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"FILECITY","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-034","created":1796428800033,"date":"2026-12-05","myDeck":"SAZABI QUBELEY","opponent":"DESTINY BLOQUER","color":"PW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":4,"placement":"","notes":"","source":"historical-image"},{"id":"hist-035","created":1796428800034,"date":"2026-12-05","myDeck":"SAZABI QUBELEY","opponent":"SAZABI QUBELEY","color":"GP","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"M4E","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-036","created":1796428800035,"date":"2026-12-05","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"M4E","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-037","created":1796428800036,"date":"2026-12-05","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM BLOQUER","color":"UW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"M4E","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-038","created":1796428800037,"date":"2026-12-05","myDeck":"SAZABI QUBELEY","opponent":"SAZABI QUBELEY","color":"GP","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"M4E","event":"","round":4,"placement":"","notes":"","source":"historical-image"},{"id":"hist-039","created":1796428800038,"date":"2026-12-05","myDeck":"SAZABI QUBELEY","opponent":"G F1GHTERS (MF)","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"M4E","event":"","round":5,"placement":"","notes":"","source":"historical-image"},{"id":"hist-040","created":1796515200039,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM BLOQUER","color":"UW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-041","created":1796515200040,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM BLOQUER","color":"UW","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-042","created":1796515200041,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"LONDO BELL","color":"UG","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"OOPS","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-043","created":1796515200042,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"LONDO BELL","color":"UG","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-044","created":1796515200043,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"LONDO BELL","color":"UG","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"OOPS","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-045","created":1796515200044,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"OOPS","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-046","created":1796515200045,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-047","created":1796515200046,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-048","created":1796515200047,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":4,"placement":"","notes":"","source":"historical-image"},{"id":"hist-049","created":1796515200048,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":4,"placement":"","notes":"","source":"historical-image"},{"id":"hist-050","created":1796515200049,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"G F1GHTERS (MF)","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":5,"placement":"","notes":"","source":"historical-image"},{"id":"hist-051","created":1796515200050,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"G F1GHTERS (MF)","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"OOPS","event":"","round":5,"placement":"","notes":"","source":"historical-image"},{"id":"hist-052","created":1796515200051,"date":"2026-12-06","myDeck":"SAZABI QUBELEY","opponent":"G F1GHTERS (MF)","color":"RW","position":"second","format":"BO1","result":"L","score":"","tournamentId":"","store":"OOPS","event":"","round":5,"placement":"","notes":"","source":"historical-image"},{"id":"hist-053","created":1796601600052,"date":"2026-12-07","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM BLOQUER","color":"UW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-054","created":1796601600053,"date":"2026-12-07","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM BLOQUER","color":"UW","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-055","created":1796601600054,"date":"2026-12-07","myDeck":"SAZABI QUBELEY","opponent":"LONDO BELL","color":"UG","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-056","created":1796601600055,"date":"2026-12-07","myDeck":"SAZABI QUBELEY","opponent":"LONDO BELL","color":"UG","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-057","created":1796601600056,"date":"2026-12-07","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM BLOQUER","color":"UW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-058","created":1796601600057,"date":"2026-12-07","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM BLOQUER","color":"UW","position":"second","format":"BO1","result":"L","score":"","tournamentId":"","store":"FILECITY","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-059","created":1796601600058,"date":"2026-12-07","myDeck":"SAZABI QUBELEY","opponent":"FREEDOM BLOQUER","color":"UW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"FILECITY","event":"","round":3,"placement":"","notes":"","source":"historical-image"}];
+const SEED_STORES=['CROWS','DRAWN','BIGBOX','HOUSEOFCARDS','ROYALCARD','ONPLAY','PIEDRABRUJA'];
 const seedArchetypes=[
- ["SAZABI QUBELEY","GP","Aggro/Midrange"],["FREEDOM BLOQUER","UW","Control"],["MF","RW","Midrange/Combo"],["FREEDOM TEKKADAN","UP","Aggro/Midrange"],
+ ["SAZABI QUBELEY","GP","Aggro/Midrange"],["FREEDOM BLOQUER","UW","Control"],["G F1GHTERS (MF)","RW","Midrange/Combo"],["FREEDOM TEKKADAN","UP","Aggro/Midrange"],
  ["AERIAL ZZ BLOQUER","RW","Midrange/Control"],["UNICORN BANAGER","UG","Aggro"],["ORB AGGRO","UR","Aggro"],["LONDO BELL","UG","Aggro/Midrange"],
  ["MARINES","UP","Aggro"],["FREEDOM BANSHEE","UR","Control/Combo"],["GJALLARHORN","RW","Midrange"],["X","UP",""],
  ["ONE YEAR","UG","Aggro"],["DESTINY BLOQUER","PW","Control"]
@@ -341,7 +394,7 @@ const seedArchetypes=[
 const HISTORIC_TOURNAMENTS=[
  {id:'hist-t-01',name:'LOCAL 10',date:'2026-11-28',rounds:3,wins:3,losses:0,placement:'1.º (3-0)',store:'FENIX',deck:'SAZABI QUBELEY',notes:'',matchIds:['hist-001','hist-002','hist-003']},
  {id:'hist-t-02',name:'LOCAL 15',date:'2026-11-28',rounds:4,wins:2,losses:2,placement:'',store:'CARDHOUSE',deck:'SAZABI QUBELEY',notes:'',matchIds:['hist-004','hist-005','hist-006','hist-007']},
- {id:'hist-t-03',name:'LOCAL 11',date:'2026-11-29',rounds:4,wins:3,losses:1,placement:'3.º',store:'ROYALCARDS',deck:'SAZABI QUBELEY',notes:'',matchIds:['hist-008','hist-009','hist-010','hist-011']},
+ {id:'hist-t-03',name:'LOCAL 11',date:'2026-11-29',rounds:4,wins:3,losses:1,placement:'3.º',store:'ROYALCARD',deck:'SAZABI QUBELEY',notes:'',matchIds:['hist-008','hist-009','hist-010','hist-011']},
  {id:'hist-t-04',name:'LOCAL 15',date:'2026-11-30',rounds:4,wins:2,losses:2,placement:'5.º',store:'FILECITY',deck:'SAZABI QUBELEY',notes:'',matchIds:['hist-012','hist-013','hist-014','hist-015']},
  {id:'hist-t-05',name:'LOCAL 18',date:'2026-12-01',rounds:4,wins:2,losses:2,placement:'10.º',store:'CARDHOUSE',deck:'SAZABI QUBELEY',notes:'',matchIds:['hist-016','hist-017','hist-018','hist-019']},
  {id:'hist-t-06',name:'LOCAL 20',date:'2026-12-02',rounds:4,wins:2,losses:2,placement:'9.º',store:'FENIX',deck:'SAZABI QUBELEY',notes:'',matchIds:['hist-020','hist-021','hist-022','hist-023']},
@@ -357,14 +410,30 @@ function linkHistoricTournaments(d){
  const matchMap=new Map();
  const bo3Ids=new Set(['hist-t-11','hist-t-12']);
  HISTORIC_TOURNAMENTS.forEach(ht=>{
+  const hFmt=bo3Ids.has(ht.id)?'BO3':'BO1';
   if(!existingIds.has(ht.id)){
-   d.tournaments.push({id:ht.id,name:ht.name,date:ht.date,rounds:ht.rounds,wins:ht.wins,losses:ht.losses,placement:ht.placement,store:ht.store,deck:ht.deck,notes:ht.notes});
+   d.tournaments.push({id:ht.id,name:ht.name,format:hFmt,date:ht.date,rounds:ht.rounds,wins:ht.wins,losses:ht.losses,placement:ht.placement,store:ht.store,deck:ht.deck,notes:ht.notes,finished:true,dropped:false});
   }else{
    const ex=d.tournaments.find(t=>t.id===ht.id);
-   if(ex&&!ex.deck&&ht.deck)ex.deck=ht.deck;
-   if(ex&&bo3Ids.has(ht.id)){ex.wins=ht.wins;ex.losses=ht.losses}
+   if(ex){
+    if(!ex.deck&&ht.deck)ex.deck=ht.deck;
+    if(!ex.format)ex.format=hFmt;
+    if(ex.finished===undefined)ex.finished=true;
+    if(ex.dropped===undefined)ex.dropped=false;
+    if(bo3Ids.has(ht.id)){ex.wins=ht.wins;ex.losses=ht.losses}
+   }
   }
   ht.matchIds.forEach(mid=>matchMap.set(mid,ht));
+ });
+ d.tournaments.forEach(t=>{
+  if(t.finished===undefined)t.finished=true;
+  if(t.dropped===undefined)t.dropped=false;
+  if(!t.format){
+   const tms=d.matches.filter(m=>m.tournamentId===t.id);
+   t.format=(String(t.name||'').toUpperCase().includes('BO3')||tms.some(m=>m.format==='BO3'))?'BO3':'BO1';
+  }
+  if(String(t.deck||'').trim().toUpperCase()==='MF')t.deck='G F1GHTERS (MF)';
+  if(String(t.store||'').trim().toUpperCase()==='ROYALCARDS')t.store='ROYALCARD';
  });
  d.matches.forEach(m=>{
   const ht=matchMap.get(m.id);
@@ -372,8 +441,17 @@ function linkHistoricTournaments(d){
   if(String(m.id).startsWith('hist-')&&!m.myDeck)m.myDeck='SAZABI QUBELEY';
   if(ht&&bo3Ids.has(ht.id))m.format='BO3';
   if(String(m.id).startsWith('hist-')&&String(m.opponent||'').toUpperCase()==='FREEDOM TEKKADAN')m.color='UP';
+  if(String(m.opponent||'').trim().toUpperCase()==='MF')m.opponent='G F1GHTERS (MF)';
+  if(String(m.myDeck||'').trim().toUpperCase()==='MF')m.myDeck='G F1GHTERS (MF)';
+  if(String(m.store||'').trim().toUpperCase()==='ROYALCARDS')m.store='ROYALCARD';
  });
  if(Array.isArray(d.archetypes)){
+  const hasGf=d.archetypes.some(a=>String(a.name||'').trim().toUpperCase()==='G F1GHTERS (MF)');
+  if(hasGf){
+   d.archetypes=d.archetypes.filter(a=>String(a.name||'').trim().toUpperCase()!=='MF');
+  }else{
+   d.archetypes.forEach(a=>{if(String(a.name||'').trim().toUpperCase()==='MF')a.name='G F1GHTERS (MF)'});
+  }
   d.archetypes.forEach(a=>{
    const up=String(a.name||'').toUpperCase();
    if(up==='FREEDOM TEKKADAN')a.color='UP';
@@ -384,16 +462,20 @@ function linkHistoricTournaments(d){
  d.migratedHistoricSazabi=true;
  d.migratedHistoricBo3=true;
  d.migratedArchetypeTypesV1=true;
+ d.migratedLiveFlowV1=true;
+ d.migratedStoresAndMfV1=true;
+ d.migratedRoyalcardV2=true;
  return d;
 }
 const CARD_COLORS={U:'#3b82f6',W:'#f8fafc',R:'#ef4444',G:'#22c55e',P:'#a855f7'};
 const CARD_COLOR_NAMES={U:'Azul',W:'Blanco',R:'Rojo',G:'Verde',P:'Morado'};
-const TYPE_COLORS={Aggro:'#ff5d73',Midrange:'#f5b942',Control:'#39c8ff',Combo:'#a855f7'};
+const TYPE_COLORS={Aggro:'#ff5d73',Midrange:'#f8fafc',Control:'#39c8ff',Combo:'#a855f7'};
 const ARCHETYPE_TYPE_DEFAULTS={
  ...Object.fromEntries(seedArchetypes.filter(a=>a[2]).map(a=>[a[0],a[2]])),
  'SAZABI QUEBELEY':'Aggro/Midrange',
  'DESTINY BLOQUE':'Control',
- 'ORB':'Aggro'
+ 'ORB':'Aggro',
+ 'MF':'Midrange/Combo'
 };
 function hexAlpha(hex,alpha){
  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
@@ -456,7 +538,7 @@ function typeGradient(typeStr='',alpha=1){
 }
 let data=loadData();
 function freshData(){return linkHistoricTournaments({matches:HISTORIC_MATCHES.map(x=>({...x})),tournaments:[],archetypes:seedArchetypes.map((a,i)=>({id:'arch-'+i,name:a[0],color:a[1],type:a[2]||'',notes:''}))})}
-function loadData(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.matches)&&Array.isArray(parsed.tournaments)&&Array.isArray(parsed.archetypes)){const needsHistoric=!parsed.migratedHistoricTournaments||!parsed.migratedHistoricSazabi||!parsed.migratedHistoricBo3||!parsed.migratedArchetypeTypesV1||(parsed.tournaments.length===0&&parsed.matches.some(m=>String(m.id).startsWith('hist-')));if(needsHistoric){linkHistoricTournaments(parsed);localStorage.setItem(STORAGE_KEY,JSON.stringify(parsed))}return parsed}}}catch(e){}return freshData()}
+function loadData(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.matches)&&Array.isArray(parsed.tournaments)&&Array.isArray(parsed.archetypes)){const needsHistoric=!parsed.migratedHistoricTournaments||!parsed.migratedHistoricSazabi||!parsed.migratedHistoricBo3||!parsed.migratedArchetypeTypesV1||!parsed.migratedLiveFlowV1||!parsed.migratedStoresAndMfV1||!parsed.migratedRoyalcardV2||(parsed.tournaments.length===0&&parsed.matches.some(m=>String(m.id).startsWith('hist-')));if(needsHistoric){linkHistoricTournaments(parsed);localStorage.setItem(STORAGE_KEY,JSON.stringify(parsed))}return parsed}}}catch(e){}return freshData()}
 function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data));renderAll()}
 function uid(){return 'm-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)}
 function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
@@ -484,15 +566,143 @@ function go(page,subtab){
 }
 function openModal(id){document.getElementById(id).classList.add('open')}
 function closeModal(id){document.getElementById(id).classList.remove('open')}
+function cleanStoreName(s=''){
+ let c=String(s||'').trim().toUpperCase().replace(/\s+(?:[-–]\s*)?(LOCAL|CASUAL|NEWTYPE|REGIONAL|FINALS|2V2|3V3)(\s+\d+)?(\s*\(BO[35]\))?$/i,'').trim();
+ if(c==='ROYALCARDS')c='ROYALCARD';
+ return c;
+}
+function getKnownStores(){
+ const counts={};
+ const add=(v,w=1)=>{const c=cleanStoreName(v);if(c)counts[c]=(counts[c]||0)+w};
+ data.tournaments.forEach(t=>add(t.store,1));
+ data.matches.forEach(m=>add(m.store,1));
+ SEED_STORES.forEach(s=>add(s,0));
+ return Object.entries(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([name])=>name);
+}
+function refreshStoreSelects(){
+ const stores=getKnownStores();
+ const opts='<option value="">Selecciona tienda</option>'+stores.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('')+'<option value="__OTHER__">Otra tienda…</option>';
+ ['matchStoreSelect','tournamentStoreSelect'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(!el)return;
+  const prev=el.value;
+  el.innerHTML=opts;
+  if(prev)el.value=prev;
+ });
+}
+function onStoreSelectChange(prefix){
+ const sel=document.getElementById(prefix+'StoreSelect');
+ const wrap=document.getElementById(prefix+'StoreCustomWrap');
+ const inp=document.getElementById(prefix+'StoreCustom');
+ if(!sel||!wrap)return;
+ const isOther=sel.value==='__OTHER__';
+ wrap.classList.toggle('hidden',!isOther);
+ if(inp){
+  inp.required=isOther&&prefix==='tournament';
+  if(!isOther)inp.value='';
+ }
+}
+function setStoreFieldValue(prefix,rawStore){
+ refreshStoreSelects();
+ const sel=document.getElementById(prefix+'StoreSelect');
+ const inp=document.getElementById(prefix+'StoreCustom');
+ const clean=cleanStoreName(rawStore);
+ if(!sel)return;
+ if(!clean){sel.value='';if(inp)inp.value='';onStoreSelectChange(prefix);return}
+ const hasOpt=[...sel.options].some(o=>o.value===clean);
+ if(hasOpt){sel.value=clean;if(inp)inp.value=''}
+ else{sel.value='__OTHER__';if(inp)inp.value=clean}
+ onStoreSelectChange(prefix);
+}
+function readStoreFieldValue(prefix){
+ const sel=document.getElementById(prefix+'StoreSelect');
+ const inp=document.getElementById(prefix+'StoreCustom');
+ if(!sel)return '';
+ if(sel.value==='__OTHER__')return cleanStoreName(inp?inp.value:'');
+ return cleanStoreName(sel.value);
+}
+function refreshOpponentSelect(){
+ const sel=document.getElementById('matchOpponentSelect');
+ if(!sel)return;
+ const counts={};
+ data.matches.forEach(m=>{const k=String(m.opponent||'').trim().toUpperCase();if(k)counts[k]=(counts[k]||0)+1});
+ const sortedArchs=[...data.archetypes].sort((a,b)=>(counts[String(b.name).toUpperCase()]||0)-(counts[String(a.name).toUpperCase()]||0));
+ const prev=sel.value;
+ sel.innerHTML='<option value="">Selecciona mazo rival</option>'+sortedArchs.map(a=>`<option value="${esc(a.name)}">${esc(a.name)}${a.color?' · '+esc(a.color):''}${a.type?' ('+esc(a.type)+')':''}</option>`).join('')+'<option value="__OTHER__">Otro mazo…</option>';
+ if(prev)sel.value=prev;
+}
+function onOpponentSelectChange(){
+ const sel=document.getElementById('matchOpponentSelect');
+ const wrap=document.getElementById('matchOpponentCustomWrap');
+ const inp=document.getElementById('matchOpponentCustom');
+ const prevEl=document.getElementById('matchOppPreview');
+ const f=document.getElementById('matchForm');
+ if(!sel||!wrap)return;
+ const isOther=sel.value==='__OTHER__';
+ wrap.classList.toggle('hidden',!isOther);
+ if(inp){inp.required=isOther;if(!isOther)inp.value=''}
+ if(!isOther&&sel.value){
+  const c=getArchetypeColor(sel.value);
+  const t=getArchetypeType(sel.value);
+  if(f&&f.elements.color)f.elements.color.value=c||'';
+  if(prevEl){
+   const stripeBg=t?typeGradient(t,1,'180deg'):colorGradient(c,1,'180deg');
+   prevEl.innerHTML=`<span class="deck-stripe" style="background:${stripeBg}"></span><span style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b style="font-size:11px">${esc(sel.value)}</b>${colorChip(c)}${typeChip(t)}</span><span class="tiny muted">${esc(formatColorLabel(c))}</span>`;
+   prevEl.classList.remove('hidden');
+  }
+ }else{
+  if(prevEl){prevEl.classList.add('hidden');prevEl.innerHTML=''}
+ }
+}
+function setOpponentFieldValue(rawOpp){
+ refreshOpponentSelect();
+ const sel=document.getElementById('matchOpponentSelect');
+ const inp=document.getElementById('matchOpponentCustom');
+ const up=String(rawOpp||'').trim().toUpperCase();
+ if(!sel)return;
+ if(!up){sel.value='';if(inp)inp.value='';onOpponentSelectChange();return}
+ const matchOpt=[...sel.options].find(o=>o.value.toUpperCase()===up);
+ if(matchOpt){sel.value=matchOpt.value;if(inp)inp.value=''}
+ else{sel.value='__OTHER__';if(inp)inp.value=up}
+ onOpponentSelectChange();
+}
 function closeMatchModal(){closeModal('matchModal');if(window.returnToTournamentMatches&&window.activeTournamentId){window.returnToTournamentMatches=false;openTournamentMatches(window.activeTournamentId)}}
-function openMatch(){const f=document.getElementById('matchForm');f.reset();delete f.dataset.editId;window.returnToTournamentMatches=false;f.elements.date.value=today();refreshDeckSelects();refreshTournamentSelect();openModal('matchModal')}
-function openTournament(){const f=document.getElementById('tournamentForm');f.reset();f.elements.date.value=today();refreshDeckSelects();openModal('tournamentModal')}
+function openMatch(){
+ const f=document.getElementById('matchForm');
+ f.reset();
+ delete f.dataset.editId;
+ window.returnToTournamentMatches=false;
+ const titleEl=document.getElementById('matchModalTitle');if(titleEl)titleEl.textContent='Registrar partida';
+ f.elements.date.value=today();
+ f.elements.format.value='BO1';
+ const topDeck=getMyDecksSummary()[0]?.name||'';
+ f.elements.myDeck.value=topDeck;
+ f.elements.tournamentId.value='';
+ f.elements.round.value='1';
+ refreshOpponentSelect();
+ refreshStoreSelects();
+ onOpponentSelectChange();
+ onStoreSelectChange('match');
+ openModal('matchModal');
+}
+function openTournament(){
+ const f=document.getElementById('tournamentForm');
+ f.reset();
+ f.elements.date.value=today();
+ f.elements.format.value='BO1';
+ refreshDeckSelects();
+ refreshStoreSelects();
+ onStoreSelectChange('tournament');
+ const topDeck=getMyDecksSummary()[0]?.name||'';
+ if(topDeck&&[...f.elements.deck.options].some(o=>o.value===topDeck))f.elements.deck.value=topDeck;
+ openModal('tournamentModal');
+}
 function openArchetype(){const f=document.getElementById('archetypeForm');f.reset();delete f.dataset.editId;document.getElementById('archetypeModalTitle').textContent='Añadir arquetipo';openModal('archetypeModal')}
 function editArchetype(id){const a=data.archetypes.find(x=>x.id===id);if(!a)return;const f=document.getElementById('archetypeForm');f.reset();f.elements.name.value=a.name||'';f.elements.color.value=a.color||'';f.elements.type.value=a.type||'';f.elements.notes.value=a.notes||'';f.dataset.editId=id;document.getElementById('archetypeModalTitle').textContent='Editar arquetipo';openModal('archetypeModal')}
-function refreshTournamentSelect(){const s=document.getElementById('matchTournament');const v=s.value;s.innerHTML='<option value="">No asignado</option>'+data.tournaments.map(t=>`<option value="${esc(t.id)}">${esc(t.name)} · ${esc(t.store||'')}</option>`).join('');s.value=v}
-function refreshDeckSelects(){const opts='<option value="">Selecciona tu arquetipo</option>'+data.archetypes.map(a=>`<option value="${esc(a.name)}">${esc(a.name)} · ${esc(a.color||'Color —')}${a.type?' · '+esc(a.type):''}</option>`).join('');document.getElementById('matchMyDeck').innerHTML=opts;document.getElementById('tournamentDeck').innerHTML=opts}
+function refreshTournamentSelect(){}
+function refreshDeckSelects(){const opts='<option value="">Selecciona tu arquetipo</option>'+data.archetypes.map(a=>`<option value="${esc(a.name)}">${esc(a.name)} · ${esc(a.color||'Color —')}${a.type?' · '+esc(a.type):''}</option>`).join('');const td=document.getElementById('tournamentDeck');if(td)td.innerHTML=opts}
 function formatEventTitle(t){
- const store=String(t.store||'').trim();
+ const store=cleanStoreName(t.store||'');
  const name=String(t.name||'').trim();
  if(store&&name){
   if(name.toUpperCase().startsWith(store.toUpperCase()))return name.toUpperCase();
@@ -500,21 +710,36 @@ function formatEventTitle(t){
  }
  return (store||name||'TORNEO').toUpperCase();
 }
+function getTournamentFormat(t,ms=[]){
+ if(t.format)return t.format;
+ if(String(t.name||'').toUpperCase().includes('BO3')||ms.some(m=>m.format==='BO3'))return 'BO3';
+ return 'BO1';
+}
 function getTournamentSummary(t,ms){
  const byRound=new Map();
  ms.forEach(m=>{const rk=m.round?Number(m.round):('u-'+m.id);if(!byRound.has(rk))byRound.set(rk,[]);byRound.get(rk).push(m)});
- const isBo3=String(t.name||'').toUpperCase().includes('BO3')||ms.some(m=>m.format==='BO3')||[...byRound.values()].some(arr=>arr.length>1);
+ const fmt=getTournamentFormat(t,ms);
+ const isBo3=fmt==='BO3'||[...byRound.values()].some(arr=>arr.length>1);
  if(isBo3&&ms.length){
   let rw=0,rl=0;
   byRound.forEach(arr=>{
    const gw=arr.filter(m=>m.result==='W').length,gl=arr.filter(m=>m.result==='L').length;
    if(gw>gl)rw++;else rl++;
   });
-  return {isBo3:true,w:rw,l:rl,gw:ms.filter(m=>m.result==='W').length,gl:ms.filter(m=>m.result==='L').length,roundCount:byRound.size};
+  return {isBo3:true,format:fmt,w:rw,l:rl,gw:ms.filter(m=>m.result==='W').length,gl:ms.filter(m=>m.result==='L').length,roundCount:byRound.size};
  }
  const w=ms.length?ms.filter(m=>m.result==='W').length:(t.wins||0);
  const l=ms.length?ms.filter(m=>m.result==='L').length:(t.losses||0);
- return {isBo3,w,l,gw:w,gl:l,roundCount:byRound.size};
+ return {isBo3,format:fmt,w,l,gw:w,gl:l,roundCount:byRound.size};
+}
+function syncTournamentFromMatches(tid){
+ const t=data.tournaments.find(x=>x.id===tid);if(!t)return;
+ const ms=data.matches.filter(m=>m.tournamentId===tid);
+ const sum=getTournamentSummary(t,ms);
+ const roundNums=ms.map(m=>Number(m.round)||0).filter(n=>n>0);
+ t.rounds=roundNums.length?Math.max(...roundNums):0;
+ t.wins=sum.w;
+ t.losses=sum.l;
 }
 function mulliganControls(m){
  return `<span class="mulligan-group"><span>Mulligan:</span><button type="button" class="mul-btn ${m.mulligan==='yes'?'active-yes':''}" onclick="setMulligan('${esc(m.id)}','yes')">Sí</button><button type="button" class="mul-btn ${m.mulligan==='no'?'active-no':''}" onclick="setMulligan('${esc(m.id)}','no')">No</button></span>`;
@@ -526,19 +751,30 @@ function setMulligan(id,val){
  if(document.getElementById('tournamentMatchesModal').classList.contains('open')&&window.activeTournamentId){openTournamentMatches(window.activeTournamentId)}
  showToast(m.mulligan==='yes'?'Mulligan: Sí':m.mulligan==='no'?'Mulligan: No':'Mulligan: No informado');
 }
+function getNextTournamentRound(ms){
+ const nums=ms.map(m=>Number(m.round)||0).filter(n=>n>0);
+ return nums.length?Math.max(...nums)+1:1;
+}
 function openTournamentMatches(id){
  const t=data.tournaments.find(x=>x.id===id);if(!t)return;
  window.activeTournamentId=id;
  const ms=data.matches.filter(m=>m.tournamentId===id).sort((a,b)=>(a.round||999)-(b.round||999)||(a.created||0)-(b.created||0));
  const sum=getTournamentSummary(t,ms);
  const evTitle=formatEventTitle(t);
- document.getElementById('tournamentMatchesTitle').textContent=evTitle+' · Matches';
- document.getElementById('tournamentMatchesSummary').innerHTML=`<div class="event-title">${esc(evTitle)}</div><div class="tiny muted" style="margin-top:5px">${t.date?fmtDate(t.date)+' · ':''}${t.rounds||0} rondas${t.deck?' · Deck: '+esc(t.deck):''}</div><div style="font-size:21px;font-weight:900;margin-top:8px"><span class="green">${sum.w}W</span> – <span class="red">${sum.l}L</span>${sum.isBo3?` <span class="tiny muted" style="font-weight:700">(${sum.gw}W-${sum.gl}L en games · BO3)</span>`:''}</div>`;
- document.getElementById('tournamentMatchCount').textContent=sum.isBo3?`${sum.roundCount} rondas · ${ms.length} games`:`${ms.length}${t.rounds?` / ${t.rounds} rondas`:' matches'}`;
- const roundTotal=Math.max(0,Number(t.rounds)||0);
+ const nextRound=getNextTournamentRound(ms);
+ const isFinished=t.finished!==false;
+ const statusHtml=t.dropped?'<span class="status-pill drop">🚪 Drop</span>':(isFinished?'<span class="status-pill done">✓ Finalizado</span>':'<span class="status-pill live">● En vivo</span>');
+ document.getElementById('tournamentMatchesTitle').textContent=evTitle+' · Rondas';
+ document.getElementById('tournamentMatchesSummary').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><div class="event-title">${esc(evTitle)}</div>${statusHtml}</div><div class="tiny muted" style="margin-top:5px">${t.date?fmtDate(t.date)+' · ':''}${sum.format} · ${sum.roundCount||0} rondas${t.players?' · '+t.players+' jugadores':''}${t.deck?' · Deck: '+esc(t.deck):''}</div><div style="font-size:21px;font-weight:900;margin-top:8px"><span class="green">${sum.w}W</span> – <span class="red">${sum.l}L</span>${sum.isBo3?` <span class="tiny muted" style="font-weight:700">(${sum.gw}W-${sum.gl}L en games · BO3)</span>`:''}</div>${t.placement?`<div>${placementBadge(t.placement)}${t.players?` <span class="tiny muted">/ ${t.players} jugadores</span>`:''}</div>`:''}`;
+ document.getElementById('tournamentMatchCount').textContent=sum.isBo3?`${sum.roundCount} rondas · ${ms.length} games`:`${sum.roundCount} ${sum.roundCount===1?'ronda':'rondas'}`;
+ const btnNext=document.getElementById('btnAddNextRound');
+ if(btnNext)btnNext.textContent=`＋ Ronda ${nextRound}`;
+ const btnFin=document.getElementById('btnFinishTournament');
+ if(btnFin)btnFin.textContent=isFinished?'✎ Editar cierre':'🏁 Terminar torneo';
+ const maxRound=Math.max(0,...ms.map(m=>Number(m.round)||0));
  const usedIds=new Set();
  let html='';
- const renderTMatch=(m,idxLabel='')=>`<div class="matchcard">${matchRow(m)}<div class="meta">${idxLabel?idxLabel+' · ':''}Ronda ${m.round||'—'} · ${esc(m.format||'BO1')}${m.score?' · '+esc(m.score):''}</div><div class="matchactions" style="align-items:center;flex-wrap:wrap">${mulliganControls(m)}<button class="secondary" onclick="editTournamentMatch('${esc(m.id)}')">Editar</button><button class="dangerbtn" onclick="deleteMatch('${esc(m.id)}')">Eliminar</button></div></div>`;
+ const renderTMatch=(m,idxLabel='')=>`<div class="matchcard">${matchRow(m)}<div class="meta">${idxLabel?idxLabel+' · ':''}Ronda ${m.round||'—'} · ${esc(m.format||'BO1')}</div><div class="matchactions" style="align-items:center;flex-wrap:wrap">${mulliganControls(m)}<button class="secondary" onclick="editTournamentMatch('${esc(m.id)}')">Editar</button><button class="dangerbtn" onclick="deleteMatch('${esc(m.id)}')">Eliminar</button></div></div>`;
  const renderRoundBlock=(r,rMatches)=>{
   rMatches.forEach(m=>usedIds.add(m.id));
   if(sum.isBo3||rMatches.length>1){
@@ -546,28 +782,71 @@ function openTournamentMatches(id){
    const opp=rMatches[0]?.opponent||'Rival no indicado';
    const cCode=rMatches[0]?.color||getArchetypeColor(opp,rMatches);
    const winSeries=gw>gl;
-   return `<div class="bo3-card"><div class="bo3-head"><div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0"><span class="badge">RONDA ${r} · BO3</span><b>${esc(opp)}</b>${colorChip(cCode)}</div><div style="display:flex;align-items:center;gap:7px"><b>${gw}-${gl}</b><span class="result ${winSeries?'win':'loss'}">${winSeries?'VICTORIA':'DERROTA'}</span></div></div><div class="bo3-games">${rMatches.map((m,idx)=>renderTMatch(m,`Game ${idx+1}`)).join('')}</div><div style="display:flex;justify-content:flex-end"><button type="button" class="secondary" style="padding:6px 10px;font-size:10px" onclick="addTournamentMatch(${r})">＋ Game en Ronda ${r}</button></div></div>`;
+   return `<div class="bo3-card"><div class="bo3-head"><div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0"><span class="badge">RONDA ${r} · ${esc(sum.format)}</span><b>${esc(opp)}</b>${colorChip(cCode)}</div><div style="display:flex;align-items:center;gap:7px"><b>${gw}-${gl}</b><span class="result ${winSeries?'win':'loss'}">${winSeries?'VICTORIA':'DERROTA'}</span></div></div><div class="bo3-games">${rMatches.map((m,idx)=>renderTMatch(m,`Game ${idx+1}`)).join('')}</div><div style="display:flex;justify-content:flex-end"><button type="button" class="secondary" style="padding:6px 10px;font-size:10px" onclick="addTournamentMatch(${r})">＋ Game en R${r}</button></div></div>`;
   }
   return rMatches.map(m=>renderTMatch(m)).join('');
  };
- for(let r=1;r<=roundTotal;r++){
+ for(let r=1;r<=maxRound;r++){
   const rMatches=ms.filter(m=>Number(m.round)===r);
   if(rMatches.length){html+=renderRoundBlock(r,rMatches)}
-  else{html+=`<div class="matchrow"><div class="matchglyph">R${r}</div><div class="matchmain"><b>Ronda ${r}</b><small>Pendiente de registro</small></div><button type="button" class="primary" onclick="addTournamentMatch(${r})">＋ Registrar</button></div>`}
  }
  const extraRounds=[...new Set(ms.filter(m=>!usedIds.has(m.id)).map(m=>m.round||'extra'))];
  extraRounds.forEach(rk=>{
   const arr=ms.filter(m=>!usedIds.has(m.id)&&(m.round||'extra')===rk);
   html+=rk==='extra'?arr.map(m=>renderTMatch(m)).join(''):renderRoundBlock(rk,arr);
  });
- document.getElementById('tournamentMatchesList').innerHTML=html||'<div class="empty">Todavía no hay matches. Registra la primera ronda.</div>';
+ html+=`<div class="matchrow" style="border-style:dashed;border-color:#2878aa"><div class="matchglyph">R${nextRound}</div><div class="matchmain"><b>Ronda ${nextRound}</b><small>${nextRound===1?'Primera ronda del torneo':'Agregar siguiente ronda'}</small></div><button type="button" class="primary" onclick="addTournamentMatch(${nextRound})">＋ Registrar R${nextRound}</button></div>`;
+ document.getElementById('tournamentMatchesList').innerHTML=html;
  openModal('tournamentMatchesModal');
 }
-function addTournamentMatch(roundNum){const id=window.activeTournamentId;if(!id)return;closeModal('tournamentMatchesModal');openMatch();window.returnToTournamentMatches=true;const f=document.getElementById('matchForm');f.elements.tournamentId.value=id;const t=data.tournaments.find(x=>x.id===id);if(t){f.elements.date.value=t.date||today();f.elements.myDeck.value=t.deck||'';f.elements.store.value=t.store||'';if(String(t.name||'').toUpperCase().includes('BO3'))f.elements.format.value='BO3';f.elements.round.value=String(roundNum||(data.matches.filter(m=>m.tournamentId===id).length+1))}}
+function addTournamentMatch(roundNum){
+ const id=window.activeTournamentId;if(!id)return;
+ const t=data.tournaments.find(x=>x.id===id);if(!t)return;
+ const ms=data.matches.filter(m=>m.tournamentId===id);
+ const nextR=roundNum||getNextTournamentRound(ms);
+ closeModal('tournamentMatchesModal');
+ openMatch();
+ window.returnToTournamentMatches=true;
+ const f=document.getElementById('matchForm');
+ f.elements.tournamentId.value=id;
+ f.elements.date.value=t.date||today();
+ f.elements.myDeck.value=t.deck||'';
+ f.elements.format.value=getTournamentFormat(t,ms);
+ f.elements.round.value=String(nextR);
+ setStoreFieldValue('match',t.store||'');
+ if(roundNum){
+  const sameR=ms.find(m=>Number(m.round)===Number(roundNum));
+  if(sameR){
+   setOpponentFieldValue(sameR.opponent||'');
+   if(sameR.color)f.elements.color.value=sameR.color;
+  }
+ }
+}
 function editTournamentMatch(id){closeModal('tournamentMatchesModal');editMatch(id);window.returnToTournamentMatches=true}
+function openFinishTournament(){
+ const id=window.activeTournamentId;if(!id)return;
+ const t=data.tournaments.find(x=>x.id===id);if(!t)return;
+ const ms=data.matches.filter(m=>m.tournamentId===id);
+ const sum=getTournamentSummary(t,ms);
+ const f=document.getElementById('finishTournamentForm');
+ f.reset();
+ f.elements.dropped.value=t.dropped?'true':'false';
+ f.elements.placement.value=t.placement||'';
+ if(f.elements.players)f.elements.players.value=t.players?String(t.players):'';
+ f.elements.notes.value=t.notes||'';
+ document.querySelectorAll('#finishTournamentModal .quick-pick').forEach(b=>b.classList.toggle('active',b.textContent.trim()===(t.placement||'').trim()));
+ document.getElementById('finishTournamentRecap').innerHTML=`<div class="event-title">${esc(formatEventTitle(t))}</div><div class="tiny muted" style="margin-top:4px">${t.date?fmtDate(t.date)+' · ':''}${sum.format} · ${sum.roundCount} rondas${t.players?' · '+t.players+' jugadores':''}${t.deck?' · '+esc(t.deck):''}</div><div style="font-size:19px;font-weight:900;margin-top:6px"><span class="green">${sum.w}W</span> – <span class="red">${sum.l}L</span></div>`;
+ closeModal('tournamentMatchesModal');
+ openModal('finishTournamentModal');
+}
+function pickFinishPlacement(val){
+ const inp=document.getElementById('finishPlacementInput');
+ if(inp)inp.value=inp.value.trim()===val?'':val;
+ document.querySelectorAll('#finishTournamentModal .quick-pick').forEach(b=>b.classList.toggle('active',b.textContent.trim()===(inp?inp.value.trim():'')));
+}
 function calcStats(ms){const w=ms.filter(m=>m.result==='W').length,l=ms.filter(m=>m.result==='L').length;return {w,l,n:w+l,wr:pct(w,l)}}
 function groupBy(ms,key){const out={};ms.forEach(m=>{const k=(m[key]||'Sin especificar').trim();out[k]??=[];out[k].push(m)});return out}
-function matchRow(m,withActions=false){const position=m.position==='first'?'Primero':'Segundo';const colorCode=m.color||getArchetypeColor(m.opponent);const stripe=colorCode?` style="border-left:4px solid ${CARD_COLORS[colorCode[0]]||'#39c8ff'}"`:'';const mulLabel=m.mulligan==='yes'?' · Mulligan: Sí':(m.mulligan==='no'?' · Mulligan: No':'');return `<div class="matchrow"${stripe}><div class="matchglyph">${m.position==='first'?'1ST':'2ND'}</div><div class="matchmain"><div style="display:flex;align-items:center;gap:6px;min-width:0"><b>${esc(m.opponent||'Rival no indicado')}</b>${colorChip(colorCode)}</div><small>${fmtDate(m.date)} · ${position}${mulLabel}${m.store?' · '+esc(m.store):''}</small></div><span class="result ${m.result==='W'?'win':'loss'}">${m.result==='W'?'VICTORIA':'DERROTA'}</span></div>${withActions?`<div class="matchactions" style="align-items:center;flex-wrap:wrap">${mulliganControls(m)}<button class="secondary" onclick="editMatch('${esc(m.id)}')">Editar</button><button class="dangerbtn" onclick="deleteMatch('${esc(m.id)}')">Eliminar</button></div>`:''}`}
+function matchRow(m,withActions=false){const position=m.position==='first'?'Primero':'Segundo';const colorCode=m.color||getArchetypeColor(m.opponent);const archType=getArchetypeType(m.opponent);const stripeStyle=archType?` style="border-left:4px solid ${TYPE_COLORS[archType.split('/')[0].trim()]||'#39c8ff'}"`:(colorCode?` style="border-left:4px solid ${CARD_COLORS[colorCode[0]]||'#39c8ff'}"`:'');const mulLabel=m.mulligan==='yes'?' · Mulligan: Sí':(m.mulligan==='no'?' · Mulligan: No':'');return `<div class="matchrow"${stripeStyle}><div class="matchglyph">${m.position==='first'?'1ST':'2ND'}</div><div class="matchmain"><div style="display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap"><b>${esc(m.opponent||'Rival no indicado')}</b>${colorChip(colorCode)}${typeChip(archType)}</div><small>${fmtDate(m.date)} · ${position}${mulLabel}${m.store?' · '+esc(m.store):''}</small></div><span class="result ${m.result==='W'?'win':'loss'}">${m.result==='W'?'VICTORIA':'DERROTA'}</span></div>${withActions?`<div class="matchactions" style="align-items:center;flex-wrap:wrap">${mulliganControls(m)}<button class="secondary" onclick="editMatch('${esc(m.id)}')">Editar</button><button class="dangerbtn" onclick="deleteMatch('${esc(m.id)}')">Eliminar</button></div>`:''}`}
 function getMyDecksSummary(){
  const groups=Object.entries(groupBy(data.matches,'myDeck')).filter(([k])=>k&&k!=='Sin especificar').sort((a,b)=>b[1].length-a[1].length);
  return groups.map(([name,arr])=>{
@@ -691,20 +970,27 @@ function renderEvents(){
    ${topStore?`<div class="metricline" style="margin-bottom:0"><span>Sede más frecuente</span><b>${esc(topStore[0])} (${topStore[1]} eventos)</b></div>`:''}
   `:'<div class="empty" style="padding:14px">Crea tu primer torneo para desbloquear el podio y resumen competitivo.</div>';
  }
- document.getElementById('eventList').innerHTML=rows.map(({t,sum,evTitle})=>`<div class="card"><div class="event-title">${esc(evTitle)}</div><div class="tiny muted" style="margin-top:6px">${t.date?fmtDate(t.date)+' · ':''}${t.rounds||0} rondas${t.deck?' · '+esc(t.deck):''}</div><div style="font-size:21px;font-weight:900;margin-top:8px"><span class="green">${sum.w}W</span> – <span class="red">${sum.l}L</span>${sum.isBo3?` <span class="tiny muted" style="font-weight:700">(${sum.gw}W-${sum.gl}L en games · BO3)</span>`:''}</div>${t.placement?`<div>${placementBadge(t.placement)}</div>`:''}${t.notes?`<p class="tiny muted">${esc(t.notes)}</p>`:''}<div class="matchactions"><button class="primary" onclick="openTournamentMatches('${esc(t.id)}')">Ver matches</button><button class="dangerbtn" onclick="deleteTournament('${esc(t.id)}')">Eliminar evento</button></div></div>`).join('')||'<div class="empty">Todavía no has registrado torneos.</div>';
+ document.getElementById('eventList').innerHTML=rows.map(({t,sum,evTitle})=>{
+  const stPill=t.dropped?'<span class="status-pill drop">🚪 Drop</span>':(t.finished===false?'<span class="status-pill live">● En vivo</span>':'');
+  const btnLbl=t.finished===false?'Continuar / Rondas':'Ver matches';
+  const placeText=t.placement?(t.players?`${t.placement} / ${t.players} jug.`:t.placement):'';
+  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><div class="event-title">${esc(evTitle)}</div>${stPill}</div><div class="tiny muted" style="margin-top:6px">${t.date?fmtDate(t.date)+' · ':''}${sum.format} · ${t.rounds||sum.roundCount||0} rondas${t.players?' · '+t.players+' jugadores':''}${t.deck?' · '+esc(t.deck):''}</div><div style="font-size:21px;font-weight:900;margin-top:8px"><span class="green">${sum.w}W</span> – <span class="red">${sum.l}L</span>${sum.isBo3?` <span class="tiny muted" style="font-weight:700">(${sum.gw}W-${sum.gl}L en games · BO3)</span>`:''}</div>${placeText?`<div>${placementBadge(placeText)}</div>`:''}${t.notes?`<p class="tiny muted">${esc(t.notes)}</p>`:''}<div class="matchactions"><button class="primary" onclick="openTournamentMatches('${esc(t.id)}')">${btnLbl}</button><button class="dangerbtn" onclick="deleteTournament('${esc(t.id)}')">Eliminar evento</button></div></div>`;
+ }).join('')||'<div class="empty">Todavía no has registrado torneos.</div>';
 }
-function renderArchetypes(){const used=Object.entries(groupBy(data.matches,'opponent'));const count=Object.fromEntries(used.map(([n,ms])=>[n,ms.length]));document.getElementById('archetypeList').innerHTML=[...data.archetypes].sort((a,b)=>(count[b.name]||0)-(count[a.name]||0)).map(a=>{const grad=colorGradient(a.color);const stripe=colorGradient(a.color,1,'180deg');const bg=colorGradient(a.color,0.24);return `<div class="card" style="padding:12px 12px 12px 17px;position:relative;overflow:hidden"><span class="deck-stripe" style="background:${stripe}"></span><div style="display:flex;align-items:center;gap:10px"><div class="matchglyph" style="border-color:transparent;background:${grad};color:#050d1b;font-weight:900;text-shadow:0 0 6px #fff8">◈</div><div class="matchmain"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b>${esc(a.name)}</b>${colorChip(a.color)}${typeChip(a.type)}</div><small>${esc(formatColorLabel(a.color))} (${esc(a.color||'—')}) · ${count[a.name]||0} partidas registradas</small></div><button class="secondary" style="padding:7px 10px;font-size:10px" onclick="editArchetype('${esc(a.id)}')">Editar</button><button class="secondary" style="padding:7px 10px" onclick="removeArchetype('${esc(a.id)}')">×</button></div><div class="bar" style="background:${bg}"><span style="width:100%;background:${grad}"></span></div></div>`}).join('')||'<div class="empty">Añade tu primer arquetipo.</div>'}
+function renderArchetypes(){const used=Object.entries(groupBy(data.matches,'opponent'));const count=Object.fromEntries(used.map(([n,ms])=>[n,ms.length]));document.getElementById('archetypeList').innerHTML=[...data.archetypes].sort((a,b)=>(count[b.name]||0)-(count[a.name]||0)).map(a=>{const grad=colorGradient(a.color);const stripe=a.type?typeGradient(a.type,1,'180deg'):colorGradient(a.color,1,'180deg');const bg=colorGradient(a.color,0.24);return `<div class="card" style="padding:12px 12px 12px 17px;position:relative;overflow:hidden"><span class="deck-stripe" style="background:${stripe}"></span><div style="display:flex;align-items:center;gap:10px"><div class="matchglyph" style="border-color:transparent;background:${grad};color:#050d1b;font-weight:900;text-shadow:0 0 6px #fff8">◈</div><div class="matchmain"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b>${esc(a.name)}</b>${colorChip(a.color)}${typeChip(a.type)}</div><small>${esc(formatColorLabel(a.color))} (${esc(a.color||'—')}) · ${count[a.name]||0} partidas registradas</small></div><button class="secondary" style="padding:7px 10px;font-size:10px" onclick="editArchetype('${esc(a.id)}')">Editar</button><button class="secondary" style="padding:7px 10px" onclick="removeArchetype('${esc(a.id)}')">×</button></div><div class="bar" style="background:${bg}"><span style="width:100%;background:${grad}"></span></div></div>`}).join('')||'<div class="empty">Añade tu primer arquetipo.</div>'}
 function buildCumulativeSvg(chron){
  if(chron.length<2)return '<div class="empty">Registra al menos 2 partidas para graficar la curva.</div>';
- const W=340,H=130,PL=28,PR=14,PT=16,PB=24,IW=W-PL-PR,IH=H-PT-PB;
+ const W=340,H=142,PL=28,PR=14,PT=18,PB=24,IW=W-PL-PR,IH=H-PT-PB;
  let w=0,l=0;
  const pts=chron.map((m,i)=>{
   if(m.result==='W')w++;else l++;
   const wr=pct(w,l);
   const x=PL+(i/(chron.length-1))*IW;
   const y=PT+((100-wr)/100)*IH;
-  return {x,y,wr,i:i+1,date:m.date||''};
+  return {x,y,wr,w,l,i:i+1,date:m.date||'',opponent:m.opponent||'Rival',result:m.result||'W',store:cleanStoreName(m.store||'')};
  });
+ window._wrPts=pts;
+ window._wrGeom={W,H,PT,PB,IH,PL,PR};
  const line=pts.map(p=>`${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
  const area=`${PL},${PT+IH} ${line} ${(PL+IW).toFixed(1)},${PT+IH}`;
  const y50=(PT+IH*0.5).toFixed(1);
@@ -733,59 +1019,122 @@ function buildCumulativeSvg(chron){
   return `<line x1="${d.x.toFixed(1)}" y1="${PT+IH}" x2="${d.x.toFixed(1)}" y2="${PT+IH+3}" stroke="#2d5f88" stroke-width="1"/>
    <text x="${d.x.toFixed(1)}" y="${H-5}" text-anchor="${anchor}" fill="#8eb4d6" font-size="7.5" font-weight="700">${d.label}</text>`;
  }).join('');
- return `<svg class="svgbox" viewBox="0 0 ${W} ${H}">
-  <defs><linearGradient id="wrArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#39c8ff" stop-opacity="0.38"/><stop offset="100%" stop-color="#39c8ff" stop-opacity="0.02"/></linearGradient></defs>
-  <line x1="${PL}" y1="${PT}" x2="${W-PR}" y2="${PT}" stroke="#173452" stroke-width="1"/>
-  <line x1="${PL}" y1="${y50}" x2="${W-PR}" y2="${y50}" stroke="#39c8ff44" stroke-dasharray="4 3" stroke-width="1"/>
-  <line x1="${PL}" y1="${PT+IH}" x2="${W-PR}" y2="${PT+IH}" stroke="#173452" stroke-width="1"/>
-  <text x="2" y="${PT+4}" fill="#7f9cb9" font-size="8">100%</text>
-  <text x="5" y="${Number(y50)+3}" fill="#7f9cb9" font-size="8">50%</text>
-  <text x="10" y="${PT+IH+3}" fill="#7f9cb9" font-size="8">0%</text>
-  <polygon points="${area}" fill="url(#wrArea)"/>
-  <polyline fill="none" stroke="#39c8ff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" points="${line}"/>
-  <circle cx="${peak.x.toFixed(1)}" cy="${peak.y.toFixed(1)}" r="3.4" fill="#47e2a0"/>
-  <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="4" fill="#39c8ff" stroke="#050d1b" stroke-width="1.5"/>
-  ${ticksHtml}
-  <text x="${Math.min(W-60,Math.max(PL+6,peak.x)).toFixed(1)}" y="${Math.max(11,peak.y-5).toFixed(1)}" fill="#47e2a0" font-size="8" font-weight="800">Peak ${peak.wr}%</text>
-  <text x="${W-PR}" y="${Math.max(11,PT-4)}" text-anchor="end" fill="#9bd8ff" font-size="7.5" font-weight="700">Actual: ${last.wr}% (#${last.i})</text>
- </svg>`;
+ return `<div class="wr-chart-wrap" id="wrChartWrap">
+  <div class="wr-tooltip" id="wrTooltip"></div>
+  <svg class="svgbox" id="wrChartSvg" viewBox="0 0 ${W} ${H}" style="touch-action:none;cursor:crosshair">
+   <defs><linearGradient id="wrArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#39c8ff" stop-opacity="0.38"/><stop offset="100%" stop-color="#39c8ff" stop-opacity="0.02"/></linearGradient></defs>
+   <line x1="${PL}" y1="${PT}" x2="${W-PR}" y2="${PT}" stroke="#173452" stroke-width="1"/>
+   <line x1="${PL}" y1="${y50}" x2="${W-PR}" y2="${y50}" stroke="#39c8ff44" stroke-dasharray="4 3" stroke-width="1"/>
+   <line x1="${PL}" y1="${PT+IH}" x2="${W-PR}" y2="${PT+IH}" stroke="#173452" stroke-width="1"/>
+   <text x="2" y="${PT+4}" fill="#7f9cb9" font-size="8">100%</text>
+   <text x="5" y="${Number(y50)+3}" fill="#7f9cb9" font-size="8">50%</text>
+   <text x="10" y="${PT+IH+3}" fill="#7f9cb9" font-size="8">0%</text>
+   <polygon points="${area}" fill="url(#wrArea)"/>
+   <polyline fill="none" stroke="#39c8ff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" points="${line}"/>
+   <circle cx="${peak.x.toFixed(1)}" cy="${peak.y.toFixed(1)}" r="3.4" fill="#47e2a0"/>
+   <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="4" fill="#39c8ff" stroke="#050d1b" stroke-width="1.5"/>
+   ${ticksHtml}
+   <text x="${Math.min(W-60,Math.max(PL+6,peak.x)).toFixed(1)}" y="${Math.max(11,peak.y-5).toFixed(1)}" fill="#47e2a0" font-size="8" font-weight="800">Peak ${peak.wr}%</text>
+   <text x="${W-PR}" y="${Math.max(11,PT-5)}" text-anchor="end" fill="#9bd8ff" font-size="7.5" font-weight="700">Actual: ${last.wr}% (#${last.i})</text>
+   <g id="wrHoverGroup" style="display:none">
+    <line id="wrHoverLine" x1="0" y1="${PT}" x2="0" y2="${PT+IH}" stroke="#39c8ffaa" stroke-dasharray="3 2" stroke-width="1.1"/>
+    <circle id="wrHoverRing" cx="0" cy="0" r="7" fill="#39c8ff33" stroke="#39c8ff" stroke-width="1"/>
+    <circle id="wrHoverDot" cx="0" cy="0" r="3.8" fill="#ffffff" stroke="#050d1b" stroke-width="1.4"/>
+   </g>
+   <rect x="${PL-4}" y="${PT-6}" width="${IW+8}" height="${IH+12}" fill="transparent"/>
+  </svg>
+  <div class="tiny muted" style="text-align:center;margin-top:4px">Desliza o apoya el dedo/cursor sobre la curva para ver cada partida</div>
+ </div>`;
+}
+function inspectWrAtClientX(clientX){
+ const svg=document.getElementById('wrChartSvg'),wrap=document.getElementById('wrChartWrap'),tip=document.getElementById('wrTooltip'),grp=document.getElementById('wrHoverGroup');
+ const pts=window._wrPts||[],g=window._wrGeom;
+ if(!svg||!wrap||!tip||!grp||!pts.length||!g)return;
+ const rect=svg.getBoundingClientRect();
+ if(!rect.width)return;
+ const svgX=((clientX-rect.left)/rect.width)*g.W;
+ let best=pts[0],bestD=Math.abs(pts[0].x-svgX);
+ for(let i=1;i<pts.length;i++){const d=Math.abs(pts[i].x-svgX);if(d<bestD){bestD=d;best=pts[i]}}
+ grp.style.display='';
+ const hl=document.getElementById('wrHoverLine'),hr=document.getElementById('wrHoverRing'),hd=document.getElementById('wrHoverDot');
+ if(hl){hl.setAttribute('x1',best.x.toFixed(1));hl.setAttribute('x2',best.x.toFixed(1))}
+ if(hr){hr.setAttribute('cx',best.x.toFixed(1));hr.setAttribute('cy',best.y.toFixed(1))}
+ if(hd){hd.setAttribute('cx',best.x.toFixed(1));hd.setAttribute('cy',best.y.toFixed(1));hd.setAttribute('fill',best.result==='W'?'#47e2a0':'#ff6d82')}
+ const pxX=(best.x/g.W)*rect.width;
+ const pxY=(best.y/g.H)*rect.height;
+ const clampedLeft=Math.max(76,Math.min(rect.width-76,pxX));
+ const topPos=Math.max(46,pxY-10);
+ const resCls=best.result==='W'?'green':'red';
+ const resTxt=best.result==='W'?'VICTORIA':'DERROTA';
+ tip.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>#${best.i} · ${best.date?fmtDate(best.date):''}</b><b class="${resCls}">${resTxt}</b></div><div style="margin-top:2px;color:#dbeafe;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(best.opponent)}${best.store?' · '+esc(best.store):''}</div><div style="margin-top:3px;font-weight:800">WR: <span class="${best.wr>=50?'green':'red'}">${best.wr}%</span> <span class="muted">(${best.w}W-${best.l}L)</span></div>`;
+ tip.style.left=clampedLeft.toFixed(1)+'px';
+ tip.style.top=topPos.toFixed(1)+'px';
+ tip.classList.add('show');
+}
+function hideWrTooltip(){
+ const tip=document.getElementById('wrTooltip'),grp=document.getElementById('wrHoverGroup');
+ if(tip)tip.classList.remove('show');
+ if(grp)grp.style.display='none';
+}
+function bindWrChartEvents(){
+ const svg=document.getElementById('wrChartSvg');
+ if(!svg)return;
+ svg.addEventListener('pointermove',e=>inspectWrAtClientX(e.clientX));
+ svg.addEventListener('pointerdown',e=>inspectWrAtClientX(e.clientX));
+ svg.addEventListener('touchstart',e=>{if(e.touches&&e.touches[0])inspectWrAtClientX(e.touches[0].clientX)},{passive:true});
+ svg.addEventListener('touchmove',e=>{if(e.touches&&e.touches[0])inspectWrAtClientX(e.touches[0].clientX)},{passive:true});
+ svg.addEventListener('mouseleave',hideWrTooltip);
+ svg.addEventListener('pointercancel',hideWrTooltip);
 }
 function buildArchetypeRadarSvg(topArchs){
  if(topArchs.length<3)return '<div class="empty">Enfrenta al menos 3 arquetipos distintos para graficar el pentágono.</div>';
  const items=[...topArchs.slice(0,5)];
  const N=items.length;
- const cx=150,cy=114,R=64;
+ const W=380,H=318,cx=190,cy=158,R=94;
  const angle=i=>(-Math.PI/2)+(i*(2*Math.PI/N));
  const pt=(i,val)=>[cx+Math.cos(angle(i))*(R*(val/100)),cy+Math.sin(angle(i))*(R*(val/100))];
- const rings=[25,50,75,100].map(r=>{
+ const ringVals=[100,75,50,25];
+ const rings=ringVals.map((r,idx)=>{
   const p=items.map((_,i)=>pt(i,r).map(n=>n.toFixed(1)).join(',')).join(' ');
-  return `<polygon points="${p}" fill="none" stroke="${r===50?'#39c8ff44':'#183a5a'}" stroke-dasharray="${r===50?'3 3':'none'}" stroke-width="1"/>`;
+  const fill=r===100?'url(#radarBgGlow)':(r===50?'#112e4c44':'none');
+  const stroke=r===50?'#39c8ff88':(r===100?'#2a6799':'#193e61');
+  const dash=r===50?'4 3':'none';
+  const [rx,ry]=pt(0,r);
+  return `<polygon points="${p}" fill="${fill}" stroke="${stroke}" stroke-dasharray="${dash}" stroke-width="${r===100?1.4:1}"/><text x="${(rx+4).toFixed(1)}" y="${(ry+3).toFixed(1)}" fill="${r===50?'#7ed8ff':'#6f91b3'}" font-family="'Exo 2',sans-serif" font-size="7.5" font-weight="800">${r}%</text>`;
  }).join('');
- const defs=[];
+ const defs=[
+  `<radialGradient id="radarBgGlow" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#14436e" stop-opacity="0.35"/><stop offset="100%" stop-color="#07182c" stop-opacity="0.72"/></radialGradient>`,
+  `<linearGradient id="radarPolyGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#39c8ff" stop-opacity="0.42"/><stop offset="55%" stop-color="#168fe0" stop-opacity="0.28"/><stop offset="100%" stop-color="#47e2a0" stop-opacity="0.32"/></linearGradient>`,
+  `<filter id="radarGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`
+ ];
  const axes=items.map((it,i)=>{
   const [x,y]=pt(i,100);
-  const [lx,ly]=pt(i,128);
+  const [lx,ly]=pt(i,132);
   const letters=String(it.color||'').toUpperCase().split('').filter(c=>CARD_COLORS[c]);
   const c1=letters[0]?CARD_COLORS[letters[0]]:'#39c8ff';
   const c2=letters[1]?CARD_COLORS[letters[1]]:c1;
   const gid='arad'+i;
   defs.push(`<linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c1}"/><stop offset="50%" stop-color="${c1}"/><stop offset="51%" stop-color="${c2}"/><stop offset="100%" stop-color="${c2}"/></linearGradient>`);
-  const shortName=it.name.length>15?it.name.slice(0,14)+'…':it.name;
+  const shortName=it.name.length>16?it.name.slice(0,15)+'…':it.name;
   const tx=Math.cos(angle(i));
+  const ty=Math.sin(angle(i));
   const anchor=tx>0.25?'start':(tx<-0.25?'end':'middle');
-  const labelX=lx+(anchor==='start'?6:(anchor==='end'?-6:0));
-  const labelY=i===0?ly-2:ly+3;
-  return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#1b4267" stroke-width="1"/>
-   <circle cx="${lx.toFixed(1)}" cy="${(ly-8).toFixed(1)}" r="5" fill="url(#${gid})" stroke="#ffffff55" stroke-width="1"/>
-   <text x="${labelX.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="${anchor}" fill="#e6f3ff" font-size="7.2" font-weight="800">${esc(shortName)}</text>
-   <text x="${labelX.toFixed(1)}" y="${(labelY+9).toFixed(1)}" text-anchor="${anchor}" fill="${it.st.wr>=50?'#47e2a0':'#ff6d82'}" font-size="7.5" font-weight="900">${it.st.wr}% (${it.st.w}-${it.st.l})</text>`;
+  const labelX=lx+(anchor==='start'?10:(anchor==='end'?-10:0));
+  const labelY=i===0?ly-10:(ty>0.55?ly+6:ly+2);
+  const dotX=anchor==='middle'?lx:(anchor==='start'?lx+2:lx-2);
+  const dotY=i===0?ly-22:labelY-3;
+  return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#22527c" stroke-width="1.1"/>
+   <circle cx="${dotX.toFixed(1)}" cy="${dotY.toFixed(1)}" r="6" fill="url(#${gid})" stroke="#ffffff66" stroke-width="1.1"/>
+   <text x="${labelX.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="${anchor}" fill="#f2f7ff" font-family="'Orbitron','Exo 2',sans-serif" font-size="8.6" font-weight="800">${esc(shortName)}</text>
+   <text x="${labelX.toFixed(1)}" y="${(labelY+11.5).toFixed(1)}" text-anchor="${anchor}" fill="${it.st.wr>=50?'#47e2a0':'#ff6d82'}" font-family="'Orbitron','Exo 2',sans-serif" font-size="9" font-weight="900">${it.st.wr}% · ${it.st.w}-${it.st.l}</text>`;
  }).join('');
- const polyPts=items.map((it,i)=>pt(i,it.st.wr).map(n=>n.toFixed(1)).join(',')).join(' ');
+ const polyPts=items.map((it,i)=>pt(i,Math.max(8,it.st.wr)).map(n=>n.toFixed(1)).join(',')).join(' ');
  const dots=items.map((it,i)=>{
-  const [x,y]=pt(i,it.st.wr);
-  return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="url(#arad${i})" stroke="#050d1b" stroke-width="1.3"/>`;
+  const [x,y]=pt(i,Math.max(8,it.st.wr));
+  return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="url(#arad${i})" fill-opacity="0.24"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.2" fill="url(#arad${i})" stroke="#f2f7ff" stroke-width="1.4"/>`;
  }).join('');
- return `<svg class="svgbox" style="max-width:300px;margin:auto" viewBox="0 0 300 232"><defs>${defs.join('')}</defs>${rings}${axes}<polygon points="${polyPts}" fill="#39c8ff29" stroke="#39c8ff" stroke-width="2"/>${dots}</svg>`;
+ const avgWr=Math.round((items.reduce((acc,it)=>acc+it.st.wr,0)/items.length)*10)/10;
+ return `<svg class="svgbox" style="width:100%;max-width:460px;margin:auto" viewBox="0 0 ${W} ${H}"><defs>${defs.join('')}</defs>${rings}${axes}<polygon points="${polyPts}" fill="url(#radarPolyGrad)" stroke="#39c8ff" stroke-width="2.4" stroke-linejoin="round" filter="url(#radarGlow)"/>${dots}<circle cx="${cx}" cy="${cy}" r="18" fill="#07182d99" stroke="#296c9e" stroke-width="1"/><text x="${cx}" y="${cy-1}" text-anchor="middle" fill="#f2f7ff" font-family="'Orbitron','Exo 2',sans-serif" font-size="9.5" font-weight="900">${avgWr}%</text><text x="${cx}" y="${cy+8}" text-anchor="middle" fill="#91a9c4" font-family="'Exo 2',sans-serif" font-size="6.2" font-weight="700">PROM. TOP ${N}</text></svg>`;
 }
 function annularSectorPath(cx,cy,rIn,rOut,a0,a1){
  const x0=cx+Math.cos(a0)*rOut,y0=cy+Math.sin(a0)*rOut;
@@ -943,10 +1292,10 @@ function renderStats(){
  <div class="sectionhead"><h2>Evolución del Win Rate</h2><span class="sub">Curva acumulada (${ms.length} matches)</span></div>
  <div class="card">${buildCumulativeSvg(chron)}</div>
 
- <div class="sectionhead"><h2>Tipos de Arquetipo</h2><span class="sub">Aggro · Midrange · Control · Combo</span></div>
+ <div class="sectionhead"><h2>Tipología</h2><span class="sub">Aggro · Midrange · Control · Combo</span></div>
  <div class="card">
   ${buildArchetypeTypeSvg(typeEntries,ms.length)}
-  ${macroTypes.length?`<div class="divider"></div><div class="eyebrow" style="margin-bottom:4px">RENDIMIENTO POR ESTILO BASE (INCLUYE HÍBRIDOS)</div><div class="macro-grid">${macroTypes.map(mt=>`<div class="pos-pill"><div class="pos-pill-top"><span style="display:flex;align-items:center;gap:5px"><i class="color-dot" style="background:${mt.hex}"></i>${esc(mt.style)}</span><b class="${mt.st.wr>=50?'green':'red'}">${mt.st.wr}%</b></div><div class="tiny muted" style="margin-top:4px">${mt.st.w}W-${mt.st.l}L · ${mt.st.n} partidas</div><div class="bar" style="background:${hexAlpha(mt.hex,0.2)}"><span style="width:${mt.st.wr}%;background:${mt.hex}"></span></div></div>`).join('')}</div>`:''}
+  ${macroTypes.length?`<div class="divider"></div><div class="eyebrow" style="margin-bottom:4px">RENDIMIENTO POR ESTILO BASE (INCLUYE HÍBRIDOS)</div><div class="macro-grid">${macroTypes.map(mt=>`<div class="pos-pill"><div class="pos-pill-top"><span style="display:flex;align-items:center;gap:5px;color:#f2f7ff"><i class="color-dot" style="background:${mt.hex}"></i>${esc(mt.style)}</span><b class="${mt.st.wr>=50?'green':'red'}">${mt.st.wr}%</b></div><div class="tiny muted" style="margin-top:4px">${mt.st.w}W-${mt.st.l}L · ${mt.st.n} partidas</div><div class="bar" style="background:${hexAlpha(mt.hex,0.2)}"><span style="width:${mt.st.wr}%;background:${mt.hex}"></span></div></div>`).join('')}</div>`:''}
  </div>
 
  <div class="sectionhead"><h2>Meta Enfrentado</h2><span class="sub">Aro ext: 1° color · int: 2° color</span></div>
@@ -1028,15 +1377,118 @@ function renderStats(){
   ${bestOpp?`<div class="metricline" style="margin:0"><span>Mejor matchup (≥2)</span><b class="green">${esc(bestOpp.name)} (${bestOpp.s.w}-${bestOpp.s.l} · ${bestOpp.s.wr}%)</b></div>`:''}
   ${worstOpp?`<div class="metricline" style="margin:0"><span>Mayor némesis (≥2)</span><b class="red">${esc(worstOpp.name)} (${worstOpp.s.w}-${worstOpp.s.l} · ${worstOpp.s.wr}%)</b></div>`:''}
  </div>`;
+ bindWrChartEvents();
 }
 function renderSettings(){document.getElementById('settingsMatches').textContent=data.matches.length;document.getElementById('settingsArchetypes').textContent=data.archetypes.length}
-function renderAll(){renderHome();renderMatches();renderStats();renderMatchups();renderEvents();renderArchetypes();renderSettings();refreshTournamentSelect();refreshDeckSelects()}
-function editMatch(id){const m=data.matches.find(x=>x.id===id);if(!m)return;const f=document.getElementById('matchForm');f.reset();window.returnToTournamentMatches=false;refreshDeckSelects();for(const [k,v] of Object.entries(m)){if(f.elements[k]&&k!=='mulligan')f.elements[k].value=v??''}refreshTournamentSelect();f.elements.tournamentId.value=m.tournamentId||'';f.elements.mulligan.value=(m.mulligan==='yes'||m.mulligan==='no')?m.mulligan:'';f.dataset.editId=id;openModal('matchModal')}
-function deleteMatch(id){if(confirm('¿Eliminar esta partida?')){data.matches=data.matches.filter(m=>m.id!==id);persist();if(document.getElementById('tournamentMatchesModal').classList.contains('open')&&window.activeTournamentId){openTournamentMatches(window.activeTournamentId)}showToast('Partida eliminada')}}
+function renderAll(){renderHome();renderMatches();renderStats();renderMatchups();renderEvents();renderArchetypes();renderSettings();refreshTournamentSelect();refreshDeckSelects();refreshStoreSelects();refreshOpponentSelect()}
+function editMatch(id){
+ const m=data.matches.find(x=>x.id===id);if(!m)return;
+ const f=document.getElementById('matchForm');
+ f.reset();
+ window.returnToTournamentMatches=false;
+ const titleEl=document.getElementById('matchModalTitle');if(titleEl)titleEl.textContent='Editar partida';
+ f.elements.date.value=m.date||today();
+ f.elements.format.value=m.format||'BO1';
+ f.elements.myDeck.value=m.myDeck||'';
+ f.elements.tournamentId.value=m.tournamentId||'';
+ f.elements.round.value=m.round!=null?String(m.round):'1';
+ f.elements.color.value=m.color||'';
+ f.elements.position.value=m.position||'first';
+ f.elements.result.value=m.result||'W';
+ f.elements.mulligan.value=(m.mulligan==='yes'||m.mulligan==='no')?m.mulligan:'';
+ f.elements.notes.value=m.notes||'';
+ setOpponentFieldValue(m.opponent||'');
+ setStoreFieldValue('match',m.store||'');
+ f.dataset.editId=id;
+ openModal('matchModal');
+}
+function deleteMatch(id){if(confirm('¿Eliminar esta partida?')){const prev=data.matches.find(m=>m.id===id);data.matches=data.matches.filter(m=>m.id!==id);if(prev&&prev.tournamentId)syncTournamentFromMatches(prev.tournamentId);persist();if(document.getElementById('tournamentMatchesModal').classList.contains('open')&&window.activeTournamentId){openTournamentMatches(window.activeTournamentId)}showToast('Partida eliminada')}}
 function deleteTournament(id){if(confirm('¿Eliminar este torneo? Las partidas asociadas se conservarán.')){data.tournaments=data.tournaments.filter(t=>t.id!==id);data.matches.forEach(m=>{if(m.tournamentId===id)m.tournamentId=''});persist()}}
 function removeArchetype(id){if(confirm('¿Eliminar este arquetipo del catálogo? El historial de partidas se conserva.')){data.archetypes=data.archetypes.filter(a=>a.id!==id);persist()}}
-document.getElementById('matchForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const tournamentId=f.tournamentId.value;const t=tournamentId?data.tournaments.find(x=>x.id===tournamentId):null;const mulVal=f.elements.mulligan.value;const obj={id:f.dataset.editId||uid(),created:Date.now(),date:f.date.value||today(),myDeck:f.myDeck.value,opponent:f.opponent.value.trim().toUpperCase(),color:f.color.value,position:f.position.value,format:f.format.value,result:f.result.value,score:f.score.value.trim(),round:f.round.value?Number(f.round.value):null,mulligan:(mulVal==='yes'||mulVal==='no')?mulVal:'',store:f.store.value.trim(),tournamentId,event:t?t.name:'',notes:f.notes.value.trim(),source:'user'};if(f.dataset.editId){const i=data.matches.findIndex(m=>m.id===f.dataset.editId);if(i>=0)data.matches[i]=obj;delete f.dataset.editId}else data.matches.push(obj);window.returnToTournamentMatches=false;closeModal('matchModal');persist();f.reset();if(tournamentId){window.activeTournamentId=tournamentId;openTournamentMatches(tournamentId)}else showToast('Partida guardada')});
-document.getElementById('tournamentForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const t={id:uid(),name:f.name.value.trim(),date:f.date.value||today(),rounds:+f.rounds.value||0,wins:+f.wins.value||0,losses:+f.losses.value||0,placement:f.placement.value.trim(),store:f.store.value.trim(),deck:f.deck.value,notes:f.notes.value.trim()};data.tournaments.push(t);closeModal('tournamentModal');persist();f.reset();window.activeTournamentId=t.id;openTournamentMatches(t.id);showToast('Torneo creado · registra tus matches')});
+document.getElementById('matchForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const f=e.target;
+ const tournamentId=f.elements.tournamentId.value;
+ const t=tournamentId?data.tournaments.find(x=>x.id===tournamentId):null;
+ const oppSel=f.elements.opponentSelect.value;
+ const opponent=(oppSel==='__OTHER__'?f.elements.opponentCustom.value:oppSel).trim().toUpperCase();
+ if(!opponent){showToast('Indica el mazo rival');return}
+ const store=readStoreFieldValue('match')||(t?cleanStoreName(t.store):'');
+ const mulVal=f.elements.mulligan.value;
+ const prev=f.dataset.editId?data.matches.find(m=>m.id===f.dataset.editId):null;
+ const obj={
+  id:f.dataset.editId||uid(),
+  created:prev?prev.created:Date.now(),
+  date:f.elements.date.value||(t?t.date:today())||today(),
+  myDeck:f.elements.myDeck.value||(t?t.deck:'')||(getMyDecksSummary()[0]?.name||''),
+  opponent,
+  color:f.elements.color.value||getArchetypeColor(opponent)||'',
+  position:f.elements.position.value,
+  format:f.elements.format.value||(t?getTournamentFormat(t,[]):'BO1'),
+  result:f.elements.result.value,
+  score:prev?(prev.score||''):'',
+  round:f.elements.round.value?Number(f.elements.round.value):1,
+  mulligan:(mulVal==='yes'||mulVal==='no')?mulVal:'',
+  store,
+  tournamentId,
+  event:t?t.name:(prev?(prev.event||''):''),
+  notes:f.elements.notes.value.trim(),
+  source:prev?(prev.source||'user'):'user'
+ };
+ if(f.dataset.editId){const i=data.matches.findIndex(m=>m.id===f.dataset.editId);if(i>=0)data.matches[i]=obj;delete f.dataset.editId}
+ else data.matches.push(obj);
+ if(tournamentId)syncTournamentFromMatches(tournamentId);
+ window.returnToTournamentMatches=false;
+ closeModal('matchModal');
+ persist();
+ f.reset();
+ if(tournamentId){window.activeTournamentId=tournamentId;openTournamentMatches(tournamentId);showToast(`Ronda ${obj.round} guardada`)}
+ else showToast('Partida guardada');
+});
+document.getElementById('tournamentForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const f=e.target;
+ const store=readStoreFieldValue('tournament');
+ if(!store){showToast('Selecciona o escribe una tienda');return}
+ const t={
+  id:uid(),
+  name:f.elements.name.value.trim(),
+  format:f.elements.format.value||'BO1',
+  date:f.elements.date.value||today(),
+  rounds:0,
+  wins:0,
+  losses:0,
+  placement:'',
+  store,
+  deck:f.elements.deck.value,
+  notes:f.elements.notes.value.trim(),
+  finished:false,
+  dropped:false
+ };
+ data.tournaments.push(t);
+ closeModal('tournamentModal');
+ persist();
+ f.reset();
+ window.activeTournamentId=t.id;
+ openTournamentMatches(t.id);
+ showToast('Torneo iniciado · registra la Ronda 1');
+});
+document.getElementById('finishTournamentForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const id=window.activeTournamentId;if(!id)return;
+ const t=data.tournaments.find(x=>x.id===id);if(!t)return;
+ const f=e.target;
+ syncTournamentFromMatches(id);
+ t.dropped=f.elements.dropped.value==='true';
+ t.placement=f.elements.placement.value.trim();
+ t.players=f.elements.players&&f.elements.players.value?Number(f.elements.players.value):'';
+ t.notes=f.elements.notes.value.trim();
+ t.finished=true;
+ closeModal('finishTournamentModal');
+ persist();
+ openTournamentMatches(id);
+ showToast(t.dropped?'Torneo finalizado (Drop)':'Torneo finalizado');
+});
 document.getElementById('archetypeForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const obj={id:f.dataset.editId||uid(),name:f.name.value.trim().toUpperCase(),color:f.color.value.trim().toUpperCase(),type:f.elements.type.value.trim(),notes:f.notes.value.trim()};if(f.dataset.editId){const i=data.archetypes.findIndex(a=>a.id===f.dataset.editId);if(i>=0)data.archetypes[i]=obj;delete f.dataset.editId;showToast('Arquetipo actualizado')}else{data.archetypes.push(obj);showToast('Arquetipo añadido')}closeModal('archetypeModal');persist();f.reset()});
 function exportBackup(){const blob=new Blob([JSON.stringify({version:2,exportedAt:new Date().toISOString(),...data},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='seedlog-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url);showToast('Backup exportado')}
 function triggerBlobDownload(blob,filename){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
@@ -1046,6 +1498,6 @@ async function copySourceFile(path,label){try{const res=await fetch(path+'?t='+D
 document.getElementById('importBackup').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const x=JSON.parse(await file.text());if(!Array.isArray(x.matches)||!Array.isArray(x.tournaments)||!Array.isArray(x.archetypes))throw Error('Formato inválido');if(confirm('Importar reemplazará los datos actuales. ¿Continuar?')){data={matches:x.matches,tournaments:x.tournaments,archetypes:x.archetypes};if(data.tournaments.length===0&&data.matches.some(m=>String(m.id).startsWith('hist-')))linkHistoricTournaments(data);else linkHistoricTournaments(data);persist();showToast('Backup importado')}}catch(err){alert('No se pudo importar: '+err.message)}e.target.value=''});
 function resetAll(){if(confirm('Esto borrará todos los datos, incluidas las 59 partidas iniciales. ¿Continuar?')){localStorage.removeItem(STORAGE_KEY);data=freshData();persist();showToast('Datos reiniciados')}}
 renderAll();
-if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!sessionStorage.getItem('seedlog_sw_rel_v15')){sessionStorage.setItem('seedlog_sw_rel_v15','1');location.reload()}});navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r&&r.update&&r.update()).catch(()=>{})})}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!sessionStorage.getItem('seedlog_sw_rel_v18')){sessionStorage.setItem('seedlog_sw_rel_v18','1');location.reload()}});navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r&&r.update&&r.update()).catch(()=>{})})}
 </script>
 </body></html>
