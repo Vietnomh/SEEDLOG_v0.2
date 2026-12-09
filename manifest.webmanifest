@@ -1,0 +1,25 @@
+{
+  "name": "SEEDLOG — Tactical Card Log",
+  "short_name": "SEEDLOG",
+  "description": "Registro competitivo personal de Gundam TCG",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050d1b",
+  "theme_color": "#061326",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

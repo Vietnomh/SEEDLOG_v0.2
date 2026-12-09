@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061326">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SEEDLOG">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>SEEDLOG — Tactical Card Log</title>
+<style>
+:root{
+ --bg:#050d1b;--bg2:#08172b;--panel:#0a1b32;--panel2:#0d2340;--panel3:#102b4b;
+ --line:#1b4267;--line2:#24618e;--cyan:#39c8ff;--blue:#168fe0;--pink:#ff4d91;
+ --text:#f2f7ff;--muted:#91a9c4;--green:#47e2a0;--red:#ff6d82;--gold:#ffc86b;
+ --shadow:0 14px 34px #0006;--radius:18px
+}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ background:radial-gradient(ellipse at 78% -5%,#17436a55 0,transparent 36%),linear-gradient(180deg,#07152a 0%,#050d1b 62%,#040a14 100%);min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
+.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px calc(102px + env(safe-area-inset-bottom))}
+.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px}.brandmark{width:40px;height:40px;border:1px solid #2c91cb;background:linear-gradient(145deg,#153f67,#07182d);clip-path:polygon(0 0,78% 0,100% 22%,100% 100%,20% 100%,0 80%);display:grid;place-items:center;color:var(--cyan);font-size:20px;text-shadow:0 0 12px #39c8ff}
+.brandname{font-size:24px;letter-spacing:.08em;font-weight:950;font-style:italic;line-height:1}.brandname span{color:var(--cyan)}.tagline{font-size:8px;letter-spacing:.27em;color:#9cb7d3;margin-top:5px}
+.iconbtn{height:42px;width:42px;border:1px solid var(--line2);background:#0a2038;border-radius:13px;color:#cbeeff;font-size:19px}
+.hero{position:relative;overflow:hidden;padding:20px;border:1px solid #1c6392;border-radius:22px;background:linear-gradient(115deg,#0b3154ed,#081a31f5 62%,#0c2440);box-shadow:var(--shadow)}
+.hero:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:-100px;top:5px;background:radial-gradient(circle at 35% 35%,#8be5ff 0,#2a9eea 12%,#0e3a6b 40%,#06152a 72%);opacity:.28;filter:blur(1px)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(130deg,transparent 58%,#40caff12 58.4%,transparent 59%),repeating-linear-gradient(135deg,transparent 0 22px,#59c9ff08 23px 24px);pointer-events:none}
+.eyebrow{font-size:10px;letter-spacing:.2em;color:#a7d6f2;text-transform:uppercase;font-weight:800}
+.herohead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;position:relative;z-index:1}
+.hero h1{font-size:18px;margin:9px 0 3px;letter-spacing:.02em}.hero p{margin:0;color:#a8c2db;font-size:11px}
+.hero-wr{font-size:42px;font-weight:900;letter-spacing:-.04em;color:#fff;text-shadow:0 0 24px #32bfff88;line-height:1}
+.hero-wr small{font-size:14px;color:var(--cyan)}
+.hero-foot{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
+.pill{font-size:10px;border:1px solid #28618b;background:#071a2caa;border-radius:999px;padding:6px 9px;color:#c5e5f8}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 2px 11px}
+.sectionhead h2{font-size:11px;letter-spacing:.19em;color:#9ab9d5;margin:0;text-transform:uppercase}
+.sectionhead .sub{font-size:10px;color:var(--muted)}
+.primary,.secondary,.dangerbtn{border-radius:12px;padding:11px 14px;border:1px solid #268dca;font-weight:800;font-size:12px;background:linear-gradient(135deg,#167fc2,#0d4b7c);box-shadow:0 5px 16px #0068a633}
+.secondary{background:#0b2037;border-color:var(--line);box-shadow:none;color:#c5def1}.dangerbtn{background:#351b31;border-color:#8d365b;color:#ffc6d7;box-shadow:none}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.actiontile{min-height:76px;text-align:left;display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #2878aa;border-radius:15px;background:linear-gradient(135deg,#0d3b62,#0a1c34);box-shadow:0 7px 20px #0003}
+.actiontile.pink{border-color:#a83e73;background:linear-gradient(135deg,#4b1e47,#171c3b)}
+.actionicon{height:37px;width:37px;display:grid;place-items:center;border-radius:11px;background:#1b5d89;color:#d9f5ff;font-size:19px}.pink .actionicon{background:#74305d}
+.actiontile b{font-size:12px;display:block}.actiontile small{font-size:9px;color:#a9c4dc;display:block;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
+.stat{padding:13px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#0b2038,#081629);min-width:0}
+.stat small{font-size:9px;color:#93b0cc;letter-spacing:.14em;font-weight:800}.stat strong{display:block;font-size:25px;line-height:1.2;margin-top:7px}.stat em{display:block;font-style:normal;color:var(--muted);font-size:10px;margin-top:3px}
+.green{color:var(--green)!important}.red{color:var(--red)!important}.cyan{color:var(--cyan)!important}.pinktext{color:var(--pink)!important}
+.card{background:linear-gradient(145deg,#0b1e35,#081629);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:0 8px 24px #0002}
+.list{display:grid;gap:9px}.matchrow{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #183a5a;border-radius:14px;background:#08192c}
+.matchglyph{height:36px;width:36px;flex:none;display:grid;place-items:center;border:1px solid #286b9a;background:#0d2b48;color:#8be1ff;border-radius:11px;font-size:15px}
+.matchmain{min-width:0;flex:1}.matchmain b{font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.matchmain small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.result{font-size:9px;font-weight:900;letter-spacing:.08em;border-radius:7px;padding:7px 8px;border:1px solid currentColor;white-space:nowrap}.win{color:var(--green)}.loss{color:var(--red)}
+.bottomnav{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#061326ed;backdrop-filter:blur(18px);border-top:1px solid #1b4267}
+.navinner{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.navbtn{border:0;background:transparent;color:#819ab6;padding:7px 2px;border-radius:11px;font-size:9px;letter-spacing:.02em}
+.navbtn .ico{display:block;font-size:18px;margin-bottom:4px}.navbtn.active{background:linear-gradient(180deg,#0d3557,#0a2038);color:var(--cyan);box-shadow:inset 0 0 0 1px #1c6596}
+.page{display:none;animation:fade .18s ease}.page.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 14px}.toolbar h1{font-size:19px;margin:0}.toolbar p{font-size:10px;color:var(--muted);margin:4px 0 0}
+.field{margin:12px 0}.field label{display:block;color:#9ab5d0;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 6px;font-weight:800}
+.input,.select,.textarea{width:100%;background:#061427;border:1px solid #214563;color:var(--text);border-radius:11px;padding:12px;font-size:13px;outline:none;min-height:43px}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #39c8ff18}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.filterrow{display:flex;gap:8px;margin:12px 0}.filterrow>*{flex:1;min-width:0}
+.empty{padding:26px 14px;text-align:center;color:var(--muted);border:1px dashed #244562;border-radius:15px;font-size:12px;line-height:1.6}
+.bar{height:7px;background:#1a3048;border-radius:99px;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#147fc4,#46d5ff);border-radius:99px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metricline{display:flex;justify-content:space-between;gap:10px;font-size:11px;margin:9px 0;color:#c5d7e9}.metricline span:last-child{font-weight:800}
+.matchcard{padding:13px;border:1px solid var(--line);border-radius:15px;background:#08192c}.matchcard .meta{font-size:10px;color:var(--muted);margin:7px 0}.matchcard .notes{font-size:11px;color:#b3c9df;line-height:1.5}.matchactions{display:flex;gap:7px;margin-top:10px}.matchactions button{padding:7px 10px;font-size:10px}
+.badge{display:inline-flex;border:1px solid #265b80;background:#0b2944;border-radius:999px;padding:5px 8px;font-size:9px;color:#b7def4}
+.modalback{position:fixed;inset:0;background:#000b;z-index:30;display:none;align-items:flex-end;justify-content:center;padding-top:20px}.modalback.open{display:flex}
+.modal{width:min(100%,620px);max-height:92dvh;overflow:auto;background:linear-gradient(160deg,#0c2039,#071323);border:1px solid #2b5c80;border-radius:22px 22px 0 0;padding:17px 17px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px #0009}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modalhead h2{font-size:16px;margin:0}.close{background:none;border:0;color:#a8c0d8;font-size:26px}
+.modalfoot{display:flex;gap:9px;margin-top:17px}.modalfoot button{flex:1}
+.toast{position:fixed;z-index:50;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#103656;border:1px solid #39a9e4;color:#e9f8ff;padding:10px 15px;border-radius:12px;font-size:11px;transition:.2s;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}
+.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:5px}.tab{border:1px solid var(--line);background:#081a2d;color:#9ab4cf;border-radius:99px;padding:8px 11px;font-size:10px;white-space:nowrap}.tab.active{background:#0e3859;color:var(--cyan);border-color:#267cae}
+.chartbars{display:flex;align-items:flex-end;gap:8px;height:112px;padding:10px 3px 0}.chartcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px;min-width:0}.chartcol i{display:block;width:100%;max-width:30px;background:linear-gradient(180deg,#46d6ff,#1269ad);border-radius:6px 6px 2px 2px;min-height:3px}.chartcol small{font-size:8px;color:var(--muted)}
+.muted{color:var(--muted)}.tiny{font-size:10px}.divider{height:1px;background:#1c3b58;margin:13px 0}
+.installhint{border:1px solid #245d83;background:#0a2844;border-radius:14px;padding:12px;font-size:11px;color:#bfe4f8;line-height:1.5}
+@media(min-width:600px){.app{padding-top:8px}.stats{grid-template-columns:repeat(4,1fr)}.modalback{align-items:center}.modal{border-radius:22px}.hero{padding:24px}.hero-wr{font-size:50px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="brandmark">✦</div><div><div class="brandname">SEED<span>LOG</span></div><div class="tagline">TACTICAL CARD LOG · PERSONAL DATABASE</div></div></div>
+ <button class="iconbtn" onclick="go('settings')" aria-label="Ajustes">⚙</button>
+</header>
+
+<section class="page active" id="page-home">
+ <div class="hero">
+  <div class="herohead"><div><div class="eyebrow">GLOBAL PERFORMANCE / ALL TIME</div><h1>Tu historial de combate</h1><p id="heroRecord">59 partidas históricas importadas</p></div><div class="hero-wr" id="heroWr">—<small>%</small></div></div>
+  <div class="hero-foot"><span class="pill" id="heroWins">35 VICTORIAS</span><span class="pill" id="heroLosses">24 DERROTAS</span><span class="pill" id="heroTotal">59 MATCHES</span></div>
+ </div>
+ <div class="actions">
+  <button class="actiontile" onclick="openMatch()"><span class="actionicon">⚔</span><span><b>Nueva partida</b><small>Registrar resultado y matchup</small></span></button>
+  <button class="actiontile pink" onclick="openTournament()"><span class="actionicon">🏆</span><span><b>Nuevo torneo</b><small>Rondas, récord y posición</small></span></button>
+ </div>
+ <div class="stats">
+  <div class="stat"><small>VICTORIAS</small><strong class="green" id="statWins">35</strong><em>Partidas ganadas</em></div>
+  <div class="stat"><small>DERROTAS</small><strong class="red" id="statLosses">24</strong><em>Partidas perdidas</em></div>
+  <div class="stat"><small>WIN RATE</small><strong class="cyan" id="statWr">59,3%</strong><em>Rendimiento global</em></div>
+  <div class="stat"><small>WIN STREAK</small><strong id="statStreak">—</strong><em>Racha actual</em></div>
+ </div>
+ <div class="sectionhead"><h2>Position advantage</h2><span class="sub">Primero vs segundo</span></div>
+ <div class="twocol" id="positionCards"></div>
+ <div class="sectionhead"><h2>Recent activity</h2><button class="secondary" onclick="go('matches')">Ver todas →</button></div>
+ <div class="list" id="recentList"></div>
+ <div class="sectionhead"><h2>Performance trend</h2><span class="sub">Últimos 7 días registrados</span></div>
+ <div class="card"><div class="chartbars" id="trendChart"></div></div>
+</section>
+
+<section class="page" id="page-matches">
+ <div class="toolbar"><div><h1>Match Log</h1><p>Historial completo de partidas</p></div><button class="primary" onclick="openMatch()">＋ Partida</button></div>
+ <div class="filterrow"><select class="select" id="filterResult" onchange="renderMatches()"><option value="">Todos los resultados</option><option value="W">Victorias</option><option value="L">Derrotas</option></select><select class="select" id="filterPosition" onchange="renderMatches()"><option value="">Ambas posiciones</option><option value="first">Primero</option><option value="second">Segundo</option></select></div>
+ <div class="field"><input class="input" id="matchSearch" placeholder="Buscar arquetipo, color o tienda…" oninput="renderMatches()"></div>
+ <div class="sectionhead"><h2 id="matchCount">59 registros</h2><span class="sub">Más recientes primero</span></div>
+ <div class="list" id="matchesList"></div>
+</section>
+
+<section class="page" id="page-matchups">
+ <div class="toolbar"><div><h1>Matchups</h1><p>Detecta fortalezas y puntos débiles</p></div></div>
+ <div class="card" style="margin-bottom:12px"><div class="eyebrow">MOST PLAYED MATCHUPS</div><div class="tiny muted" style="margin-top:5px">Ordenados por cantidad de partidas. Los porcentajes con pocas partidas son orientativos.</div></div>
+ <div class="list" id="matchupList"></div>
+ <div class="sectionhead"><h2>Color breakdown</h2><span class="sub">Rival</span></div>
+ <div class="list" id="colorList"></div>
+</section>
+
+<section class="page" id="page-events">
+ <div class="toolbar"><div><h1>Tournaments</h1><p>Resultados y progreso competitivo</p></div><button class="primary" onclick="openTournament()">＋ Evento</button></div>
+ <div class="stats">
+  <div class="stat"><small>EVENTOS</small><strong id="eventCount">0</strong><em>Registrados</em></div>
+  <div class="stat"><small>MEJOR PUESTO</small><strong class="gold" id="bestPlace">—</strong><em>Según historial</em></div>
+ </div>
+ <div class="sectionhead"><h2>Event history</h2></div>
+ <div class="list" id="eventList"></div>
+</section>
+
+<section class="page" id="page-archetypes">
+ <div class="toolbar"><div><h1>Archetypes</h1><p>Catálogo de arquetipos y colores</p></div><button class="primary" onclick="openArchetype()">＋ Añadir</button></div>
+ <div class="installhint">Esta sección organiza arquetipos y colores. No es un deck builder y no contiene construcción de listas.</div>
+ <div class="sectionhead"><h2>Opponent database</h2></div>
+ <div class="list" id="archetypeList"></div>
+</section>
+
+<section class="page" id="page-settings">
+ <div class="toolbar"><div><h1>Settings</h1><p>Datos locales y respaldo</p></div></div>
+ <div class="card">
+  <div class="eyebrow">LOCAL DATABASE</div><h3 style="margin:8px 0 4px">Tus datos permanecen en este iPhone</h3>
+  <p class="tiny muted">SEEDLOG no usa cuentas, Supabase ni sincronización cloud. Exporta un respaldo para conservar tus datos.</p>
+  <div class="actions"><button class="primary" onclick="exportBackup()">Exportar backup</button><button class="secondary" onclick="document.getElementById('importBackup').click()">Importar backup</button></div>
+  <input id="importBackup" class="hidden" type="file" accept="application/json,.json">
+  <div class="divider"></div>
+  <div class="metricline"><span>Versión</span><b>0.2 · SEED interface</b></div>
+  <div class="metricline"><span>Partidas registradas</span><b id="settingsMatches">59</b></div>
+  <div class="metricline"><span>Arquetipos registrados</span><b id="settingsArchetypes">14</b></div>
+  <div class="metricline"><span>Almacenamiento</span><b>Local / Safari</b></div>
+ </div>
+ <div class="sectionhead"><h2>Instalar en iPhone</h2></div>
+ <div class="installhint"><b>Safari → Compartir → Añadir a pantalla de inicio.</b><br>Para instalar como PWA, primero debes publicar esta carpeta en un hosting HTTPS. El ZIP incluye manifest y service worker.</div>
+ <div class="sectionhead"><h2>Danger zone</h2></div>
+ <div class="card"><p class="tiny muted">Borrar los datos locales elimina también las 59 partidas históricas importadas.</p><button class="dangerbtn" onclick="resetAll()">Borrar todos los datos</button></div>
+</section>
+
+<nav class="bottomnav"><div class="navinner">
+ <button class="navbtn active" data-page="home" onclick="go('home')"><span class="ico">⌂</span>Inicio</button>
+ <button class="navbtn" data-page="matches" onclick="go('matches')"><span class="ico">▤</span>Partidas</button>
+ <button class="navbtn" data-page="matchups" onclick="go('matchups')"><span class="ico">⌁</span>Matchups</button>
+ <button class="navbtn" data-page="events" onclick="go('events')"><span class="ico">♜</span>Torneos</button>
+ <button class="navbtn" data-page="archetypes" onclick="go('archetypes')"><span class="ico">◈</span>Archetypes</button>
+</div></nav>
+</div>
+
+<!-- Match modal -->
+<div class="modalback" id="matchModal"><div class="modal"><div class="modalhead"><h2>Registrar partida</h2><button class="close" onclick="closeModal('matchModal')">×</button></div>
+<form id="matchForm">
+ <div class="formgrid"><div class="field"><label>Fecha</label><input class="input" type="date" name="date" required></div><div class="field"><label>Formato</label><select class="select" name="format"><option>BO1</option><option>BO3</option><option>BO5</option></select></div></div>
+ <div class="field"><label>Mi arquetipo / mazo</label><input class="input" name="myDeck" placeholder="Ej. Sazabi Qubeley"></div>
+ <div class="formgrid"><div class="field"><label>Arquetipo rival</label><input class="input" name="opponent" placeholder="Ej. Aerial ZZ" required></div><div class="field"><label>Color rival</label><select class="select" name="color"><option value="">No indicado</option><option>RW</option><option>UG</option><option>UW</option><option>GP</option><option>UP</option><option>UR</option><option>PW</option><option>Otros</option></select></div></div>
+ <div class="formgrid"><div class="field"><label>Posición</label><select class="select" name="position"><option value="first">Primero</option><option value="second">Segundo</option></select></div><div class="field"><label>Resultado</label><select class="select" name="result"><option value="W">Victoria</option><option value="L">Derrota</option></select></div></div>
+ <div class="formgrid"><div class="field"><label>Marcador BO3 (opcional)</label><input class="input" name="score" placeholder="2-1"></div><div class="field"><label>Ronda</label><input class="input" type="number" min="1" name="round" placeholder="1"></div></div>
+ <div class="formgrid"><div class="field"><label>Tienda / evento</label><input class="input" name="store" placeholder="Ej. FENIX"></div><div class="field"><label>Torneo (opcional)</label><select class="select" name="tournamentId" id="matchTournament"><option value="">No asignado</option></select></div></div>
+ <div class="field"><label>Notas de partida</label><textarea class="textarea" name="notes" rows="3" placeholder="Mulligan, secuencia clave, shields, errores, condición de victoria…"></textarea></div>
+ <div class="modalfoot"><button type="button" class="secondary" onclick="closeModal('matchModal')">Cancelar</button><button class="primary" type="submit">Guardar partida</button></div>
+</form></div></div>
+
+<!-- Tournament modal -->
+<div class="modalback" id="tournamentModal"><div class="modal"><div class="modalhead"><h2>Nuevo torneo</h2><button class="close" onclick="closeModal('tournamentModal')">×</button></div>
+<form id="tournamentForm">
+ <div class="field"><label>Nombre del evento</label><input class="input" name="name" placeholder="Local, Regional, Store Championship…" required></div>
+ <div class="formgrid"><div class="field"><label>Fecha</label><input class="input" type="date" name="date" required></div><div class="field"><label>Rondas</label><input class="input" name="rounds" type="number" min="0" placeholder="5"></div></div>
+ <div class="formgrid"><div class="field"><label>Victorias</label><input class="input" name="wins" type="number" min="0" value="0"></div><div class="field"><label>Derrotas</label><input class="input" name="losses" type="number" min="0" value="0"></div></div>
+ <div class="formgrid"><div class="field"><label>Puesto final</label><input class="input" name="placement" placeholder="Top 16 / 27.º"></div><div class="field"><label>Tienda / ciudad</label><input class="input" name="store" placeholder="FENIX"></div></div>
+ <div class="field"><label>Mazo utilizado</label><input class="input" name="deck" placeholder="Mi arquetipo"></div>
+ <div class="field"><label>Notas</label><textarea class="textarea" name="notes" rows="2"></textarea></div>
+ <div class="modalfoot"><button type="button" class="secondary" onclick="closeModal('tournamentModal')">Cancelar</button><button class="primary" type="submit">Guardar torneo</button></div>
+</form></div></div>
+
+<!-- Archetype modal -->
+<div class="modalback" id="archetypeModal"><div class="modal"><div class="modalhead"><h2>Añadir arquetipo</h2><button class="close" onclick="closeModal('archetypeModal')">×</button></div>
+<form id="archetypeForm"><div class="field"><label>Nombre</label><input class="input" name="name" placeholder="Ej. Sazabi Qubeley" required></div><div class="field"><label>Color</label><input class="input" name="color" placeholder="RW / UG / UW"></div><div class="field"><label>Notas</label><textarea class="textarea" name="notes" rows="2"></textarea></div><div class="modalfoot"><button type="button" class="secondary" onclick="closeModal('archetypeModal')">Cancelar</button><button class="primary" type="submit">Guardar</button></div></form>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<script>
+const STORAGE_KEY='seedlog.v2';
+const HISTORIC_MATCHES=[{"id":"hist-001","created":1795824000000,"date":"2026-11-28","myDeck":"","opponent":"SAZABI QUBELEY","color":"GP","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"FENIX","event":"LOCAL 10","round":1,"placement":"1.º (3-0)","notes":"","source":"historical-image"},{"id":"hist-002","created":1795824000001,"date":"2026-11-28","myDeck":"","opponent":"FREEDOM BLOQUER","color":"UW","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"FENIX","event":"LOCAL 10","round":2,"placement":"1.º (3-0)","notes":"","source":"historical-image"},{"id":"hist-003","created":1795824000002,"date":"2026-11-28","myDeck":"","opponent":"MF","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FENIX","event":"LOCAL 10","round":3,"placement":"1.º (3-0)","notes":"","source":"historical-image"},{"id":"hist-004","created":1795824000003,"date":"2026-11-28","myDeck":"","opponent":"MF","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 15","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-005","created":1795824000004,"date":"2026-11-28","myDeck":"","opponent":"FREEDOM TEKKADAN","color":"UG","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 15","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-006","created":1795824000005,"date":"2026-11-28","myDeck":"","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 15","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-007","created":1795824000006,"date":"2026-11-28","myDeck":"","opponent":"UNICORN BANAGER","color":"UG","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 15","round":4,"placement":"","notes":"","source":"historical-image"},{"id":"hist-008","created":1795910400007,"date":"2026-11-29","myDeck":"","opponent":"ORB AGGRO","color":"UR","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"ROYALCARDS","event":"LOCAL 11","round":1,"placement":"3.º","notes":"","source":"historical-image"},{"id":"hist-009","created":1795910400008,"date":"2026-11-29","myDeck":"","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"ROYALCARDS","event":"LOCAL 11","round":2,"placement":"3.º","notes":"","source":"historical-image"},{"id":"hist-010","created":1795910400009,"date":"2026-11-29","myDeck":"","opponent":"LONDO BELL","color":"UG","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"ROYALCARDS","event":"LOCAL 11","round":3,"placement":"3.º","notes":"","source":"historical-image"},{"id":"hist-011","created":1795910400010,"date":"2026-11-29","myDeck":"","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"ROYALCARDS","event":"LOCAL 11","round":4,"placement":"3.º","notes":"","source":"historical-image"},{"id":"hist-012","created":1795996800011,"date":"2026-11-30","myDeck":"","opponent":"MF","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"FILECITY","event":"LOCAL 15","round":1,"placement":"5.º","notes":"","source":"historical-image"},{"id":"hist-013","created":1795996800012,"date":"2026-11-30","myDeck":"","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"LOCAL 15","round":2,"placement":"5.º","notes":"","source":"historical-image"},{"id":"hist-014","created":1795996800013,"date":"2026-11-30","myDeck":"","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"LOCAL 15","round":3,"placement":"5.º","notes":"","source":"historical-image"},{"id":"hist-015","created":1795996800014,"date":"2026-11-30","myDeck":"","opponent":"MARINES","color":"UP","position":"second","format":"BO1","result":"L","score":"","tournamentId":"","store":"FILECITY","event":"LOCAL 15","round":4,"placement":"5.º","notes":"","source":"historical-image"},{"id":"hist-016","created":1796083200015,"date":"2026-12-01","myDeck":"","opponent":"LONDO BELL","color":"UG","position":"second","format":"BO1","result":"L","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 18","round":1,"placement":"10.º","notes":"","source":"historical-image"},{"id":"hist-017","created":1796083200016,"date":"2026-12-01","myDeck":"","opponent":"LONDO BELL","color":"UG","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 18","round":2,"placement":"10.º","notes":"","source":"historical-image"},{"id":"hist-018","created":1796083200017,"date":"2026-12-01","myDeck":"","opponent":"SAZABI QUBELEY","color":"GP","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 18","round":3,"placement":"10.º","notes":"","source":"historical-image"},{"id":"hist-019","created":1796083200018,"date":"2026-12-01","myDeck":"","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"CARDHOUSE","event":"LOCAL 18","round":4,"placement":"10.º","notes":"","source":"historical-image"},{"id":"hist-020","created":1796169600019,"date":"2026-12-02","myDeck":"","opponent":"MF","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"FENIX","event":"LOCAL 20","round":1,"placement":"9.º","notes":"","source":"historical-image"},{"id":"hist-021","created":1796169600020,"date":"2026-12-02","myDeck":"","opponent":"LONDO BELL","color":"UG","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FENIX","event":"LOCAL 20","round":2,"placement":"9.º","notes":"","source":"historical-image"},{"id":"hist-022","created":1796169600021,"date":"2026-12-02","myDeck":"","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"FENIX","event":"LOCAL 20","round":3,"placement":"9.º","notes":"","source":"historical-image"},{"id":"hist-023","created":1796169600022,"date":"2026-12-02","myDeck":"","opponent":"MF","color":"RW","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"FENIX","event":"LOCAL 20","round":4,"placement":"9.º","notes":"","source":"historical-image"},{"id":"hist-024","created":1796256000023,"date":"2026-12-03","myDeck":"","opponent":"FREEDOM BANSHEE","color":"UR","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"OOPS","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-025","created":1796256000024,"date":"2026-12-03","myDeck":"","opponent":"SAZABI QUBELEY","color":"GP","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"OOPS","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-026","created":1796256000025,"date":"2026-12-03","myDeck":"","opponent":"MARINES","color":"UP","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-027","created":1796256000026,"date":"2026-12-03","myDeck":"","opponent":"GJALLARHORN","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":4,"placement":"","notes":"","source":"historical-image"},{"id":"hist-028","created":1796342400027,"date":"2026-12-04","myDeck":"","opponent":"FREEDOM BLOQUER","color":"UW","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-029","created":1796342400028,"date":"2026-12-04","myDeck":"","opponent":"SAZABI QUBELEY","color":"GP","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"FILECITY","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-030","created":1796342400029,"date":"2026-12-04","myDeck":"","opponent":"LONDO BELL","color":"UG","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-031","created":1796428800030,"date":"2026-12-05","myDeck":"","opponent":"X","color":"UP","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-032","created":1796428800031,"date":"2026-12-05","myDeck":"","opponent":"ONE YEAR","color":"UG","position":"second","format":"BO1","result":"L","score":"","tournamentId":"","store":"FILECITY","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-033","created":1796428800032,"date":"2026-12-05","myDeck":"","opponent":"LONDO BELL","color":"UG","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"FILECITY","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-034","created":1796428800033,"date":"2026-12-05","myDeck":"","opponent":"DESTINY BLOQUER","color":"PW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":4,"placement":"","notes":"","source":"historical-image"},{"id":"hist-035","created":1796428800034,"date":"2026-12-05","myDeck":"","opponent":"SAZABI QUBELEY","color":"GP","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"M4E","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-036","created":1796428800035,"date":"2026-12-05","myDeck":"","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"M4E","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-037","created":1796428800036,"date":"2026-12-05","myDeck":"","opponent":"FREEDOM BLOQUER","color":"UW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"M4E","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-038","created":1796428800037,"date":"2026-12-05","myDeck":"","opponent":"SAZABI QUBELEY","color":"GP","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"M4E","event":"","round":4,"placement":"","notes":"","source":"historical-image"},{"id":"hist-039","created":1796428800038,"date":"2026-12-05","myDeck":"","opponent":"MF","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"M4E","event":"","round":5,"placement":"","notes":"","source":"historical-image"},{"id":"hist-040","created":1796515200039,"date":"2026-12-06","myDeck":"","opponent":"FREEDOM BLOQUER","color":"UW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-041","created":1796515200040,"date":"2026-12-06","myDeck":"","opponent":"FREEDOM BLOQUER","color":"UW","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-042","created":1796515200041,"date":"2026-12-06","myDeck":"","opponent":"LONDO BELL","color":"UG","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"OOPS","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-043","created":1796515200042,"date":"2026-12-06","myDeck":"","opponent":"LONDO BELL","color":"UG","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-044","created":1796515200043,"date":"2026-12-06","myDeck":"","opponent":"LONDO BELL","color":"UG","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"OOPS","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-045","created":1796515200044,"date":"2026-12-06","myDeck":"","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"OOPS","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-046","created":1796515200045,"date":"2026-12-06","myDeck":"","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-047","created":1796515200046,"date":"2026-12-06","myDeck":"","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-048","created":1796515200047,"date":"2026-12-06","myDeck":"","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":4,"placement":"","notes":"","source":"historical-image"},{"id":"hist-049","created":1796515200048,"date":"2026-12-06","myDeck":"","opponent":"AERIAL ZZ BLOQUER","color":"RW","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":4,"placement":"","notes":"","source":"historical-image"},{"id":"hist-050","created":1796515200049,"date":"2026-12-06","myDeck":"","opponent":"MF","color":"RW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"OOPS","event":"","round":5,"placement":"","notes":"","source":"historical-image"},{"id":"hist-051","created":1796515200050,"date":"2026-12-06","myDeck":"","opponent":"MF","color":"RW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"OOPS","event":"","round":5,"placement":"","notes":"","source":"historical-image"},{"id":"hist-052","created":1796515200051,"date":"2026-12-06","myDeck":"","opponent":"MF","color":"RW","position":"second","format":"BO1","result":"L","score":"","tournamentId":"","store":"OOPS","event":"","round":5,"placement":"","notes":"","source":"historical-image"},{"id":"hist-053","created":1796601600052,"date":"2026-12-07","myDeck":"","opponent":"FREEDOM BLOQUER","color":"UW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-054","created":1796601600053,"date":"2026-12-07","myDeck":"","opponent":"FREEDOM BLOQUER","color":"UW","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":1,"placement":"","notes":"","source":"historical-image"},{"id":"hist-055","created":1796601600054,"date":"2026-12-07","myDeck":"","opponent":"LONDO BELL","color":"UG","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-056","created":1796601600055,"date":"2026-12-07","myDeck":"","opponent":"LONDO BELL","color":"UG","position":"first","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":2,"placement":"","notes":"","source":"historical-image"},{"id":"hist-057","created":1796601600056,"date":"2026-12-07","myDeck":"","opponent":"FREEDOM BLOQUER","color":"UW","position":"second","format":"BO1","result":"W","score":"","tournamentId":"","store":"FILECITY","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-058","created":1796601600057,"date":"2026-12-07","myDeck":"","opponent":"FREEDOM BLOQUER","color":"UW","position":"second","format":"BO1","result":"L","score":"","tournamentId":"","store":"FILECITY","event":"","round":3,"placement":"","notes":"","source":"historical-image"},{"id":"hist-059","created":1796601600058,"date":"2026-12-07","myDeck":"","opponent":"FREEDOM BLOQUER","color":"UW","position":"first","format":"BO1","result":"L","score":"","tournamentId":"","store":"FILECITY","event":"","round":3,"placement":"","notes":"","source":"historical-image"}];
+const seedArchetypes=[
+ ["SAZABI QUBELEY","GP"],["FREEDOM BLOQUER","UW"],["MF","RW"],["FREEDOM TEKKADAN","UG"],
+ ["AERIAL ZZ BLOQUER","RW"],["UNICORN BANAGER","UG"],["ORB AGGRO","UR"],["LONDO BELL","UG"],
+ ["MARINES","UP"],["FREEDOM BANSHEE","UR"],["GJALLARHORN","RW"],["X","UP"],
+ ["ONE YEAR","UG"],["DESTINY BLOQUER","PW"]
+];
+let data=loadData();
+function freshData(){return {matches:HISTORIC_MATCHES.map(x=>({...x})),tournaments:[],archetypes:seedArchetypes.map((a,i)=>({id:'arch-'+i,name:a[0],color:a[1],notes:''}))}}
+function loadData(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.matches)&&Array.isArray(parsed.tournaments)&&Array.isArray(parsed.archetypes))return parsed}}catch(e){}return freshData()}
+function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data));renderAll()}
+function uid(){return 'm-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)}
+function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function pct(w,l){return w+l?Math.round(w/(w+l)*1000)/10:0}
+function fmtDate(s){if(!s)return '';const [y,m,d]=s.split('-');return `${d}.${m}.${y}`}
+function showToast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+page).classList.add('active');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});renderAll()}
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function openMatch(){const f=document.getElementById('matchForm');f.reset();delete f.dataset.editId;f.date.value=today();refreshTournamentSelect();openModal('matchModal')}
+function openTournament(){const f=document.getElementById('tournamentForm');f.reset();f.date.value=today();openModal('tournamentModal')}
+function openArchetype(){document.getElementById('archetypeForm').reset();openModal('archetypeModal')}
+function refreshTournamentSelect(){const s=document.getElementById('matchTournament');const v=s.value;s.innerHTML='<option value="">No asignado</option>'+data.tournaments.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('');s.value=v}
+function calcStats(ms){const w=ms.filter(m=>m.result==='W').length,l=ms.filter(m=>m.result==='L').length;return {w,l,n:w+l,wr:pct(w,l)}}
+function groupBy(ms,key){const out={};ms.forEach(m=>{const k=(m[key]||'Sin especificar').trim();out[k]??=[];out[k].push(m)});return out}
+function matchRow(m,withActions=false){const position=m.position==='first'?'Primero':'Segundo';return `<div class="matchrow"><div class="matchglyph">${m.position==='first'?'1ST':'2ND'}</div><div class="matchmain"><b>${esc(m.opponent||'Rival no indicado')}</b><small>${fmtDate(m.date)} · ${esc(m.color||'Color —')} · ${position}${m.store?' · '+esc(m.store):''}</small></div><span class="result ${m.result==='W'?'win':'loss'}">${m.result==='W'?'VICTORIA':'DERROTA'}</span></div>${withActions?`<div class="matchactions"><button class="secondary" onclick="editMatch('${esc(m.id)}')">Editar</button><button class="dangerbtn" onclick="deleteMatch('${esc(m.id)}')">Eliminar</button></div>`:''}`}
+function renderHome(){
+ const s=calcStats(data.matches);document.getElementById('heroWr').innerHTML=`${s.wr.toLocaleString('es-CL',{minimumFractionDigits:1,maximumFractionDigits:1})}<small>%</small>`;
+ document.getElementById('heroRecord').textContent=`${s.n} partidas · Récord ${s.w}-${s.l}`;
+ document.getElementById('heroWins').textContent=`${s.w} VICTORIAS`;document.getElementById('heroLosses').textContent=`${s.l} DERROTAS`;document.getElementById('heroTotal').textContent=`${s.n} MATCHES`;
+ document.getElementById('statWins').textContent=s.w;document.getElementById('statLosses').textContent=s.l;document.getElementById('statWr').textContent=s.wr.toLocaleString('es-CL')+'%';
+ const sorted=[...data.matches].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));let streak=0;for(const m of sorted){if(m.result==='W')streak++;else break}document.getElementById('statStreak').textContent=streak;
+ const first=data.matches.filter(m=>m.position==='first'),second=data.matches.filter(m=>m.position==='second'),a=calcStats(first),b=calcStats(second);
+ document.getElementById('positionCards').innerHTML=[['Primero',a],['Segundo',b]].map(([name,x])=>`<div class="card"><div class="eyebrow">${name}</div><div style="font-size:25px;font-weight:900;margin:7px 0">${x.wr.toLocaleString('es-CL')}%</div><div class="tiny muted">${x.w}-${x.l} · ${x.n} partidas</div><div class="bar"><span style="width:${x.wr}%"></span></div></div>`).join('');
+ document.getElementById('recentList').innerHTML=sorted.slice(0,4).map(m=>matchRow(m)).join('')||'<div class="empty">Todavía no hay partidas registradas.</div>';
+ const dates=[...new Set(sorted.map(m=>m.date))].slice(0,7).reverse();const chart=document.getElementById('trendChart');chart.innerHTML=dates.map(d=>{const x=calcStats(data.matches.filter(m=>m.date===d));return `<div class="chartcol"><b class="tiny">${x.wr}%</b><i style="height:${Math.max(4,x.wr)}%"></i><small>${d.slice(5).replace('-','/')}</small></div>`}).join('')||'<span class="muted tiny">Sin datos</span>';
+}
+function renderMatches(){const r=document.getElementById('filterResult').value,p=document.getElementById('filterPosition').value,q=document.getElementById('matchSearch').value.toLowerCase();const ms=[...data.matches].filter(m=>(!r||m.result===r)&&(!p||m.position===p)&&(!q||[m.opponent,m.color,m.store,m.event].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));document.getElementById('matchCount').textContent=`${ms.length} registros`;document.getElementById('matchesList').innerHTML=ms.map(m=>`<div class="matchcard">${matchRow(m,true)}<div class="meta">${esc(m.format||'BO1')}${m.round?' · Ronda '+m.round:''}${m.score?' · '+esc(m.score):''}${m.event?' · '+esc(m.event):''}</div>${m.notes?`<div class="notes">${esc(m.notes)}</div>`:''}</div>`).join('')||'<div class="empty">No hay partidas que coincidan con estos filtros.</div>'}
+function renderMatchups(){const groups=groupBy(data.matches,'opponent');const items=Object.entries(groups).sort((a,b)=>b[1].length-a[1].length);document.getElementById('matchupList').innerHTML=items.map(([name,ms])=>{const s=calcStats(ms);return `<div class="card"><div style="display:flex;justify-content:space-between;gap:10px"><b style="font-size:12px">${esc(name)}</b><b class="${s.wr>=50?'green':'red'}">${s.wr}%</b></div><div class="bar"><span style="width:${s.wr}%"></span></div><div class="metricline"><span>${s.w}W – ${s.l}L · ${s.n} partidas</span><span>${s.n>=5?'Muestra útil':'Muestra pequeña'}</span></div></div>`}).join('')||'<div class="empty">Registra partidas para ver tus matchups.</div>';
+ const colors=groupBy(data.matches,'color');document.getElementById('colorList').innerHTML=Object.entries(colors).sort((a,b)=>b[1].length-a[1].length).map(([name,ms])=>{const s=calcStats(ms);return `<div class="matchrow"><div class="matchmain"><b>${esc(name)}</b><small>${s.w}-${s.l} · ${s.n} partidas</small></div><b class="${s.wr>=50?'green':'red'}">${s.wr}%</b></div>`}).join('');
+}
+function renderEvents(){document.getElementById('eventCount').textContent=data.tournaments.length;const placements=data.tournaments.map(t=>parseInt(String(t.placement).replace(/\\D/g,''))).filter(n=>Number.isFinite(n)&&n>0);document.getElementById('bestPlace').textContent=placements.length?'#'+Math.min(...placements):'—';document.getElementById('eventList').innerHTML=[...data.tournaments].sort((a,b)=>b.date.localeCompare(a.date)).map(t=>`<div class="card"><b>${esc(t.name)}</b><div class="tiny muted" style="margin-top:5px">${fmtDate(t.date)} · ${esc(t.store||'Lugar no indicado')} · ${t.rounds||0} rondas</div><div style="font-size:21px;font-weight:900;margin-top:8px"><span class="green">${t.wins||0}W</span> – <span class="red">${t.losses||0}L</span></div>${t.placement?`<div class="tiny muted">Puesto: ${esc(t.placement)}</div>`:''}${t.notes?`<p class="tiny muted">${esc(t.notes)}</p>`:''}<div class="matchactions"><button class="dangerbtn" onclick="deleteTournament('${esc(t.id)}')">Eliminar evento</button></div></div>`).join('')||'<div class="empty">Todavía no has registrado torneos.</div>'}
+function renderArchetypes(){const used=Object.entries(groupBy(data.matches,'opponent'));const count=Object.fromEntries(used.map(([n,ms])=>[n,ms.length]));document.getElementById('archetypeList').innerHTML=[...data.archetypes].sort((a,b)=>(count[b.name]||0)-(count[a.name]||0)).map(a=>`<div class="matchrow"><div class="matchglyph">◈</div><div class="matchmain"><b>${esc(a.name)}</b><small>${esc(a.color||'Color no indicado')} · ${count[a.name]||0} partidas registradas</small></div><button class="secondary" onclick="removeArchetype('${esc(a.id)}')">×</button></div>`).join('')||'<div class="empty">Añade tu primer arquetipo.</div>'}
+function renderSettings(){document.getElementById('settingsMatches').textContent=data.matches.length;document.getElementById('settingsArchetypes').textContent=data.archetypes.length}
+function renderAll(){renderHome();renderMatches();renderMatchups();renderEvents();renderArchetypes();renderSettings();refreshTournamentSelect()}
+function editMatch(id){const m=data.matches.find(x=>x.id===id);if(!m)return;const f=document.getElementById('matchForm');f.reset();for(const [k,v] of Object.entries(m)){if(f.elements[k])f.elements[k].value=v??''}refreshTournamentSelect();f.elements.tournamentId.value=m.tournamentId||'';f.dataset.editId=id;openModal('matchModal')}
+function deleteMatch(id){if(confirm('¿Eliminar esta partida?')){data.matches=data.matches.filter(m=>m.id!==id);persist();showToast('Partida eliminada')}}
+function deleteTournament(id){if(confirm('¿Eliminar este torneo? Las partidas asociadas se conservarán.')){data.tournaments=data.tournaments.filter(t=>t.id!==id);data.matches.forEach(m=>{if(m.tournamentId===id)m.tournamentId=''});persist()}}
+function removeArchetype(id){if(confirm('¿Eliminar este arquetipo del catálogo? El historial de partidas se conserva.')){data.archetypes=data.archetypes.filter(a=>a.id!==id);persist()}}
+document.getElementById('matchForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const obj={id:f.dataset.editId||uid(),created:Date.now(),date:f.date.value,myDeck:f.myDeck.value.trim(),opponent:f.opponent.value.trim().toUpperCase(),color:f.color.value,position:f.position.value,format:f.format.value,result:f.result.value,score:f.score.value.trim(),round:f.round.value?Number(f.round.value):null,store:f.store.value.trim(),tournamentId:f.tournamentId.value,notes:f.notes.value.trim(),source:'user'};if(f.dataset.editId){const i=data.matches.findIndex(m=>m.id===f.dataset.editId);if(i>=0)data.matches[i]=obj;delete f.dataset.editId}else data.matches.push(obj);closeModal('matchModal');persist();f.reset();showToast('Partida guardada')});
+document.getElementById('tournamentForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;data.tournaments.push({id:uid(),name:f.name.value.trim(),date:f.date.value,rounds:+f.rounds.value||0,wins:+f.wins.value||0,losses:+f.losses.value||0,placement:f.placement.value.trim(),store:f.store.value.trim(),deck:f.deck.value.trim(),notes:f.notes.value.trim()});closeModal('tournamentModal');persist();f.reset();showToast('Torneo guardado')});
+document.getElementById('archetypeForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;data.archetypes.push({id:uid(),name:f.name.value.trim().toUpperCase(),color:f.color.value.trim().toUpperCase(),notes:f.notes.value.trim()});closeModal('archetypeModal');persist();f.reset();showToast('Arquetipo añadido')});
+function exportBackup(){const blob=new Blob([JSON.stringify({version:2,exportedAt:new Date().toISOString(),...data},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='seedlog-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url);showToast('Backup exportado')}
+document.getElementById('importBackup').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const x=JSON.parse(await file.text());if(!Array.isArray(x.matches)||!Array.isArray(x.tournaments)||!Array.isArray(x.archetypes))throw Error('Formato inválido');if(confirm('Importar reemplazará los datos actuales. ¿Continuar?')){data={matches:x.matches,tournaments:x.tournaments,archetypes:x.archetypes};persist();showToast('Backup importado')}}catch(err){alert('No se pudo importar: '+err.message)}e.target.value=''});
+function resetAll(){if(confirm('Esto borrará todos los datos, incluidas las 59 partidas iniciales. ¿Continuar?')){localStorage.removeItem(STORAGE_KEY);data=freshData();persist();showToast('Datos reiniciados')}}
+renderAll();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body></html>
