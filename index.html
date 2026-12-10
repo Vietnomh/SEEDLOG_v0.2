@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,700;1,800;1,900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
  --bg:#050d1b;--bg2:#08172b;--panel:#0a1b32;--panel2:#0d2340;--panel3:#102b4b;
@@ -99,6 +99,9 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
 .mul-btn.active-yes{border-color:#b88b3a;background:#3a2c15;color:#ffd58a}
 .mul-btn.active-no{border-color:#267cae;background:#103a5c;color:#9de3ff}
 .event-title{font-family:'Orbitron','Exo 2',sans-serif;font-size:14.5px;font-weight:900;color:#ffffff;letter-spacing:.04em;font-style:italic;line-height:1.25}
+.ev-local{font-weight:300;opacity:.9}
+.event-title .ev-local{font-family:'Orbitron','Exo 2',sans-serif;font-weight:400;font-style:italic;opacity:.9}
+.pos-wr{font-family:'Orbitron','Exo 2',sans-serif;font-size:23px;font-weight:900;font-style:italic;line-height:1.2;margin:7px 0}
 .bo3-card{padding:13px;border:1px solid var(--line2);border-radius:15px;background:#08192c;display:grid;gap:8px}
 .bo3-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .bo3-games{display:grid;gap:7px;padding-top:6px;border-top:1px solid #163755}
@@ -233,10 +236,8 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
   <div class="hero-foot"><span class="pill" id="heroWins">35 VICTORIAS</span><span class="pill" id="heroLosses">24 DERROTAS</span><span class="pill" id="heroTotal">59 MATCHES</span></div>
   <div class="hero-decks" id="heroDecks"></div>
  </div>
- <div class="actions">
-  <button class="actiontile greenbox" style="grid-column:1 / -1" onclick="openTournament()"><span class="actionicon">🏆</span><span><b>Nuevo torneo</b><small>Rondas, récord y posición</small></span></button>
-  <button class="actiontile" onclick="openShareCommunityModal()"><span class="actionicon">📤</span><span><b>Compartir datos</b><small>Enlace para tu amigo</small></span></button>
-  <button class="actiontile pink" onclick="go('community')"><span class="actionicon">👥</span><span><b>Comunidad</b><small id="homeCommSub">Ranking y meta grupal</small></span></button>
+ <div class="actions single">
+  <button class="actiontile greenbox" onclick="openTournament()"><span class="actionicon">🏆</span><span><b>Nuevo torneo</b><small>Rondas, récord y posición</small></span></button>
  </div>
  <div class="stats">
   <div class="stat"><small>VICTORIAS</small><strong class="green" id="statWins">35</strong><em>Partidas ganadas</em></div>
@@ -380,6 +381,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
  <input type="hidden" name="myDeck">
  <input type="hidden" name="tournamentId">
  <input type="hidden" name="color" value="">
+ <input type="hidden" name="store" value="">
  <div class="field"><label>Ronda</label><input class="input" type="number" min="1" name="round" placeholder="1" required></div>
  <div class="field">
   <label>Mazo rival</label>
@@ -390,9 +392,8 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
  <div class="formgrid"><div class="field"><label>Posición</label><select class="select" name="position"><option value="first">Primero</option><option value="second">Segundo</option></select></div><div class="field"><label>Resultado</label><select class="select" name="result"><option value="W">Victoria</option><option value="L">Derrota</option></select></div></div>
  <div class="formgrid">
   <div class="field"><label>Mulligan</label><select class="select" name="mulligan"><option value="">No informado</option><option value="yes">Sí (hice mulligan)</option><option value="no">No (sin mulligan)</option></select></div>
-  <div class="field"><label>Tienda</label><select class="select" name="storeSelect" id="matchStoreSelect" onchange="onStoreSelectChange('match')"></select></div>
+  <div class="field"><label>¿Ganó dado?</label><select class="select" name="diceWon"><option value="">No informado</option><option value="yes">Sí (gané dado)</option><option value="no">No (perdí dado)</option></select></div>
  </div>
- <div class="field hidden" id="matchStoreCustomWrap"><label>Otra tienda</label><input class="input" name="storeCustom" id="matchStoreCustom" placeholder="Ej. FENIX"></div>
  <div class="field"><label>Notas de partida</label><textarea class="textarea" name="notes" rows="3" placeholder="Mulligan, secuencia clave, shields, errores, condición de victoria…"></textarea></div>
  <div class="modalfoot"><button type="button" class="secondary" onclick="closeMatchModal()">Cancelar</button><button class="primary" type="submit">Guardar partida</button></div>
 </form></div></div>
@@ -847,7 +848,7 @@ function getKnownStores(){
 function refreshStoreSelects(){
  const stores=getKnownStores();
  const opts='<option value="">Selecciona tienda</option>'+stores.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('')+'<option value="__OTHER__">Otra tienda…</option>';
- ['matchStoreSelect','tournamentStoreSelect','firstRunStoreSelect'].forEach(id=>{
+ ['tournamentStoreSelect','firstRunStoreSelect'].forEach(id=>{
   const el=document.getElementById(id);
   if(!el)return;
   const prev=el.value;
@@ -948,8 +949,7 @@ function openMatch(){
  refreshOpponentSelect();
  refreshStoreSelects();
  onOpponentSelectChange();
- if(prof.homeStore)setStoreFieldValue('match',prof.homeStore);
- else onStoreSelectChange('match');
+ f.elements.store.value=cleanStoreName(prof.homeStore||'');
  openModal('matchModal');
 }
 function openTournament(){
@@ -978,6 +978,12 @@ function formatEventTitle(t){
   return `${store} ${name}`.toUpperCase();
  }
  return (store||name||'TORNEO').toUpperCase();
+}
+function highlightThinLocal(str=''){
+ return esc(str).replace(/\b(LOCAL)\b/gi,'<span class="ev-local">$1</span>');
+}
+function formatEventTitleHtml(t){
+ return highlightThinLocal(formatEventTitle(t));
 }
 function getTournamentFormat(t,ms=[]){
  if(t.format)return t.format;
@@ -1034,7 +1040,7 @@ function openTournamentMatches(id){
  const isFinished=t.finished!==false;
  const statusHtml=t.dropped?'<span class="status-pill drop">🚪 Drop</span>':(isFinished?'<span class="status-pill done">✓ Finalizado</span>':'<span class="status-pill live">● En vivo</span>');
  document.getElementById('tournamentMatchesTitle').textContent=evTitle+' · Rondas';
- document.getElementById('tournamentMatchesSummary').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><div class="event-title">${esc(evTitle)}</div>${statusHtml}</div><div class="tiny muted" style="margin-top:5px">${t.date?fmtDate(t.date)+' · ':''}${sum.format} · ${sum.roundCount||0} rondas${t.players?' · '+t.players+' jugadores':''}${t.deck?' · Deck: '+esc(t.deck):''}</div><div style="font-size:21px;font-weight:900;margin-top:8px"><span class="green">${sum.w}W</span> – <span class="red">${sum.l}L</span>${sum.isBo3?` <span class="tiny muted" style="font-weight:700">(${sum.gw}W-${sum.gl}L en games · BO3)</span>`:''}</div>${t.placement?`<div>${placementBadge(t.placement)}${t.players?` <span class="tiny muted">/ ${t.players} jugadores</span>`:''}</div>`:''}`;
+ document.getElementById('tournamentMatchesSummary').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><div class="event-title">${formatEventTitleHtml(t)}</div>${statusHtml}</div><div class="tiny muted" style="margin-top:5px">${t.date?fmtDate(t.date)+' · ':''}${sum.format} · ${sum.roundCount||0} rondas${t.players?' · '+t.players+' jugadores':''}${t.deck?' · Deck: '+esc(t.deck):''}</div><div style="font-size:21px;font-weight:900;margin-top:8px"><span class="green">${sum.w}W</span> – <span class="red">${sum.l}L</span>${sum.isBo3?` <span class="tiny muted" style="font-weight:700">(${sum.gw}W-${sum.gl}L en games · BO3)</span>`:''}</div>${t.placement?`<div>${placementBadge(t.placement)}${t.players?` <span class="tiny muted">/ ${t.players} jugadores</span>`:''}</div>`:''}`;
  document.getElementById('tournamentMatchCount').textContent=sum.isBo3?`${sum.roundCount} rondas · ${ms.length} games`:`${sum.roundCount} ${sum.roundCount===1?'ronda':'rondas'}`;
  const btnNext=document.getElementById('btnAddNextRound');
  if(btnNext)btnNext.textContent=`＋ Ronda ${nextRound}`;
@@ -1082,7 +1088,7 @@ function addTournamentMatch(roundNum){
  f.elements.myDeck.value=t.deck||'';
  f.elements.format.value=getTournamentFormat(t,ms);
  f.elements.round.value=String(nextR);
- setStoreFieldValue('match',t.store||'');
+ f.elements.store.value=cleanStoreName(t.store||'');
  if(roundNum){
   const sameR=ms.find(m=>Number(m.round)===Number(roundNum));
   if(sameR){
@@ -1104,7 +1110,7 @@ function openFinishTournament(){
  if(f.elements.players)f.elements.players.value=t.players?String(t.players):'';
  f.elements.notes.value=t.notes||'';
  document.querySelectorAll('#finishTournamentModal .quick-pick').forEach(b=>b.classList.toggle('active',b.textContent.trim()===(t.placement||'').trim()));
- document.getElementById('finishTournamentRecap').innerHTML=`<div class="event-title">${esc(formatEventTitle(t))}</div><div class="tiny muted" style="margin-top:4px">${t.date?fmtDate(t.date)+' · ':''}${sum.format} · ${sum.roundCount} rondas${t.players?' · '+t.players+' jugadores':''}${t.deck?' · '+esc(t.deck):''}</div><div style="font-size:19px;font-weight:900;margin-top:6px"><span class="green">${sum.w}W</span> – <span class="red">${sum.l}L</span></div>`;
+ document.getElementById('finishTournamentRecap').innerHTML=`<div class="event-title">${formatEventTitleHtml(t)}</div><div class="tiny muted" style="margin-top:4px">${t.date?fmtDate(t.date)+' · ':''}${sum.format} · ${sum.roundCount} rondas${t.players?' · '+t.players+' jugadores':''}${t.deck?' · '+esc(t.deck):''}</div><div style="font-size:19px;font-weight:900;margin-top:6px"><span class="green">${sum.w}W</span> – <span class="red">${sum.l}L</span></div>`;
  closeModal('tournamentMatchesModal');
  openModal('finishTournamentModal');
 }
@@ -1115,7 +1121,7 @@ function pickFinishPlacement(val){
 }
 function calcStats(ms){const w=ms.filter(m=>m.result==='W').length,l=ms.filter(m=>m.result==='L').length;return {w,l,n:w+l,wr:pct(w,l)}}
 function groupBy(ms,key){const out={};ms.forEach(m=>{const k=(m[key]||'Sin especificar').trim();out[k]??=[];out[k].push(m)});return out}
-function matchRow(m,withActions=false){const position=m.position==='first'?'Primero':'Segundo';const colorCode=m.color||getArchetypeColor(m.opponent);const archType=getArchetypeType(m.opponent);const stripeStyle=archType?` style="border-left:4px solid ${TYPE_COLORS[archType.split('/')[0].trim()]||'#39c8ff'}"`:(colorCode?` style="border-left:4px solid ${CARD_COLORS[colorCode[0]]||'#39c8ff'}"`:'');const mulLabel=m.mulligan==='yes'?' · Mulligan: Sí':(m.mulligan==='no'?' · Mulligan: No':'');return `<div class="matchrow"${stripeStyle}><div class="matchglyph">${m.position==='first'?'1ST':'2ND'}</div><div class="matchmain"><div style="display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap"><b>${esc(m.opponent||'Rival no indicado')}</b>${colorChip(colorCode)}${typeChip(archType)}</div><small>${fmtDate(m.date)} · ${position}${mulLabel}${m.store?' · '+esc(m.store):''}</small></div><span class="result ${m.result==='W'?'win':'loss'}">${m.result==='W'?'VICTORIA':'DERROTA'}</span></div>${withActions?`<div class="matchactions" style="align-items:center;flex-wrap:wrap">${mulliganControls(m)}<button class="secondary" onclick="editMatch('${esc(m.id)}')">Editar</button><button class="dangerbtn" onclick="deleteMatch('${esc(m.id)}')">Eliminar</button></div>`:''}`}
+function matchRow(m,withActions=false){const position=m.position==='first'?'Primero':'Segundo';const colorCode=m.color||getArchetypeColor(m.opponent);const archType=getArchetypeType(m.opponent);const stripeStyle=archType?` style="border-left:4px solid ${TYPE_COLORS[archType.split('/')[0].trim()]||'#39c8ff'}"`:(colorCode?` style="border-left:4px solid ${CARD_COLORS[colorCode[0]]||'#39c8ff'}"`:'');const mulLabel=m.mulligan==='yes'?' · Mulligan: Sí':(m.mulligan==='no'?' · Mulligan: No':'');const diceLabel=m.diceWon==='yes'?' · Dado: Sí':(m.diceWon==='no'?' · Dado: No':'');return `<div class="matchrow"${stripeStyle}><div class="matchglyph">${m.position==='first'?'1ST':'2ND'}</div><div class="matchmain"><div style="display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap"><b>${esc(m.opponent||'Rival no indicado')}</b>${colorChip(colorCode)}${typeChip(archType)}</div><small>${fmtDate(m.date)} · ${position}${mulLabel}${diceLabel}${m.store?' · '+esc(m.store):''}</small></div><span class="result ${m.result==='W'?'win':'loss'}">${m.result==='W'?'VICTORIA':'DERROTA'}</span></div>${withActions?`<div class="matchactions" style="align-items:center;flex-wrap:wrap">${mulliganControls(m)}<button class="secondary" onclick="editMatch('${esc(m.id)}')">Editar</button><button class="dangerbtn" onclick="deleteMatch('${esc(m.id)}')">Eliminar</button></div>`:''}`}
 function getMyDecksSummary(){
  const groups=Object.entries(groupBy(data.matches,'myDeck')).filter(([k])=>k&&k!=='Sin especificar').sort((a,b)=>b[1].length-a[1].length);
  return groups.map(([name,arr])=>{
@@ -1147,11 +1153,11 @@ function renderHome(){
  document.getElementById('statWins').textContent=s.w;document.getElementById('statLosses').textContent=s.l;document.getElementById('statWr').textContent=s.wr.toLocaleString('es-CL')+'%';
  const sorted=[...data.matches].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));let streak=0;for(const m of sorted){if(m.result==='W')streak++;else break}document.getElementById('statStreak').textContent=streak;
  const first=data.matches.filter(m=>m.position==='first'),second=data.matches.filter(m=>m.position==='second'),a=calcStats(first),b=calcStats(second);
- document.getElementById('positionCards').innerHTML=[['Primero',a],['Segundo',b]].map(([name,x])=>`<div class="card"><div class="eyebrow">${name}</div><div style="font-size:25px;font-weight:900;margin:7px 0">${x.wr.toLocaleString('es-CL')}%</div><div class="tiny muted">${x.w}-${x.l} · ${x.n} partidas</div><div class="bar"><span style="width:${x.wr}%"></span></div></div>`).join('');
+ document.getElementById('positionCards').innerHTML=[['Primero',a],['Segundo',b]].map(([name,x])=>`<div class="card"><div class="eyebrow">${name}</div><div class="pos-wr">${x.wr.toLocaleString('es-CL')}%</div><div class="tiny muted">${x.w}-${x.l} · ${x.n} partidas</div><div class="bar"><span style="width:${x.wr}%"></span></div></div>`).join('');
  document.getElementById('recentList').innerHTML=sorted.slice(0,4).map(m=>matchRow(m)).join('')||'<div class="empty">Todavía no hay partidas registradas.</div>';
  const dates=[...new Set(sorted.map(m=>m.date))].slice(0,7).reverse();const chart=document.getElementById('trendChart');chart.innerHTML=dates.map(d=>{const x=calcStats(data.matches.filter(m=>m.date===d));return `<div class="chartcol"><b class="tiny">${x.wr}%</b><i style="height:${Math.max(4,x.wr)}%"></i><small>${d.slice(5).replace('-','/')}</small></div>`}).join('')||'<span class="muted tiny">Sin datos</span>';
 }
-function renderMatches(){const r=document.getElementById('filterResult').value,p=document.getElementById('filterPosition').value,q=document.getElementById('matchSearch').value.toLowerCase();const ms=[...data.matches].filter(m=>(!r||m.result===r)&&(!p||m.position===p)&&(!q||[m.opponent,m.myDeck,m.color,m.store,m.event].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));document.getElementById('matchCount').textContent=`${ms.length} registros`;const tmc=document.getElementById('tabMatchCount');if(tmc)tmc.textContent=data.matches.length;document.getElementById('matchesList').innerHTML=ms.map(m=>`<div class="matchcard">${matchRow(m,true)}<div class="meta">${m.myDeck?`Mi mazo: ${esc(m.myDeck)} · `:''}${esc(m.format||'BO1')}${m.round?' · Ronda '+m.round:''}${m.score?' · '+esc(m.score):''}${m.event?' · '+esc(m.event):''}</div>${m.notes?`<div class="notes">${esc(m.notes)}</div>`:''}</div>`).join('')||'<div class="empty">No hay partidas que coincidan con estos filtros.</div>'}
+function renderMatches(){const r=document.getElementById('filterResult').value,p=document.getElementById('filterPosition').value,q=document.getElementById('matchSearch').value.toLowerCase();const ms=[...data.matches].filter(m=>(!r||m.result===r)&&(!p||m.position===p)&&(!q||[m.opponent,m.myDeck,m.color,m.store,m.event].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));document.getElementById('matchCount').textContent=`${ms.length} registros`;const tmc=document.getElementById('tabMatchCount');if(tmc)tmc.textContent=data.matches.length;document.getElementById('matchesList').innerHTML=ms.map(m=>`<div class="matchcard">${matchRow(m,true)}<div class="meta">${m.myDeck?`Mi mazo: ${esc(m.myDeck)} · `:''}${esc(m.format||'BO1')}${m.round?' · Ronda '+m.round:''}${m.score?' · '+esc(m.score):''}${m.event?' · '+highlightThinLocal(m.event):''}</div>${m.notes?`<div class="notes">${esc(m.notes)}</div>`:''}</div>`).join('')||'<div class="empty">No hay partidas que coincidan con estos filtros.</div>'}
 window.openMatchups=window.openMatchups||new Set();
 function toggleMatchupCard(el){
  const key=el.dataset.matchupKey;
@@ -1193,7 +1199,7 @@ function renderEvents(){
  const placed=rows.filter(r=>r.place!==null).sort((a,b)=>a.place-b.place||(b.t.date||'').localeCompare(a.t.date||''));
  const best=placed[0]||null;
  document.getElementById('bestPlace').textContent=best?`#${best.place}`:'—';
- document.getElementById('bestPlaceSub').textContent=best?`${best.evTitle}${best.t.date?' · '+fmtDate(best.t.date):''}`:'Sin puestos';
+ document.getElementById('bestPlaceSub').innerHTML=best?`${formatEventTitleHtml(best.t)}${best.t.date?' · '+esc(fmtDate(best.t.date)):''}`:'Sin puestos';
  const p1=placed.filter(r=>r.place===1),p2=placed.filter(r=>r.place===2),p3=placed.filter(r=>r.place===3);
  const podTotal=p1.length+p2.length+p3.length;
  document.getElementById('podiumCount').textContent=podTotal;
@@ -1216,7 +1222,7 @@ function renderEvents(){
  const renderStep=(rank,medal,cls,arr)=>{
   const lead=arr[0];
   const click=lead?`onclick="openTournamentMatches('${esc(lead.t.id)}')"`:'';
-  return `<div class="podium-step ${cls}${lead?'':' empty-step'}" ${click}><div class="podium-medal">${medal}</div><div class="podium-rank">${rank}° PUESTO</div><div class="podium-count">${arr.length}</div><div class="podium-sub">${lead?`${esc(lead.evTitle)}<br>(${lead.sum.w}-${lead.sum.l})`:'Sin registro'}</div></div>`;
+  return `<div class="podium-step ${cls}${lead?'':' empty-step'}" ${click}><div class="podium-medal">${medal}</div><div class="podium-rank">${rank}° PUESTO</div><div class="podium-count">${arr.length}</div><div class="podium-sub">${lead?`${formatEventTitleHtml(lead.t)}<br>(${lead.sum.w}-${lead.sum.l})`:'Sin registro'}</div></div>`;
  };
  const podiumEl=document.getElementById('eventPodium');
  if(podiumEl){
@@ -1234,7 +1240,7 @@ function renderEvents(){
    <div class="eyebrow">PUESTOS REGISTRADOS (${placed.length})</div>
    ${placed.length?`<div class="top-chips">${placed.map(r=>{
     const ico=r.place===1?'🥇':(r.place===2?'🥈':(r.place===3?'🥉':'🏅'));
-    return `<button type="button" class="top-chip${r.place<=3?' is-podium':''}" onclick="openTournamentMatches('${esc(r.t.id)}')"><span>${ico} #${r.place}</span><span>${esc(r.evTitle)}</span><span class="muted">(${r.sum.w}-${r.sum.l})</span></button>`;
+    return `<button type="button" class="top-chip${r.place<=3?' is-podium':''}" onclick="openTournamentMatches('${esc(r.t.id)}')"><span>${ico} #${r.place}</span><span>${formatEventTitleHtml(r.t)}</span><span class="muted">(${r.sum.w}-${r.sum.l})</span></button>`;
    }).join('')}</div>`:'<div class="tiny muted" style="margin-top:6px">Agrega el puesto final en tus eventos para ver tus logros aquí.</div>'}
    <div class="divider"></div>
    <div class="metricline" style="margin-top:0"><span>Efectividad sin récord negativo</span><b>${total-negCount} / ${total} torneos (${Math.round(((total-negCount)/total)*100)}%)</b></div>
@@ -1242,11 +1248,11 @@ function renderEvents(){
    ${topStore?`<div class="metricline" style="margin-bottom:0"><span>Sede más frecuente</span><b>${esc(topStore[0])} (${topStore[1]} eventos)</b></div>`:''}
   `:'<div class="empty" style="padding:14px">Crea tu primer torneo para desbloquear el podio y resumen competitivo.</div>';
  }
- document.getElementById('eventList').innerHTML=rows.map(({t,sum,evTitle})=>{
+ document.getElementById('eventList').innerHTML=rows.map(({t,sum})=>{
   const stPill=t.dropped?'<span class="status-pill drop">🚪 Drop</span>':(t.finished===false?'<span class="status-pill live">● En vivo</span>':'');
   const btnLbl=t.finished===false?'Continuar / Rondas':'Ver matches';
   const placeText=t.placement?(t.players?`${t.placement} / ${t.players} jug.`:t.placement):'';
-  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><div class="event-title">${esc(evTitle)}</div>${stPill}</div><div class="tiny muted" style="margin-top:6px">${t.date?fmtDate(t.date)+' · ':''}${sum.format} · ${t.rounds||sum.roundCount||0} rondas${t.players?' · '+t.players+' jugadores':''}${t.deck?' · '+esc(t.deck):''}</div><div style="font-size:21px;font-weight:900;margin-top:8px"><span class="green">${sum.w}W</span> – <span class="red">${sum.l}L</span>${sum.isBo3?` <span class="tiny muted" style="font-weight:700">(${sum.gw}W-${sum.gl}L en games · BO3)</span>`:''}</div>${placeText?`<div>${placementBadge(placeText)}</div>`:''}${t.notes?`<p class="tiny muted">${esc(t.notes)}</p>`:''}<div class="matchactions"><button class="primary" onclick="openTournamentMatches('${esc(t.id)}')">${btnLbl}</button><button class="dangerbtn" onclick="deleteTournament('${esc(t.id)}')">Eliminar evento</button></div></div>`;
+  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><div class="event-title">${formatEventTitleHtml(t)}</div>${stPill}</div><div class="tiny muted" style="margin-top:6px">${t.date?fmtDate(t.date)+' · ':''}${sum.format} · ${t.rounds||sum.roundCount||0} rondas${t.players?' · '+t.players+' jugadores':''}${t.deck?' · '+esc(t.deck):''}</div><div style="font-size:21px;font-weight:900;margin-top:8px"><span class="green">${sum.w}W</span> – <span class="red">${sum.l}L</span>${sum.isBo3?` <span class="tiny muted" style="font-weight:700">(${sum.gw}W-${sum.gl}L en games · BO3)</span>`:''}</div>${placeText?`<div>${placementBadge(placeText)}</div>`:''}${t.notes?`<p class="tiny muted">${esc(t.notes)}</p>`:''}<div class="matchactions"><button class="primary" onclick="openTournamentMatches('${esc(t.id)}')">${btnLbl}</button><button class="dangerbtn" onclick="deleteTournament('${esc(t.id)}')">Eliminar evento</button></div></div>`;
  }).join('')||'<div class="empty">Todavía no has registrado torneos.</div>';
 }
 function renderArchetypes(){const tac=document.getElementById('tabArchCount');if(tac)tac.textContent=data.archetypes.length;const used=Object.entries(groupBy(data.matches,'opponent'));const count=Object.fromEntries(used.map(([n,ms])=>[n,ms.length]));document.getElementById('archetypeList').innerHTML=[...data.archetypes].sort((a,b)=>(count[b.name]||0)-(count[a.name]||0)).map(a=>{const grad=colorGradient(a.color);const stripe=a.type?typeGradient(a.type,1,'180deg'):colorGradient(a.color,1,'180deg');const bg=colorGradient(a.color,0.24);return `<div class="card" style="padding:12px 12px 12px 17px;position:relative;overflow:hidden"><span class="deck-stripe" style="background:${stripe}"></span><div style="display:flex;align-items:center;gap:10px"><div class="matchglyph" style="border-color:transparent;background:${grad};color:#050d1b;font-weight:900;text-shadow:0 0 6px #fff8">◈</div><div class="matchmain"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b>${esc(a.name)}</b>${colorChip(a.color)}${typeChip(a.type)}</div><small>${esc(formatColorLabel(a.color))} (${esc(a.color||'—')}) · ${count[a.name]||0} partidas registradas</small></div><button class="secondary" style="padding:7px 10px;font-size:10px" onclick="editArchetype('${esc(a.id)}')">Editar</button><button class="secondary" style="padding:7px 10px" onclick="removeArchetype('${esc(a.id)}')">×</button></div><div class="bar" style="background:${bg}"><span style="width:100%;background:${grad}"></span></div></div>`}).join('')||'<div class="empty">Añade tu primer arquetipo.</div>'}
@@ -1493,6 +1499,9 @@ function renderStats(){
  const mulNo=calcStats(mulReported.filter(m=>m.mulligan==='no'));
  const mulRate=mulReported.length?Math.round((mulYes.n/mulReported.length)*1000)/10:0;
  const mulUnreported=ms.length-mulReported.length;
+ const diceReported=ms.filter(m=>m.diceWon==='yes'||m.diceWon==='no');
+ const diceYes=calcStats(diceReported.filter(m=>m.diceWon==='yes'));
+ const diceNo=calcStats(diceReported.filter(m=>m.diceWon==='no'));
  const formats=['BO1','BO3','BO5'].map(f=>({f,s:calcStats(ms.filter(m=>(m.format||'BO1')===f))})).filter(x=>x.s.n>0);
  const colorComboEntries=Object.entries(groupBy(ms,'color')).sort((a,b)=>b[1].length-a[1].length);
  const baseColorStats=Object.keys(CARD_COLORS).map(code=>{
@@ -1601,6 +1610,7 @@ function renderStats(){
  </div>
  <div class="card" style="margin-top:9px">
   <div class="metricline" style="margin-top:0"><span>Diferencia 1° vs 2°</span><b class="${posDelta>=0?'green':'cyan'}">${posDelta>=0?'+':''}${posDelta}% yendo 1°</b></div>
+  ${diceReported.length?`<div class="metricline"><span>Dado ganado / perdido</span><span>${diceYes.n?`Sí ${diceYes.w}-${diceYes.l} (${diceYes.wr}%)`:'Sí —'} · ${diceNo.n?`No ${diceNo.w}-${diceNo.l} (${diceNo.wr}%)`:'No —'}</span></div>`:''}
   ${formats.map(x=>`<div class="metricline"><span>Formato ${esc(x.f)}</span><span>${x.s.w}-${x.s.l} · <b class="${x.s.wr>=50?'green':'red'}">${x.s.wr}%</b> (${x.s.n})</span></div>`).join('')}
  </div>
 
@@ -1681,9 +1691,10 @@ function editMatch(id){
  f.elements.position.value=m.position||'first';
  f.elements.result.value=m.result||'W';
  f.elements.mulligan.value=(m.mulligan==='yes'||m.mulligan==='no')?m.mulligan:'';
+ f.elements.diceWon.value=(m.diceWon==='yes'||m.diceWon==='no')?m.diceWon:'';
  f.elements.notes.value=m.notes||'';
+ f.elements.store.value=cleanStoreName(m.store||'');
  setOpponentFieldValue(m.opponent||'');
- setStoreFieldValue('match',m.store||'');
  f.dataset.editId=id;
  openModal('matchModal');
 }
@@ -1698,8 +1709,9 @@ document.getElementById('matchForm').addEventListener('submit',e=>{
  const oppSel=f.elements.opponentSelect.value;
  const opponent=(oppSel==='__OTHER__'?f.elements.opponentCustom.value:oppSel).trim().toUpperCase();
  if(!opponent){showToast('Indica el mazo rival');return}
- const store=readStoreFieldValue('match')||(t?cleanStoreName(t.store):'');
+ const store=cleanStoreName(f.elements.store.value||(t?t.store:'')||'');
  const mulVal=f.elements.mulligan.value;
+ const diceVal=f.elements.diceWon.value;
  const prev=f.dataset.editId?data.matches.find(m=>m.id===f.dataset.editId):null;
  const obj={
   id:f.dataset.editId||uid(),
@@ -1714,6 +1726,7 @@ document.getElementById('matchForm').addEventListener('submit',e=>{
   score:prev?(prev.score||''):'',
   round:f.elements.round.value?Number(f.elements.round.value):1,
   mulligan:(mulVal==='yes'||mulVal==='no')?mulVal:'',
+  diceWon:(diceVal==='yes'||diceVal==='no')?diceVal:'',
   store,
   tournamentId,
   event:t?t.name:(prev?(prev.event||''):''),
@@ -2124,8 +2137,6 @@ function renderCommunity(){
  const comm=normalizeCommunity(data.community);
  const allMembers=[me,...comm.members.filter(m=>m.id!==me.id)];
  const tc=document.getElementById('tabCommCount');if(tc)tc.textContent=allMembers.length;
- const hcs=document.getElementById('homeCommSub');
- if(hcs)hcs.textContent=comm.members.length?`${allMembers.length} pilotos activos`:'Invita y compara datos';
  const myCard=document.getElementById('myShareCard');
  if(myCard){
   myCard.innerHTML=`
@@ -2368,6 +2379,6 @@ renderAll();
 if(window.shouldAutoOpenFirstRun){window.shouldAutoOpenFirstRun=false;openFirstRun(false)}
 checkShareHash();
 window.addEventListener('hashchange',checkShareHash);
-if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!sessionStorage.getItem('seedlog_sw_rel_v20')){sessionStorage.setItem('seedlog_sw_rel_v20','1');location.reload()}});navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r&&r.update&&r.update()).catch(()=>{})})}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!sessionStorage.getItem('seedlog_sw_rel_v21')){sessionStorage.setItem('seedlog_sw_rel_v21','1');location.reload()}});navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r&&r.update&&r.update()).catch(()=>{})})}
 </script>
 </body></html>
