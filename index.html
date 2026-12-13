@@ -374,15 +374,15 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
   <div class="metricline"><span>Almacenamiento</span><b id="settingsStorage">Local / Safari</b></div>
   <div class="divider"></div>
   <div class="eyebrow">CÓDIGO FUENTE PARA GITHUB</div>
-  <p class="tiny muted" style="margin:6px 0 10px">Descarga el ZIP completo o copia los archivos modificados (`Index.html` y `sw.js`) para pegarlos directo en tu repo de GitHub.</p>
+  <p class="tiny muted" style="margin:6px 0 10px">Descarga el ZIP completo o copia los archivos modificados (`index.html` y `sw.js`) para pegarlos directo en tu repo de GitHub.</p>
   <button type="button" class="primary" style="width:100%" onclick="downloadProjectZip()">⬇ Descargar proyecto (.zip)</button>
   <div class="actions" style="margin-top:8px">
-   <button type="button" class="secondary" onclick="downloadSingleFile('/index.html','Index.html')">⬇ Bajar Index.html</button>
-   <button type="button" class="secondary" onclick="copySourceFile('/index.html','Index.html')">📋 Copiar Index.html</button>
+   <button type="button" class="secondary" onclick="downloadSingleFile('./index.html','index.html')">⬇ Bajar index.html</button>
+   <button type="button" class="secondary" onclick="copySourceFile('./index.html','index.html')">📋 Copiar index.html</button>
   </div>
   <div class="actions" style="margin-top:8px">
-   <button type="button" class="secondary" onclick="downloadSingleFile('/sw.js','sw.js')">⬇ Bajar sw.js</button>
-   <button type="button" class="secondary" onclick="copySourceFile('/sw.js','sw.js')">📋 Copiar sw.js</button>
+   <button type="button" class="secondary" onclick="downloadSingleFile('./sw.js','sw.js')">⬇ Bajar sw.js</button>
+   <button type="button" class="secondary" onclick="copySourceFile('./sw.js','sw.js')">📋 Copiar sw.js</button>
   </div>
  </div>
  <div class="sectionhead"><h2>Instalar en iPhone</h2></div>
@@ -3253,7 +3253,7 @@ renderAll();
 if(window.shouldAutoOpenFirstRun){window.shouldAutoOpenFirstRun=false;openFirstRun(false)}
 checkShareHash();
 window.addEventListener('hashchange',checkShareHash);
-if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!sessionStorage.getItem('seedlog_sw_rel_v26')){sessionStorage.setItem('seedlog_sw_rel_v26','1');location.reload()}});navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r&&r.update&&r.update()).catch(()=>{})})}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!sessionStorage.getItem('seedlog_sw_rel_v28')){sessionStorage.setItem('seedlog_sw_rel_v28','1');location.reload()}});navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r&&r.update&&r.update()).catch(()=>{})})}
 </script>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
@@ -3298,6 +3298,8 @@ let currentUser = null;
 let syncBusy = false;
 let syncTimer = null;
 let lastSyncAt = 0;
+let initPromise = null;
+let initError = '';
 
 const cloudState = {
   hasProfile: false,
@@ -3595,10 +3597,14 @@ function updateCloudUI() {
   card.classList.toggle('connected', Boolean(currentUser));
 
   if (!currentUser) {
+    const errHtml = initError
+      ? `<p class="tiny red" style="margin:6px 0 8px">No se pudo conectar la configuración de Firebase (${esc(initError)}). Asegúrate de haber subido <b>firebase-applet-config.json</b> junto a <b>index.html</b>.</p>`
+      : '';
     box.innerHTML = `
       <div class="eyebrow">BASE DE DATOS EN LA NUBE</div>
       <h3 style="margin:8px 0 4px">Sincroniza tus datos con Google</h3>
       <p class="tiny muted">Guarda tus torneos, partidas y arquetipos automáticamente en tu cuenta privada de Firebase Firestore para abrirlos en cualquier dispositivo.</p>
+      ${errHtml}
       <button type="button" class="primary" style="width:100%;margin-top:8px" onclick="cloudSignIn()">☁ Conectar con Google</button>
     `;
     return;
@@ -3927,36 +3933,57 @@ async function testConnection() {
   }
 }
 
-async function initFirebase() {
-  try {
-    const res = await fetch('/firebase-applet-config.json', { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const cfg = await res.json();
-    app = initializeApp(cfg);
-    auth = getAuth(app);
-    db = getFirestore(app, cfg.firestoreDatabaseId);
-    googleProvider = new GoogleAuthProvider();
-    testConnection();
-
-    onAuthStateChanged(auth, async (user) => {
-      authReady = true;
-      currentUser = user || null;
-      if (!currentUser) {
-        resetCloudState();
-        lastSyncAt = 0;
-        updateCloudUI();
-        return;
-      }
-      if (!currentUser.emailVerified) {
-        showToast('Verifica el correo de tu cuenta Google para usar la nube');
-        updateCloudUI();
-        return;
-      }
-      await pullAndMergeFromCloud(currentUser, false);
-    });
-  } catch (err) {
-    console.error('Firebase init failed:', err);
+async function loadFirebaseConfig() {
+  const candidates = ['./firebase-applet-config.json', '/firebase-applet-config.json'];
+  let lastStatus = 'no encontrado';
+  for (const url of candidates) {
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (res.ok) return await res.json();
+      lastStatus = `HTTP ${res.status} en ${url}`;
+    } catch (e) {
+      lastStatus = e instanceof Error ? e.message : String(e);
+    }
   }
+  throw new Error(lastStatus);
+}
+
+function initFirebase() {
+  if (initPromise) return initPromise;
+  initError = '';
+  initPromise = (async () => {
+    try {
+      const cfg = await loadFirebaseConfig();
+      app = initializeApp(cfg);
+      auth = getAuth(app);
+      db = getFirestore(app, cfg.firestoreDatabaseId);
+      googleProvider = new GoogleAuthProvider();
+      testConnection();
+
+      onAuthStateChanged(auth, async (user) => {
+        authReady = true;
+        currentUser = user || null;
+        if (!currentUser) {
+          resetCloudState();
+          lastSyncAt = 0;
+          updateCloudUI();
+          return;
+        }
+        if (!currentUser.emailVerified) {
+          showToast('Verifica el correo de tu cuenta Google para usar la nube');
+          updateCloudUI();
+          return;
+        }
+        await pullAndMergeFromCloud(currentUser, false);
+      });
+    } catch (err) {
+      initError = err instanceof Error ? err.message : String(err);
+      initPromise = null;
+      console.error('Firebase init failed:', err);
+      updateCloudUI();
+    }
+  })();
+  return initPromise;
 }
 
 window.SeedCloud = {
@@ -3964,7 +3991,10 @@ window.SeedCloud = {
   renderStatus: () => updateCloudUI(),
   signIn: async () => {
     if (!auth || !googleProvider) {
-      showToast('La nube aún se está cargando, intenta de nuevo');
+      await initFirebase();
+    }
+    if (!auth || !googleProvider) {
+      showToast(initError ? ('Error nube: ' + initError) : 'No se pudo inicializar Firebase');
       return;
     }
     try {
@@ -3980,8 +4010,12 @@ window.SeedCloud = {
         showToast('El navegador bloqueó la ventana de Google. Permite pop-ups e intenta otra vez.');
         return;
       }
+      if (code === 'auth/unauthorized-domain') {
+        showToast('Falta autorizar este dominio en Firebase Console → Authentication → Authorized domains');
+        return;
+      }
       console.error('Sign-in error:', err);
-      showToast('No se pudo iniciar sesión con Google');
+      showToast('Error Google: ' + (code || err?.message || 'no se pudo iniciar sesión'));
     }
   },
   signOut: async () => {

@@ -1,4 +1,4 @@
-const CACHE='seedlog-v27-cache';
+const CACHE='seedlog-v28-cache';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon.svg','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./qrcode.min.js','./jsqr.js'];
 
 self.addEventListener('install',e=>{
