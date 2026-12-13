@@ -1,0 +1,219 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Pilot profile and default preferences for SEEDLOG cloud sync.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "playerId": { "type": "string", "maxLength": 64 },
+        "playerName": { "type": "string", "maxLength": 60 },
+        "mainDeck": { "type": "string", "maxLength": 80 },
+        "homeStore": { "type": "string", "maxLength": 60 },
+        "defaultFormat": { "type": "string", "enum": ["BO1", "BO3", "BO5"] },
+        "currentSeason": { "type": "string", "maxLength": 20 },
+        "onboardingDone": { "type": "boolean" },
+        "onboardingCompletedAt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "playerId",
+        "playerName",
+        "mainDeck",
+        "homeStore",
+        "defaultFormat",
+        "currentSeason",
+        "onboardingDone",
+        "onboardingCompletedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Competitive tournament record belonging to a pilot.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "format": { "type": "string", "enum": ["BO1", "BO3", "BO5"] },
+        "date": { "type": "string", "maxLength": 20 },
+        "rounds": { "type": "number" },
+        "wins": { "type": "number" },
+        "losses": { "type": "number" },
+        "placement": { "type": "string", "maxLength": 40 },
+        "players": { "type": "number" },
+        "store": { "type": "string", "maxLength": 60 },
+        "deck": { "type": "string", "maxLength": 80 },
+        "season": { "type": "string", "maxLength": 20 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "finished": { "type": "boolean" },
+        "dropped": { "type": "boolean" },
+        "clientCreated": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "format",
+        "date",
+        "rounds",
+        "wins",
+        "losses",
+        "placement",
+        "players",
+        "store",
+        "deck",
+        "season",
+        "notes",
+        "finished",
+        "dropped",
+        "clientCreated",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Match": {
+      "title": "Match",
+      "description": "Individual round or game match record belonging to a pilot.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "maxLength": 20 },
+        "myDeck": { "type": "string", "maxLength": 80 },
+        "opponent": { "type": "string", "maxLength": 80 },
+        "color": { "type": "string", "maxLength": 16 },
+        "position": { "type": "string", "enum": ["", "first", "second"] },
+        "format": { "type": "string", "enum": ["BO1", "BO3", "BO5"] },
+        "result": { "type": "string", "enum": ["W", "L"] },
+        "score": { "type": "string", "maxLength": 20 },
+        "round": { "type": "number" },
+        "mulligan": { "type": "string", "enum": ["", "yes", "no"] },
+        "diceWon": { "type": "string", "enum": ["", "yes", "no"] },
+        "store": { "type": "string", "maxLength": 60 },
+        "tournamentId": { "type": "string", "maxLength": 128 },
+        "event": { "type": "string", "maxLength": 80 },
+        "season": { "type": "string", "maxLength": 20 },
+        "special": { "type": "string", "enum": ["", "BYE", "NO_SHOW"] },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "source": { "type": "string", "maxLength": 30 },
+        "clientCreated": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "date",
+        "myDeck",
+        "opponent",
+        "color",
+        "position",
+        "format",
+        "result",
+        "score",
+        "round",
+        "mulligan",
+        "diceWon",
+        "store",
+        "tournamentId",
+        "event",
+        "season",
+        "special",
+        "notes",
+        "source",
+        "clientCreated",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Archetype": {
+      "title": "Archetype",
+      "description": "Deck archetype catalog entry belonging to a pilot.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "color": { "type": "string", "maxLength": 16 },
+        "type": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "color",
+        "type",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CommunityMember": {
+      "title": "CommunityMember",
+      "description": "Saved friend snapshot in the pilot's competitive community.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 60 },
+        "deck": { "type": "string", "maxLength": 80 },
+        "store": { "type": "string", "maxLength": 60 },
+        "fmt": { "type": "string", "enum": ["BO1", "BO3", "BO5"] },
+        "season": { "type": "string", "maxLength": 20 },
+        "snapshotTs": { "type": "number" },
+        "st": { "type": "object" },
+        "pod": { "type": "object" },
+        "decks": { "type": "array" },
+        "opps": { "type": "array" },
+        "tourns": { "type": "array" },
+        "recent": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "memberId",
+        "name",
+        "deck",
+        "store",
+        "fmt",
+        "season",
+        "snapshotTs",
+        "st",
+        "pod",
+        "decks",
+        "opps",
+        "tourns",
+        "recent",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private pilot profile document storing preferences and season state (no PII)."
+    },
+    "/users/{userId}/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Pilot's tournament records scoped by owner."
+    },
+    "/users/{userId}/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/Match" },
+      "description": "Pilot's match records scoped by owner."
+    },
+    "/users/{userId}/archetypes/{archetypeId}": {
+      "schema": { "$ref": "#/entities/Archetype" },
+      "description": "Pilot's deck archetype catalog scoped by owner."
+    },
+    "/users/{userId}/communityMembers/{memberId}": {
+      "schema": { "$ref": "#/entities/CommunityMember" },
+      "description": "Pilot's imported friend snapshots scoped by owner."
+    }
+  }
+}

@@ -32,7 +32,10 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
 .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:11px}.brandmark{width:40px;height:40px;border:1px solid #2c91cb;background:linear-gradient(145deg,#153f67,#07182d);clip-path:polygon(0 0,78% 0,100% 22%,100% 100%,20% 100%,0 80%);display:grid;place-items:center;color:var(--cyan);font-size:20px;text-shadow:0 0 12px #39c8ff}
 .brandname{font-family:'Orbitron','Exo 2',sans-serif;font-size:21px;letter-spacing:.06em;font-weight:900;font-style:italic;line-height:1;display:inline-block;transform:skewX(-12deg);transform-origin:left center;white-space:nowrap}.brandname span{color:var(--cyan)}.brandname .byvietnom{font-size:10px;font-weight:700;letter-spacing:.06em;color:#a5d3f5;font-style:italic;margin-left:5px;text-transform:lowercase}.tagline{font-family:'Orbitron','Exo 2',sans-serif;font-size:7.5px;letter-spacing:.18em;color:#9cb7d3;margin-top:6px;font-weight:700}
-.iconbtn{height:42px;width:42px;border:1px solid var(--line2);background:#0a2038;border-radius:13px;color:#cbeeff;font-size:19px}
+.iconbtn{height:42px;width:42px;border:1px solid var(--line2);background:#0a2038;border-radius:13px;color:#cbeeff;font-size:19px;display:inline-grid;place-items:center}
+.iconbtn.cloud-on{border-color:#29d187;background:linear-gradient(145deg,#104736,#08211b);color:#8ff3c6;box-shadow:0 0 12px #29d18733}
+.cloud-banner{border-color:#267cae;background:linear-gradient(145deg,#0d2a47,#08182c);margin-bottom:12px}
+.cloud-banner.connected{border-color:#29d18788;background:linear-gradient(145deg,#0c3329,#081828)}
 .hero{position:relative;overflow:hidden;padding:20px;border:1px solid #1c6392;border-radius:22px;background:linear-gradient(115deg,#0b3154ed,#081a31f5 62%,#0c2440);box-shadow:var(--shadow)}
 .hero:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;right:-100px;top:5px;background:radial-gradient(circle at 35% 35%,#8be5ff 0,#2a9eea 12%,#0e3a6b 40%,#06152a 72%);opacity:.28;filter:blur(1px)}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(130deg,transparent 58%,#40caff12 58.4%,transparent 59%),repeating-linear-gradient(135deg,transparent 0 22px,#59c9ff08 23px 24px);pointer-events:none}
@@ -231,6 +234,8 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
 .qr-frame svg{width:100%;height:100%;display:block}
 .qr-scanner{border:1px solid #2b6893;border-radius:14px;background:#051122;padding:10px;margin-bottom:12px;display:grid;gap:8px}
 .qr-scanner video{width:100%;max-height:260px;object-fit:cover;border-radius:10px;background:#000}
+.ig-preview-frame{width:100%;display:grid;place-items:center;padding:10px;border-radius:16px;border:1px solid #2b6893;background:linear-gradient(155deg,#091f38,#05101f);margin:10px 0 12px}
+.ig-preview-frame canvas{max-width:100%;max-height:54dvh;height:auto;width:auto;border-radius:12px;box-shadow:0 12px 30px #0008;display:block}
 @media(min-width:600px){.app{padding-top:8px}.stats{grid-template-columns:repeat(4,1fr)}.modalback{align-items:center}.modal{border-radius:22px}.hero{padding:24px}.hero-wr{font-size:50px}}
 </style>
 </head>
@@ -238,7 +243,10 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
 <div class="app">
 <header class="topbar">
  <div class="brand"><div class="brandmark">✦</div><div><div class="brandname">SEED<span>LOG</span> <em class="byvietnom">by vietnom</em></div><div class="tagline">TACTICAL CARD LOG · PERSONAL DATABASE</div></div></div>
- <button class="iconbtn" onclick="go('settings')" aria-label="Ajustes">⚙</button>
+ <div style="display:flex;align-items:center;gap:8px">
+  <button class="iconbtn" id="topbarCloudBtn" onclick="onTopbarCloudClick()" aria-label="Nube Google" title="Base de datos en la nube">☁</button>
+  <button class="iconbtn" onclick="go('settings')" aria-label="Ajustes">⚙</button>
+ </div>
 </header>
 
 <section class="page active" id="page-home">
@@ -341,10 +349,18 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
 </section>
 
 <section class="page" id="page-settings">
- <div class="toolbar"><div><h1>Settings</h1><p>Datos locales y respaldo</p></div></div>
+ <div class="toolbar"><div><h1>Settings</h1><p>Nube Firebase, respaldo local y ajustes</p></div></div>
+ <div class="card cloud-banner" id="cloudSyncCard">
+  <div id="cloudSyncBox">
+   <div class="eyebrow">BASE DE DATOS EN LA NUBE</div>
+   <h3 style="margin:8px 0 4px">Sincroniza tus datos con Google</h3>
+   <p class="tiny muted">Guarda tus torneos, partidas y arquetipos automáticamente en tu cuenta privada de Firebase Firestore para usarlos en cualquier dispositivo.</p>
+   <button type="button" class="primary" style="width:100%;margin-top:8px" onclick="cloudSignIn()">☁ Conectar con Google</button>
+  </div>
+ </div>
  <div class="card">
-  <div class="eyebrow">LOCAL DATABASE</div><h3 style="margin:8px 0 4px">Tus datos permanecen en este iPhone</h3>
-  <p class="tiny muted">SEEDLOG no usa cuentas, Supabase ni sincronización cloud. Exporta un respaldo para conservar tus datos.</p>
+  <div class="eyebrow">RESPALDO LOCAL (JSON)</div><h3 style="margin:8px 0 4px">Copia rápida en tu dispositivo</h3>
+  <p class="tiny muted">Tus datos también se guardan localmente para funcionar sin conexión. Puedes exportar o importar un archivo JSON cuando quieras.</p>
   <div class="actions"><button class="primary" onclick="exportBackup()">Exportar backup</button><button class="secondary" onclick="document.getElementById('importBackup').click()">Importar backup</button></div>
   <input id="importBackup" class="hidden" type="file" accept="application/json,.json">
   <div class="divider"></div>
@@ -352,10 +368,10 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
   <div id="settingsProfileSummary" style="margin:6px 0 10px"></div>
   <button type="button" class="secondary" style="width:100%" onclick="openFirstRun(true)">✦ Configurar perfil / Primera ejecución</button>
   <div class="divider"></div>
-  <div class="metricline"><span>Versión</span><b>0.5 · Temporada GD06 · QR</b></div>
+  <div class="metricline"><span>Versión</span><b>0.6 · Temporada GD06 · Cloud</b></div>
   <div class="metricline"><span>Partidas registradas</span><b id="settingsMatches">0</b></div>
   <div class="metricline"><span>Arquetipos registrados</span><b id="settingsArchetypes">14</b></div>
-  <div class="metricline"><span>Almacenamiento</span><b>Local / Safari</b></div>
+  <div class="metricline"><span>Almacenamiento</span><b id="settingsStorage">Local / Safari</b></div>
   <div class="divider"></div>
   <div class="eyebrow">CÓDIGO FUENTE PARA GITHUB</div>
   <p class="tiny muted" style="margin:6px 0 10px">Descarga el ZIP completo o copia los archivos modificados (`Index.html` y `sw.js`) para pegarlos directo en tu repo de GitHub.</p>
@@ -435,6 +451,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
  <div id="tournamentMatchesList" class="list"></div>
  <div class="modalfoot" style="flex-wrap:wrap">
   <button type="button" class="secondary" onclick="closeModal('tournamentMatchesModal')">Cerrar</button>
+  <button type="button" class="secondary hidden" id="btnTournamentIg" onclick="openTournamentIgFromModal()">📸 Imagen IG</button>
   <button type="button" class="primary" id="btnAddNextRound" onclick="addTournamentMatch()">＋ Ronda 1</button>
   <button type="button" class="primary" id="btnFinishTournament" style="background:linear-gradient(135deg,#138a62,#0c4f3b);border-color:#29d187" onclick="openFinishTournament()">🏁 Terminar torneo</button>
  </div>
@@ -485,7 +502,8 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
    <div class="choice-grid" id="firstRunModeChoices"></div>
   </div>
   <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-   <button type="button" class="secondary" style="padding:8px 11px;font-size:11px" onclick="document.getElementById('importBackup').click()">📥 Importar backup (.json)</button>
+   <button type="button" class="secondary" style="padding:8px 11px;font-size:11px" onclick="cloudSignIn()">☁ Entrar con Google</button>
+   <button type="button" class="secondary" style="padding:8px 11px;font-size:11px" onclick="document.getElementById('importBackup').click()">📥 Backup (.json)</button>
    <button type="button" class="secondary" style="padding:8px 11px;font-size:11px" onclick="skipFirstRun()">Omitir asistente</button>
   </div>
   <div class="modalfoot">
@@ -604,6 +622,21 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
 <div class="modalback" id="communityMemberModal"><div class="modal"><div class="modalhead"><h2 id="commMemberTitle">Detalle de piloto</h2><button type="button" class="close" onclick="closeModal('communityMemberModal')">×</button></div>
  <div id="commMemberBody"></div>
  <div class="modalfoot" id="commMemberFoot"></div>
+</div></div>
+
+<!-- Tournament IG Summary Image modal -->
+<div class="modalback" id="tournamentIgModal"><div class="modal"><div class="modalhead"><h2>Resumen para Instagram</h2><button type="button" class="close" onclick="closeModal('tournamentIgModal')">×</button></div>
+ <div class="seg-row" style="grid-template-columns:1fr 1fr;margin-bottom:8px" id="igFormatGroup">
+  <button type="button" class="seg-btn active" data-igfmt="story" onclick="setTournamentIgFormat('story')">📱 Story (9:16)</button>
+  <button type="button" class="seg-btn" data-igfmt="post" onclick="setTournamentIgFormat('post')">🖼 Post (4:5)</button>
+ </div>
+ <div class="ig-preview-frame"><canvas id="tournamentIgCanvas"></canvas></div>
+ <div class="tiny muted" id="igCardCaption" style="text-align:center;margin-bottom:10px">Lista para subir a Instagram Stories o Feed.</div>
+ <div class="modalfoot" style="flex-wrap:wrap">
+  <button type="button" class="secondary" onclick="closeModal('tournamentIgModal')">Cerrar</button>
+  <button type="button" class="secondary" onclick="downloadTournamentIgPng()">📲 Guardar PNG</button>
+  <button type="button" class="primary" onclick="shareTournamentIgNative()">📤 Subir / Compartir</button>
+ </div>
 </div></div>
 
 <div class="toast" id="toast"></div>
@@ -868,7 +901,7 @@ function loadData(){
  window.shouldAutoOpenFirstRun=true;
  return freshData(false);
 }
-function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data));renderAll()}
+function persist(skipCloudSync=false){localStorage.setItem(STORAGE_KEY,JSON.stringify(data));renderAll();if(!skipCloudSync&&window.SeedCloud&&window.SeedCloud.scheduleSync)window.SeedCloud.scheduleSync()}
 function uid(){return 'm-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)}
 function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -1116,8 +1149,7 @@ function syncTournamentFromMatches(tid){
  const t=data.tournaments.find(x=>x.id===tid);if(!t)return;
  const ms=data.matches.filter(m=>m.tournamentId===tid);
  const sum=getTournamentSummary(t,ms);
- const roundNums=ms.map(m=>Number(m.round)||0).filter(n=>n>0);
- t.rounds=roundNums.length?Math.max(...roundNums):0;
+ t.rounds=sum.roundCount;
  t.wins=sum.w;
  t.losses=sum.l;
 }
@@ -1132,8 +1164,54 @@ function setMulligan(id,val){
  showToast(m.mulligan==='yes'?'Mulligan: Sí':m.mulligan==='no'?'Mulligan: No':'Mulligan: No informado');
 }
 function getNextTournamentRound(ms){
- const nums=ms.map(m=>Number(m.round)||0).filter(n=>n>0);
- return nums.length?Math.max(...nums)+1:1;
+ const used=new Set(ms.map(m=>Number(m.round)||0).filter(n=>n>0));
+ let r=1;
+ while(used.has(r))r++;
+ return r;
+}
+function getTournamentChronoMap(){
+ const minMatchMap=new Map();
+ data.matches.forEach(m=>{
+  if(!m.tournamentId)return;
+  const c=Number(m.created)||0;
+  if(!minMatchMap.has(m.tournamentId)||c<minMatchMap.get(m.tournamentId))minMatchMap.set(m.tournamentId,c);
+ });
+ const map=new Map();
+ data.tournaments.forEach((t,idx)=>{
+  let ord=Number(t.created)||0;
+  if(!ord&&String(t.id||'').startsWith('m-')){
+   const ts=parseInt(String(t.id).split('-')[1],36);
+   if(Number.isFinite(ts)&&ts>0)ord=ts;
+  }
+  if(!ord&&minMatchMap.has(t.id))ord=minMatchMap.get(t.id);
+  map.set(t.id,ord||(idx+1));
+ });
+ minMatchMap.forEach((c,tid)=>{if(!map.has(tid))map.set(tid,c)});
+ return map;
+}
+function compareMatchesChronological(a,b,desc=true,tMap=null){
+ const dir=desc?-1:1;
+ const da=a.date||'',db=b.date||'';
+ if(da!==db)return da.localeCompare(db)*dir;
+ const ta=a.tournamentId||'',tb=b.tournamentId||'';
+ if(ta&&tb&&ta===tb){
+  const ra=Number(a.round)||0,rb=Number(b.round)||0;
+  if(ra!==rb)return (ra-rb)*dir;
+  return ((Number(a.created)||0)-(Number(b.created)||0))*dir;
+ }
+ if(ta||tb){
+  const tm=tMap||getTournamentChronoMap();
+  const oa=ta?(tm.get(ta)??(Number(a.created)||0)):(Number(a.created)||0);
+  const ob=tb?(tm.get(tb)??(Number(b.created)||0)):(Number(b.created)||0);
+  if(oa!==ob)return (oa-ob)*dir;
+ }
+ const ra=Number(a.round)||0,rb=Number(b.round)||0;
+ if(ra!==rb)return (ra-rb)*dir;
+ return ((Number(a.created)||0)-(Number(b.created)||0))*dir;
+}
+function sortMatchesChronological(ms,desc=true){
+ const tMap=getTournamentChronoMap();
+ return [...ms].sort((a,b)=>compareMatchesChronological(a,b,desc,tMap));
 }
 function addSpecialTournamentRound(kind,roundNum){
  const id=window.activeTournamentId;if(!id)return;
@@ -1184,6 +1262,8 @@ function openTournamentMatches(id){
  document.getElementById('tournamentMatchCount').textContent=sum.isBo3?`${sum.roundCount} rondas · ${ms.length} reg.`:`${sum.roundCount} ${sum.roundCount===1?'ronda':'rondas'}`;
  const btnNext=document.getElementById('btnAddNextRound');
  if(btnNext)btnNext.textContent=`＋ Ronda ${nextRound}`;
+ const btnIg=document.getElementById('btnTournamentIg');
+ if(btnIg)btnIg.classList.toggle('hidden',!isFinished);
  const btnFin=document.getElementById('btnFinishTournament');
  if(btnFin)btnFin.textContent=isFinished?'✎ Editar cierre':'🏁 Terminar torneo';
  const maxRound=Math.max(0,...ms.map(m=>Number(m.round)||0));
@@ -1320,7 +1400,7 @@ function renderHome(){
   return `<div class="hero-deck-item"><span class="deck-stripe" style="background:${stripe}"></span><div class="hero-deck-top"><span style="display:flex;align-items:center;gap:7px;min-width:0;flex-wrap:wrap"><b>${esc(d.name)}</b>${colorChip(d.color)}</span><span><b>${d.st.n}</b>/${s.n} · <b class="${d.st.wr>=50?'green':'red'}">${d.st.wr}%</b></span></div><div class="tiny muted" style="margin-top:4px">${d.st.w}W – ${d.st.l}L (${d.share}% de uso) · ${d.tCount} torneos</div><div class="bar" style="background:${bg};margin-top:6px"><span style="width:${d.share}%;background:${grad}"></span></div></div>`;
  }).join(''):'<div class="tiny muted" style="margin-top:6px">Aún no has asignado tu mazo a las partidas.</div>');
  document.getElementById('statWins').textContent=s.w;document.getElementById('statLosses').textContent=s.l;document.getElementById('statWr').textContent=s.wr.toLocaleString('es-CL')+'%';
- const sorted=[...data.matches].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));
+ const sorted=sortMatchesChronological(data.matches,true);
  const playedSorted=sorted.filter(m=>!isSpecialRound(m));
  let streak=0;for(const m of playedSorted){if(m.result==='W')streak++;else break}document.getElementById('statStreak').textContent=streak;
  const first=played.filter(m=>m.position==='first'),second=played.filter(m=>m.position==='second'),a=calcStats(first),b=calcStats(second);
@@ -1328,7 +1408,7 @@ function renderHome(){
  document.getElementById('recentList').innerHTML=sorted.slice(0,4).map(m=>matchRow(m)).join('')||'<div class="empty">Todavía no hay partidas registradas.</div>';
  const dates=[...new Set(playedSorted.map(m=>m.date))].slice(0,7).reverse();const chart=document.getElementById('trendChart');chart.innerHTML=dates.map(d=>{const x=calcStats(played.filter(m=>m.date===d));return `<div class="chartcol"><b class="tiny">${x.wr}%</b><i style="height:${Math.max(4,x.wr)}%"></i><small>${d.slice(5).replace('-','/')}</small></div>`}).join('')||'<span class="muted tiny">Sin datos</span>';
 }
-function renderMatches(){const r=document.getElementById('filterResult').value,p=document.getElementById('filterPosition').value,q=document.getElementById('matchSearch').value.toLowerCase();const ms=[...data.matches].filter(m=>(!r||m.result===r)&&(!p||m.position===p)&&(!q||[m.opponent,m.myDeck,m.color,m.store,m.event,m.season,m.special].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));document.getElementById('matchCount').textContent=`${ms.length} registros`;const tmc=document.getElementById('tabMatchCount');if(tmc)tmc.textContent=data.matches.length;document.getElementById('matchesList').innerHTML=ms.map(m=>`<div class="matchcard">${matchRow(m,true)}<div class="meta">${m.myDeck?`Mi mazo: ${esc(m.myDeck)} · `:''}${esc(normalizeSeason(m.season))} · ${esc(m.format||'BO1')}${m.round?' · Ronda '+m.round:''}${m.score?' · '+esc(m.score):''}${m.event?' · '+highlightThinLocal(m.event):''}</div>${m.notes?`<div class="notes">${esc(m.notes)}</div>`:''}</div>`).join('')||'<div class="empty">No hay partidas que coincidan con estos filtros.</div>'}
+function renderMatches(){const r=document.getElementById('filterResult').value,p=document.getElementById('filterPosition').value,q=document.getElementById('matchSearch').value.toLowerCase();const ms=sortMatchesChronological(data.matches.filter(m=>(!r||m.result===r)&&(!p||m.position===p)&&(!q||[m.opponent,m.myDeck,m.color,m.store,m.event,m.season,m.special].join(' ').toLowerCase().includes(q))),true);document.getElementById('matchCount').textContent=`${ms.length} registros`;const tmc=document.getElementById('tabMatchCount');if(tmc)tmc.textContent=data.matches.length;document.getElementById('matchesList').innerHTML=ms.map(m=>`<div class="matchcard">${matchRow(m,true)}<div class="meta">${m.myDeck?`Mi mazo: ${esc(m.myDeck)} · `:''}${esc(normalizeSeason(m.season))} · ${esc(m.format||'BO1')}${m.round?' · Ronda '+m.round:''}${m.score?' · '+esc(m.score):''}${m.event?' · '+highlightThinLocal(m.event):''}</div>${m.notes?`<div class="notes">${esc(m.notes)}</div>`:''}</div>`).join('')||'<div class="empty">No hay partidas que coincidan con estos filtros.</div>'}
 window.openMatchups=window.openMatchups||new Set();
 function toggleMatchupCard(el){
  const key=el.dataset.matchupKey;
@@ -1338,8 +1418,8 @@ function toggleMatchupCard(el){
  el.classList.toggle('open',window.openMatchups.has(key));
 }
 function renderMatchups(){const played=data.matches.filter(m=>!isSpecialRound(m));const msTotal=played.length;const groups=groupBy(played,'opponent');const items=Object.entries(groups).sort((a,b)=>b[1].length-a[1].length);const radarItems=items.filter(([k])=>k&&k!=='Sin especificar').map(([name,ms])=>({name,st:calcStats(ms),color:getArchetypeColor(name,ms),type:getArchetypeType(name)}));const radarCard=document.getElementById('matchupRadarCard');if(radarCard){radarCard.innerHTML=radarItems.length?`${buildArchetypeRadarSvg(radarItems)}<div class="divider"></div><div class="list" style="gap:8px">${radarItems.slice(0,5).map(it=>{const share=msTotal?Math.round((it.st.n/msTotal)*100):0;const grad=colorGradient(it.color),bg=colorGradient(it.color,0.22);return `<div><div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;gap:6px"><span style="display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap"><b>${esc(it.name)}</b>${colorChip(it.color)}${typeChip(it.type)}<span class="muted tiny">(${share}%)</span></span><span><b>${it.st.w}-${it.st.l} · <span class="${it.st.wr>=50?'green':'red'}">${it.st.wr}%</span></b></span></div><div class="bar" style="background:${bg}"><span style="width:${it.st.wr}%;background:${grad}"></span></div></div>`}).join('')}</div>`:'<div class="empty">Registra partidas para ver el radar por arquetipo.</div>'}
- document.getElementById('matchupList').innerHTML=items.map(([name,ms])=>{const s=calcStats(ms);const f=calcStats(ms.filter(m=>m.position==='first'));const sec=calcStats(ms.filter(m=>m.position==='second'));const colorCode=getArchetypeColor(name,ms);const archType=getArchetypeType(name);const barGrad=colorGradient(colorCode);const barBg=colorGradient(colorCode,0.24);const stripeGrad=colorGradient(colorCode,1,'180deg');const sortedMs=[...ms].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));const mKey='arch:'+name;const isOpen=window.openMatchups.has(mKey);return `<div class="card matchup-card ${isOpen?'open':''}" data-matchup-key="${esc(mKey)}" onclick="toggleMatchupCard(this)"><span class="deck-stripe" style="background:${stripeGrad}"></span><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap"><b style="font-size:12px">${esc(name)}</b>${colorChip(colorCode)}${typeChip(archType)}</div><b class="${s.wr>=50?'green':'red'}">${s.wr}%</b></div><div class="bar" style="background:${barBg}"><span style="width:${s.wr}%;background:${barGrad}"></span></div><div class="metricline"><span>${s.w}W – ${s.l}L · ${s.n} partidas</span><span>${s.n>=5?'Muestra útil':'Muestra pequeña'}</span></div><div class="matchup-hint"><span>Ver detalle Primero / Segundo (${s.n} partidas)</span><span class="arrow">▾</span></div><div class="matchup-expand" onclick="event.stopPropagation()"><div class="pos-split"><div class="pos-pill"><div class="pos-pill-top"><span>1° Primero</span><b>${f.n?`${f.w}W-${f.l}L · ${f.wr}%`:'—'}</b></div><div class="bar" style="background:${barBg}"><span style="width:${f.n?f.wr:0}%;background:${barGrad}"></span></div></div><div class="pos-pill"><div class="pos-pill-top"><span>2° Segundo</span><b>${sec.n?`${sec.w}W-${sec.l}L · ${sec.wr}%`:'—'}</b></div><div class="bar" style="background:${barBg}"><span style="width:${sec.n?sec.wr:0}%;background:${barGrad}"></span></div></div></div><div class="list">${sortedMs.map(m=>matchRow(m)).join('')}</div></div></div>`}).join('')||'<div class="empty">Registra partidas para ver tus matchups.</div>';
- const colors=groupBy(played,'color');document.getElementById('colorList').innerHTML=Object.entries(colors).sort((a,b)=>b[1].length-a[1].length).map(([name,ms])=>{const s=calcStats(ms);const f=calcStats(ms.filter(m=>m.position==='first'));const sec=calcStats(ms.filter(m=>m.position==='second'));const barGrad=colorGradient(name);const barBg=colorGradient(name,0.24);const stripeGrad=colorGradient(name,1,'180deg');const sortedMs=[...ms].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));const mKey='color:'+name;const isOpen=window.openMatchups.has(mKey);return `<div class="card matchup-card ${isOpen?'open':''}" data-matchup-key="${esc(mKey)}" onclick="toggleMatchupCard(this)"><span class="deck-stripe" style="background:${stripeGrad}"></span><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><b style="font-size:12px">${esc(formatColorLabel(name))}</b>${colorChip(name)}</div><b class="${s.wr>=50?'green':'red'}">${s.wr}%</b></div><div class="bar" style="background:${barBg}"><span style="width:${s.wr}%;background:${barGrad}"></span></div><div class="metricline"><span>${s.w}-${s.l} · ${s.n} partidas</span><span>1° ${f.w}-${f.l} · 2° ${sec.w}-${sec.l}</span></div><div class="matchup-hint"><span>Ver detalle Primero / Segundo</span><span class="arrow">▾</span></div><div class="matchup-expand" onclick="event.stopPropagation()"><div class="pos-split"><div class="pos-pill"><div class="pos-pill-top"><span>1° Primero</span><b>${f.n?`${f.w}W-${f.l}L · ${f.wr}%`:'—'}</b></div><div class="bar" style="background:${barBg}"><span style="width:${f.n?f.wr:0}%;background:${barGrad}"></span></div></div><div class="pos-pill"><div class="pos-pill-top"><span>2° Segundo</span><b>${sec.n?`${sec.w}W-${sec.l}L · ${sec.wr}%`:'—'}</b></div><div class="bar" style="background:${barBg}"><span style="width:${sec.n?sec.wr:0}%;background:${barGrad}"></span></div></div></div><div class="list">${sortedMs.map(m=>matchRow(m)).join('')}</div></div></div>`}).join('');
+ document.getElementById('matchupList').innerHTML=items.map(([name,ms])=>{const s=calcStats(ms);const f=calcStats(ms.filter(m=>m.position==='first'));const sec=calcStats(ms.filter(m=>m.position==='second'));const colorCode=getArchetypeColor(name,ms);const archType=getArchetypeType(name);const barGrad=colorGradient(colorCode);const barBg=colorGradient(colorCode,0.24);const stripeGrad=colorGradient(colorCode,1,'180deg');const sortedMs=sortMatchesChronological(ms,true);const mKey='arch:'+name;const isOpen=window.openMatchups.has(mKey);return `<div class="card matchup-card ${isOpen?'open':''}" data-matchup-key="${esc(mKey)}" onclick="toggleMatchupCard(this)"><span class="deck-stripe" style="background:${stripeGrad}"></span><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap"><b style="font-size:12px">${esc(name)}</b>${colorChip(colorCode)}${typeChip(archType)}</div><b class="${s.wr>=50?'green':'red'}">${s.wr}%</b></div><div class="bar" style="background:${barBg}"><span style="width:${s.wr}%;background:${barGrad}"></span></div><div class="metricline"><span>${s.w}W – ${s.l}L · ${s.n} partidas</span><span>${s.n>=5?'Muestra útil':'Muestra pequeña'}</span></div><div class="matchup-hint"><span>Ver detalle Primero / Segundo (${s.n} partidas)</span><span class="arrow">▾</span></div><div class="matchup-expand" onclick="event.stopPropagation()"><div class="pos-split"><div class="pos-pill"><div class="pos-pill-top"><span>1° Primero</span><b>${f.n?`${f.w}W-${f.l}L · ${f.wr}%`:'—'}</b></div><div class="bar" style="background:${barBg}"><span style="width:${f.n?f.wr:0}%;background:${barGrad}"></span></div></div><div class="pos-pill"><div class="pos-pill-top"><span>2° Segundo</span><b>${sec.n?`${sec.w}W-${sec.l}L · ${sec.wr}%`:'—'}</b></div><div class="bar" style="background:${barBg}"><span style="width:${sec.n?sec.wr:0}%;background:${barGrad}"></span></div></div></div><div class="list">${sortedMs.map(m=>matchRow(m)).join('')}</div></div></div>`}).join('')||'<div class="empty">Registra partidas para ver tus matchups.</div>';
+ const colors=groupBy(played,'color');document.getElementById('colorList').innerHTML=Object.entries(colors).sort((a,b)=>b[1].length-a[1].length).map(([name,ms])=>{const s=calcStats(ms);const f=calcStats(ms.filter(m=>m.position==='first'));const sec=calcStats(ms.filter(m=>m.position==='second'));const barGrad=colorGradient(name);const barBg=colorGradient(name,0.24);const stripeGrad=colorGradient(name,1,'180deg');const sortedMs=sortMatchesChronological(ms,true);const mKey='color:'+name;const isOpen=window.openMatchups.has(mKey);return `<div class="card matchup-card ${isOpen?'open':''}" data-matchup-key="${esc(mKey)}" onclick="toggleMatchupCard(this)"><span class="deck-stripe" style="background:${stripeGrad}"></span><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap"><b style="font-size:12px">${esc(formatColorLabel(name))}</b>${colorChip(name)}</div><b class="${s.wr>=50?'green':'red'}">${s.wr}%</b></div><div class="bar" style="background:${barBg}"><span style="width:${s.wr}%;background:${barGrad}"></span></div><div class="metricline"><span>${s.w}-${s.l} · ${s.n} partidas</span><span>1° ${f.w}-${f.l} · 2° ${sec.w}-${sec.l}</span></div><div class="matchup-hint"><span>Ver detalle Primero / Segundo</span><span class="arrow">▾</span></div><div class="matchup-expand" onclick="event.stopPropagation()"><div class="pos-split"><div class="pos-pill"><div class="pos-pill-top"><span>1° Primero</span><b>${f.n?`${f.w}W-${f.l}L · ${f.wr}%`:'—'}</b></div><div class="bar" style="background:${barBg}"><span style="width:${f.n?f.wr:0}%;background:${barGrad}"></span></div></div><div class="pos-pill"><div class="pos-pill-top"><span>2° Segundo</span><b>${sec.n?`${sec.w}W-${sec.l}L · ${sec.wr}%`:'—'}</b></div><div class="bar" style="background:${barBg}"><span style="width:${sec.n?sec.wr:0}%;background:${barGrad}"></span></div></div></div><div class="list">${sortedMs.map(m=>matchRow(m)).join('')}</div></div></div>`}).join('');
 }
 function parsePlacement(str=''){
  const s=String(str||'').trim();
@@ -1438,7 +1518,8 @@ function renderEvents(){
   const btnLbl=t.finished===false?'Continuar / Rondas':'Ver matches';
   const placeText=t.placement?(t.players?`${t.placement} / ${t.players} jug.`:t.placement):'';
   const sTag=normalizeSeason(t.season);
-  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><div class="event-title">${formatEventTitleHtml(t)} <span class="season-tag">${esc(sTag)}</span></div>${stPill}</div><div class="tiny muted" style="margin-top:6px">${t.date?fmtDate(t.date)+' · ':''}${sum.format} · ${t.rounds||sum.roundCount||0} rondas${t.players?' · '+t.players+' jugadores':''}${t.deck?' · '+esc(t.deck):''}</div><div style="font-size:21px;font-weight:900;margin-top:8px"><span class="green">${sum.w}W</span> – <span class="red">${sum.l}L</span>${sum.isBo3?` <span class="tiny muted" style="font-weight:700">(${sum.gw}W-${sum.gl}L en games · BO3)</span>`:''}</div>${placeText?`<div>${placementBadge(placeText)}</div>`:''}${t.notes?`<p class="tiny muted">${esc(t.notes)}</p>`:''}<div class="matchactions"><button class="primary" onclick="openTournamentMatches('${esc(t.id)}')">${btnLbl}</button><button class="dangerbtn" onclick="deleteTournament('${esc(t.id)}')">Eliminar evento</button></div></div>`;
+  const igBtn=t.finished!==false?`<button class="secondary" onclick="openTournamentIgModal('${esc(t.id)}')">📸 IG</button>`:'';
+  return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><div class="event-title">${formatEventTitleHtml(t)} <span class="season-tag">${esc(sTag)}</span></div>${stPill}</div><div class="tiny muted" style="margin-top:6px">${t.date?fmtDate(t.date)+' · ':''}${sum.format} · ${t.rounds||sum.roundCount||0} rondas${t.players?' · '+t.players+' jugadores':''}${t.deck?' · '+esc(t.deck):''}</div><div style="font-size:21px;font-weight:900;margin-top:8px"><span class="green">${sum.w}W</span> – <span class="red">${sum.l}L</span>${sum.isBo3?` <span class="tiny muted" style="font-weight:700">(${sum.gw}W-${sum.gl}L en games · BO3)</span>`:''}</div>${placeText?`<div>${placementBadge(placeText)}</div>`:''}${t.notes?`<p class="tiny muted">${esc(t.notes)}</p>`:''}<div class="matchactions"><button class="primary" onclick="openTournamentMatches('${esc(t.id)}')">${btnLbl}</button>${igBtn}<button class="dangerbtn" onclick="deleteTournament('${esc(t.id)}')">Eliminar evento</button></div></div>`;
  }).join('')||'<div class="empty">Todavía no has registrado torneos.</div>';
 }
 function togglePlacedDetails(){
@@ -1675,7 +1756,7 @@ function renderStats(){
  const allMs=data.matches;
  const ms=allMs.filter(m=>!isSpecialRound(m));
  if(!ms.length){el.innerHTML='<div class="empty">Registra partidas jugadas para desbloquear analítica y gráficos.</div>';return;}
- const chron=[...ms].sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.created||0)-(b.created||0));
+ const chron=sortMatchesChronological(ms,false);
  const s=calcStats(ms);
  const diff=s.w-s.l;
  let bestW=0,curW=0,worstL=0,curL=0;
@@ -1866,6 +1947,7 @@ function renderSettings(){
    <div class="metricline" style="margin-bottom:0"><span>Formato por defecto</span><b>${esc(prof.defaultFormat||'BO1')}</b></div>
   `;
  }
+ if(window.SeedCloud&&window.SeedCloud.renderStatus)window.SeedCloud.renderStatus();
 }
 function renderAll(){renderHome();renderMatches();renderStats();renderMatchups();renderEvents();renderArchetypes();renderCommunity();renderSettings();refreshTournamentSelect();refreshDeckSelects();refreshStoreSelects();refreshOpponentSelect()}
 function editMatch(id){
@@ -1892,7 +1974,7 @@ function editMatch(id){
  f.dataset.editId=id;
  openModal('matchModal');
 }
-function deleteMatch(id){if(confirm('¿Eliminar esta partida?')){const prev=data.matches.find(m=>m.id===id);data.matches=data.matches.filter(m=>m.id!==id);if(prev&&prev.tournamentId)syncTournamentFromMatches(prev.tournamentId);persist();if(document.getElementById('tournamentMatchesModal').classList.contains('open')&&window.activeTournamentId){openTournamentMatches(window.activeTournamentId)}showToast('Partida eliminada')}}
+function deleteMatch(id){if(confirm('¿Eliminar esta partida?')){const prev=data.matches.find(m=>m.id===id);data.matches=data.matches.filter(m=>m.id!==id);if(prev&&prev.tournamentId){const delRound=Number(prev.round)||0;if(delRound>0&&!data.matches.some(m=>m.tournamentId===prev.tournamentId&&Number(m.round)===delRound)){data.matches.forEach(m=>{if(m.tournamentId===prev.tournamentId&&Number(m.round)>delRound)m.round=Number(m.round)-1})}syncTournamentFromMatches(prev.tournamentId)}persist();if(document.getElementById('tournamentMatchesModal').classList.contains('open')&&window.activeTournamentId){openTournamentMatches(window.activeTournamentId)}showToast('Partida eliminada')}}
 function deleteTournament(id){if(confirm('¿Eliminar este torneo? Las partidas asociadas se conservarán.')){data.tournaments=data.tournaments.filter(t=>t.id!==id);data.matches.forEach(m=>{if(m.tournamentId===id)m.tournamentId=''});persist()}}
 function removeArchetype(id){if(confirm('¿Eliminar este arquetipo del catálogo? El historial de partidas se conserva.')){data.archetypes=data.archetypes.filter(a=>a.id!==id);persist()}}
 document.getElementById('matchForm').addEventListener('submit',e=>{
@@ -1945,6 +2027,7 @@ document.getElementById('tournamentForm').addEventListener('submit',e=>{
  if(!store){showToast('Selecciona o escribe una tienda');return}
  const t={
   id:uid(),
+  created:Date.now(),
   name:f.elements.name.value.trim(),
   format:f.elements.format.value||'BO1',
   date:f.elements.date.value||today(),
@@ -2003,10 +2086,10 @@ function buildMyCommunitySnapshot(overrideAlias=''){
  const s=calcStats(ms);
  const f=calcStats(ms.filter(m=>m.position==='first'));
  const sec=calcStats(ms.filter(m=>m.position==='second'));
- const chron=[...ms].sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.created||0)-(b.created||0));
+ const chron=sortMatchesChronological(ms,false);
  let bestStreak=0,curW=0;
  chron.forEach(m=>{if(m.result==='W'){curW++;if(curW>bestStreak)bestStreak=curW}else curW=0});
- const desc=[...ms].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));
+ const desc=sortMatchesChronological(ms,true);
  let streak=0;for(const m of desc){if(m.result==='W')streak++;else break}
  const tRows=data.tournaments.map(t=>{
   const tms=allMs.filter(m=>m.tournamentId===t.id);
@@ -2108,7 +2191,7 @@ function snapshotFromFullBackup(j){
  const tRows=ts.map(t=>{const tms=ms.filter(m=>m.tournamentId===t.id);const sum=getTournamentSummary(t,tms);return {t,sum,place:parsePlacement(t.placement)}});
  const p1=tRows.filter(r=>r.place===1).length,p2=tRows.filter(r=>r.place===2).length,p3=tRows.filter(r=>r.place===3).length;
  const placed=tRows.filter(r=>r.place!==null).sort((a,b)=>a.place-b.place);
- const desc=[...ms].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));
+ const desc=sortMatchesChronological(ms,true);
  return normalizeMemberSnapshot({
   v:1,id:prof.playerId,name:prof.playerName||'Amigo',deck:prof.mainDeck||'',store:prof.homeStore||'',fmt:prof.defaultFormat||'BO1',ts:Date.now(),
   st:{w:s.w,l:s.l,n:s.n,wr:s.wr,fW:f.w,fL:f.l,sW:sec.w,sL:sec.l,streak:0,bestStreak:0},
@@ -2224,6 +2307,415 @@ async function downloadShareQrPng(){
    showToast('Código QR descargado');
   },'image/png');
  }catch(err){showToast('Error al exportar QR')}
+}
+window.igSummaryState={tournamentId:'',format:'story'};
+function igRoundRectPath(ctx,x,y,w,h,r){
+ const rad=Math.min(r,w/2,h/2);
+ ctx.beginPath();
+ ctx.moveTo(x+rad,y);
+ ctx.lineTo(x+w-rad,y);
+ ctx.arcTo(x+w,y,x+w,y+rad,rad);
+ ctx.lineTo(x+w,y+h-rad);
+ ctx.arcTo(x+w,y+h,x+w-rad,y+h,rad);
+ ctx.lineTo(x+rad,y+h);
+ ctx.arcTo(x,y+h,x,y+h-rad,rad);
+ ctx.lineTo(x,y+rad);
+ ctx.arcTo(x,y,x+rad,y,rad);
+ ctx.closePath();
+}
+function igFillRoundRect(ctx,x,y,w,h,r,fill,stroke,lineWidth=2){
+ igRoundRectPath(ctx,x,y,w,h,r);
+ if(fill){ctx.fillStyle=fill;ctx.fill();}
+ if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lineWidth;ctx.stroke();}
+}
+function igFitText(ctx,str,maxW){
+ let s=String(str||'');
+ if(!ctx.measureText||ctx.measureText(s).width<=maxW)return s;
+ while(s.length>1&&ctx.measureText(s+'…').width>maxW)s=s.slice(0,-1);
+ return s+'…';
+}
+function igColorLetters(code=''){
+ return String(code||'').toUpperCase().split('').filter(c=>CARD_COLORS[c]);
+}
+function getTournamentRoundRows(t,ms){
+ const byRound=new Map();
+ ms.forEach(m=>{
+  const rk=m.round?Number(m.round):('u-'+m.id);
+  if(!byRound.has(rk))byRound.set(rk,[]);
+  byRound.get(rk).push(m);
+ });
+ const entries=[...byRound.entries()].sort((a,b)=>(Number(a[0])||999)-(Number(b[0])||999));
+ return entries.map(([rk,arr],idx)=>{
+  const rNum=Number(rk)||idx+1;
+  const sp=arr.find(isSpecialRound);
+  if(sp){
+   return {round:rNum,special:sp.special,opponent:sp.special==='BYE'?'BYE':'NO SHOW',color:'',pos:'',result:'W',score:'+1W'};
+  }
+  const first=arr[0]||{};
+  const opp=first.opponent||'RIVAL';
+  const color=first.color||getArchetypeColor(opp,arr)||'';
+  if(arr.length>1){
+   const gw=arr.filter(m=>m.result==='W').length,gl=arr.filter(m=>m.result==='L').length;
+   return {round:rNum,special:'',opponent:opp,color,pos:first.position||'',result:gw>gl?'W':'L',score:`${gw}-${gl}`};
+  }
+  return {round:rNum,special:'',opponent:opp,color,pos:first.position||'',result:first.result==='L'?'L':'W',score:''};
+ });
+}
+async function renderTournamentIgCanvas(){
+ const id=window.igSummaryState.tournamentId;
+ const fmt=window.igSummaryState.format==='post'?'post':'story';
+ const t=data.tournaments.find(x=>x.id===id);
+ const canvas=document.getElementById('tournamentIgCanvas');
+ if(!t||!canvas)return null;
+ if(document.fonts&&document.fonts.ready){try{await document.fonts.ready}catch(e){}}
+ const ms=data.matches.filter(m=>m.tournamentId===id).sort((a,b)=>(a.round||999)-(b.round||999)||(a.created||0)-(b.created||0));
+ const sum=getTournamentSummary(t,ms);
+ const roundRows=getTournamentRoundRows(t,ms);
+ const played=ms.filter(m=>!isSpecialRound(m));
+ const fStats=calcStats(played.filter(m=>m.position==='first'));
+ const sStats=calcStats(played.filter(m=>m.position==='second'));
+ const prof=normalizeProfile(data.profile);
+ const season=normalizeSeason(t.season);
+ const evTitle=formatEventTitle(t);
+ const isStory=fmt==='story';
+ const W=1080,H=isStory?1920:1350;
+ canvas.width=W;canvas.height=H;
+ const ctx=canvas.getContext('2d');
+
+ // Background gradient
+ const bg=ctx.createLinearGradient(0,0,W,H);
+ bg.addColorStop(0,'#081b34');bg.addColorStop(0.55,'#050f20');bg.addColorStop(1,'#030914');
+ ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+
+ // Subtle radial glow
+ const glow=ctx.createRadialGradient(W*0.82,H*0.14,20,W*0.82,H*0.14,560);
+ glow.addColorStop(0,'rgba(57,200,255,0.22)');glow.addColorStop(0.5,'rgba(22,143,224,0.08)');glow.addColorStop(1,'rgba(5,13,27,0)');
+ ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+
+ // Subtle diagonal lines
+ ctx.save();
+ ctx.strokeStyle='rgba(89,201,255,0.035)';ctx.lineWidth=2;
+ for(let x=-H;x<W+H;x+=44){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+H*0.65,H);ctx.stroke()}
+ ctx.restore();
+
+ // Safe zone margins (Instagram Story top/bottom UI safe padding)
+ const padX=68;
+ const topY=isStory?150:58;
+ const botY=isStory?H-150:H-58;
+ const cardW=W-padX*2;
+ const cardH=botY-topY;
+
+ // Outer tactical frame
+ igFillRoundRect(ctx,padX,topY,cardW,cardH,34,'rgba(9,24,45,0.72)','rgba(39,117,171,0.55)',2.5);
+
+ // Top accent line
+ const topGrad=ctx.createLinearGradient(padX,topY,padX+cardW,topY);
+ topGrad.addColorStop(0,'#168fe0');topGrad.addColorStop(0.5,'#39c8ff');topGrad.addColorStop(1,'#47e2a0');
+ ctx.fillStyle=topGrad;
+ ctx.fillRect(padX+48,topY,cardW-96,5);
+
+ const innerX=padX+48;
+ const innerW=cardW-96;
+ let y=topY+(isStory?64:48);
+
+ // Brand header row
+ ctx.textBaseline='alphabetic';
+ ctx.font='italic 900 40px Orbitron, "Exo 2", sans-serif';
+ ctx.fillStyle='#ffffff';
+ ctx.textAlign='left';
+ ctx.fillText('SEED',innerX,y);
+ const seedW=ctx.measureText?ctx.measureText('SEED').width:128;
+ ctx.fillStyle='#39c8ff';
+ ctx.fillText('LOG',innerX+seedW,y);
+ const logW=ctx.measureText?ctx.measureText('LOG').width:98;
+ ctx.font='italic 700 20px "Exo 2", sans-serif';
+ ctx.fillStyle='#9ac7ea';
+ ctx.fillText('by vietnom',innerX+seedW+logW+12,y-2);
+
+ // Season + Format pills on right
+ const metaBadge=`TEMPORADA ${season} · ${sum.format}`;
+ ctx.font='800 20px Orbitron, "Exo 2", sans-serif';
+ const mbW=(ctx.measureText?ctx.measureText(metaBadge).width:240)+36;
+ igFillRoundRect(ctx,innerX+innerW-mbW,y-32,mbW,42,21,'rgba(12,48,82,0.9)','rgba(57,200,255,0.65)',1.8);
+ ctx.fillStyle='#9de6ff';ctx.textAlign='center';
+ ctx.fillText(metaBadge,innerX+innerW-mbW/2,y-4);
+
+ y+=isStory?36:26;
+ ctx.textAlign='left';
+ ctx.font='700 21px "Exo 2", sans-serif';
+ ctx.fillStyle='#8eb0cf';
+ const pilotTxt=prof.playerName?`PILOTO: ${prof.playerName.toUpperCase()}  ·  `:'';
+ const dateTxt=t.date?fmtDate(t.date).toUpperCase():'TORNEO FINALIZADO';
+ ctx.fillText(`${pilotTxt}${dateTxt}`,innerX,y);
+
+ // Divider
+ y+=isStory?26:20;
+ ctx.fillStyle='rgba(36,97,142,0.5)';ctx.fillRect(innerX,y,innerW,2);
+ y+=isStory?44:34;
+
+ // Event Hero Section
+ const evFontSize=isStory?54:46;
+ ctx.font=`italic 900 ${evFontSize}px Orbitron, "Exo 2", sans-serif`;
+ ctx.fillStyle='#ffffff';
+ ctx.fillText(igFitText(ctx,evTitle,innerW),innerX,y+10);
+ y+=isStory?44:38;
+
+ const subParts=[];
+ subParts.push(`${t.rounds||sum.roundCount||roundRows.length} RONDAS`);
+ if(t.players)subParts.push(`${t.players} JUGADORES`);
+ if(t.deck)subParts.push(`DECK: ${String(t.deck).toUpperCase()}`);
+ ctx.font='700 22px "Exo 2", sans-serif';
+ ctx.fillStyle='#a8c5df';
+ ctx.fillText(igFitText(ctx,subParts.join('  ·  '),innerW),innerX,y+6);
+ y+=isStory?30:24;
+
+ // Placement / Status pill if applicable
+ if(t.placement||t.dropped){
+  const pNum=parsePlacement(t.placement);
+  let pBg='rgba(12,42,74,0.9)',pBorder='rgba(57,200,255,0.65)',pText='#cbeeff',pIco='🏅';
+  if(t.dropped){pBg='rgba(58,22,36,0.9)';pBorder='rgba(255,109,130,0.75)';pText='#ffb0be';pIco='🚪';}
+  else if(pNum===1){pBg='rgba(56,42,14,0.92)';pBorder='rgba(255,200,107,0.85)';pText='#ffe29a';pIco='🥇';}
+  else if(pNum===2){pBg='rgba(32,45,62,0.92)';pBorder='rgba(203,213,225,0.8)';pText='#eef4ff';pIco='🥈';}
+  else if(pNum===3){pBg='rgba(48,30,22,0.92)';pBorder='rgba(224,140,85,0.85)';pText='#ffc59d';pIco='🥉';}
+  const pLabel=t.dropped
+   ?(t.placement?`${pIco} DROP · PUESTO ${String(t.placement).toUpperCase()}`:`${pIco} DROP`)
+   :`${pIco} PUESTO ${String(t.placement).toUpperCase()}${t.players?` / ${t.players} JUG.`:''}`;
+  ctx.font='800 22px Orbitron, "Exo 2", sans-serif';
+  const pw=Math.min(innerW,(ctx.measureText?ctx.measureText(pLabel).width:280)+44);
+  igFillRoundRect(ctx,innerX,y,pw,46,23,pBg,pBorder,2);
+  ctx.fillStyle=pText;ctx.textAlign='left';
+  ctx.fillText(igFitText(ctx,pLabel,pw-36),innerX+22,y+31);
+  y+=isStory?68:58;
+ } else {
+  y+=isStory?20:14;
+ }
+
+ // Big Score Hero Card
+ const scoreBoxH=isStory?198:160;
+ igFillRoundRect(ctx,innerX,y,innerW,scoreBoxH,24,'rgba(7,22,42,0.92)','rgba(39,117,171,0.55)',2);
+ const wrVal=pct(sum.w,sum.l);
+ const undefeated=sum.w>0&&sum.l===0;
+
+ // Left: Big W - L
+ const recY=y+(isStory?106:88);
+ ctx.textAlign='left';
+ ctx.font=`italic 900 ${isStory?86:74}px Orbitron, "Exo 2", sans-serif`;
+ const wStr=`${sum.w}W`;
+ ctx.fillStyle='#47e2a0';
+ ctx.fillText(wStr,innerX+34,recY);
+ const wWidth=ctx.measureText?ctx.measureText(wStr).width:130;
+ ctx.fillStyle='#6889aa';
+ ctx.fillText(' – ',innerX+34+wWidth,recY);
+ const dashWidth=ctx.measureText?ctx.measureText(' – ').width:74;
+ ctx.fillStyle='#ff6d82';
+ ctx.fillText(`${sum.l}L`,innerX+34+wWidth+dashWidth,recY);
+
+ ctx.font='700 21px "Exo 2", sans-serif';
+ ctx.fillStyle='#91b3d1';
+ const subRecord=sum.isBo3?`${sum.gw}W-${sum.gl}L en games · ${sum.roundCount} rondas BO3`:`${sum.roundCount} rondas jugadas en total`;
+ ctx.fillText(subRecord,innerX+36,y+scoreBoxH-(isStory?34:24));
+
+ // Right: Win Rate %
+ ctx.textAlign='right';
+ ctx.font=`italic 900 ${isStory?64:54}px Orbitron, "Exo 2", sans-serif`;
+ ctx.fillStyle=undefeated?'#ffc86b':(wrVal>=50?'#39c8ff':'#ff6d82');
+ ctx.fillText(`${wrVal}%`,innerX+innerW-34,recY-6);
+ ctx.font='800 18px Orbitron, "Exo 2", sans-serif';
+ ctx.fillStyle='#9cb8d4';
+ ctx.fillText(undefeated?'🏆 INVICTO':'WIN RATE TORNEO',innerX+innerW-34,y+scoreBoxH-(isStory?34:24));
+ ctx.textAlign='left';
+
+ y+=scoreBoxH+(isStory?22:16);
+
+ // Deck & Turn Strip (2 cards)
+ const gap=16;
+ const halfW=(innerW-gap)/2;
+ const stripH=isStory?108:92;
+ const myDeckColor=getArchetypeColor(t.deck||'',played);
+ const myDeckLetters=igColorLetters(myDeckColor);
+ igFillRoundRect(ctx,innerX,y,halfW,stripH,18,'rgba(10,30,54,0.88)','rgba(32,87,128,0.55)',1.8);
+ if(myDeckLetters.length){
+  const stripeCol=CARD_COLORS[myDeckLetters[0]]||'#39c8ff';
+  ctx.fillStyle=stripeCol;ctx.fillRect(innerX+1,y+16,6,stripH-32);
+ }
+ ctx.font='800 15px Orbitron, "Exo 2", sans-serif';
+ ctx.fillStyle='#89b3d6';
+ ctx.fillText('MAZO UTILIZADO',innerX+24,y+34);
+ ctx.font='800 24px "Exo 2", sans-serif';
+ ctx.fillStyle='#ffffff';
+ ctx.fillText(igFitText(ctx,(t.deck||'SIN ESPECIFICAR').toUpperCase(),halfW-44),innerX+24,y+stripH-26);
+
+ // Right card: Turn split
+ const rBoxX=innerX+halfW+gap;
+ igFillRoundRect(ctx,rBoxX,y,halfW,stripH,18,'rgba(10,30,54,0.88)','rgba(32,87,128,0.55)',1.8);
+ ctx.font='800 15px Orbitron, "Exo 2", sans-serif';
+ ctx.fillStyle='#89b3d6';
+ ctx.fillText('1° VS 2° TURNO',rBoxX+24,y+34);
+ ctx.font='800 22px "Exo 2", sans-serif';
+ ctx.fillStyle='#e8f4ff';
+ const fTxt=fStats.n?`1ST ${fStats.w}-${fStats.l}`:'1ST —';
+ const sTxt=sStats.n?`2ND ${sStats.w}-${sStats.l}`:'2ND —';
+ ctx.fillText(`${fTxt}  ·  ${sTxt}`,rBoxX+24,y+stripH-26);
+
+ y+=stripH+(isStory?34:24);
+
+ // Rounds section title
+ ctx.font='800 19px Orbitron, "Exo 2", sans-serif';
+ ctx.fillStyle='#96bede';
+ ctx.fillText('DETALLE POR RONDA',innerX,y);
+ ctx.textAlign='right';
+ ctx.font='700 18px "Exo 2", sans-serif';
+ ctx.fillStyle='#7fa2c4';
+ ctx.fillText(`${roundRows.length} ${roundRows.length===1?'ronda':'rondas'}`,innerX+innerW,y);
+ ctx.textAlign='left';
+ y+=isStory?18:14;
+
+ // Calculate available space for round rows
+ const footerReserve=isStory?106:84;
+ const availH=(topY+cardH-footerReserve)-y;
+ const maxVisible=isStory?8:6;
+ const shownRows=roundRows.slice(0,maxVisible);
+ const extraCount=roundRows.length-shownRows.length;
+ const rowGap=isStory?12:9;
+ const slots=shownRows.length+(extraCount>0?0.6:0);
+ const rawRowH=slots>0?Math.floor((availH-(Math.max(0,shownRows.length-1)*rowGap))/Math.max(1,slots)):74;
+ const rowH=Math.max(54,Math.min(isStory?88:72,rawRowH));
+
+ if(!roundRows.length){
+  igFillRoundRect(ctx,innerX,y,innerW,84,18,'rgba(7,21,39,0.7)','rgba(32,87,128,0.4)',1.5);
+  ctx.font='600 21px "Exo 2", sans-serif';ctx.fillStyle='#8eb0cf';ctx.textAlign='center';
+  ctx.fillText('Sin rondas individuales registradas',innerX+innerW/2,y+49);
+  ctx.textAlign='left';
+ }else{
+  shownRows.forEach(rr=>{
+   const isBye=rr.special==='BYE',isNs=rr.special==='NO_SHOW';
+   const accent=isBye?'#ffc86b':(isNs?'#39c8ff':(rr.result==='W'?'#47e2a0':'#ff6d82'));
+   igFillRoundRect(ctx,innerX,y,innerW,rowH,16,'rgba(7,22,41,0.88)','rgba(30,78,116,0.52)',1.5);
+   ctx.fillStyle=accent;ctx.fillRect(innerX+1,y+12,5,rowH-24);
+
+   // Round pill R1..
+   const rBadgeW=64,rBadgeH=Math.min(44,rowH-16);
+   const rBadgeY=y+(rowH-rBadgeH)/2;
+   igFillRoundRect(ctx,innerX+18,rBadgeY,rBadgeW,rBadgeH,11,'rgba(13,44,77,0.95)','rgba(44,121,173,0.6)',1.5);
+   ctx.font='800 18px Orbitron, "Exo 2", sans-serif';
+   ctx.fillStyle='#cbeeff';ctx.textAlign='center';
+   ctx.fillText(`R${rr.round}`,innerX+18+rBadgeW/2,y+rowH/2+6);
+   ctx.textAlign='left';
+
+   // Result badge on right
+   const resTxt=isBye?'BYE +1W':(isNs?'NO SHOW +1W':(rr.score?`${rr.result==='W'?'WIN':'LOSS'} ${rr.score}`:(rr.result==='W'?'VICTORIA':'DERROTA')));
+   ctx.font='800 18px Orbitron, "Exo 2", sans-serif';
+   const resW=Math.max(124,(ctx.measureText?ctx.measureText(resTxt).width:110)+30);
+   const resBg=isBye?'rgba(58,43,14,0.9)':(isNs?'rgba(11,48,74,0.9)':(rr.result==='W'?'rgba(14,56,44,0.92)':'rgba(60,22,38,0.92)'));
+   const resBd=isBye?'rgba(255,200,107,0.75)':(isNs?'rgba(57,200,255,0.75)':(rr.result==='W'?'rgba(71,226,160,0.75)':'rgba(255,109,130,0.75)'));
+   igFillRoundRect(ctx,innerX+innerW-resW-16,rBadgeY,resW,rBadgeH,11,resBg,resBd,1.6);
+   ctx.fillStyle=accent;ctx.textAlign='center';
+   ctx.fillText(resTxt,innerX+innerW-16-resW/2,y+rowH/2+6);
+   ctx.textAlign='left';
+
+   // Opponent + color dots + pos
+   const textX=innerX+98;
+   const maxOppW=innerW-98-resW-32;
+   const oppTitle=isBye?'BYE · Victoria automática':(isNs?'NO SHOW · Rival ausente':rr.opponent);
+   ctx.font=`800 ${rowH>=70?24:21}px "Exo 2", sans-serif`;
+   ctx.fillStyle='#f2f7ff';
+   if(rowH>=68){
+    ctx.fillText(igFitText(ctx,oppTitle,maxOppW),textX,y+rowH/2-2);
+    const letters=igColorLetters(rr.color);
+    let subX=textX;
+    if(letters.length){
+     letters.forEach(l=>{
+      ctx.beginPath();ctx.arc(subX+7,y+rowH/2+18,6,0,Math.PI*2);
+      ctx.fillStyle=CARD_COLORS[l];ctx.fill();
+      subX+=17;
+     });
+     subX+=4;
+    }
+    const subStr=isBye||isNs?'Victoria de ronda':`${rr.color?rr.color+' · ':''}${rr.pos==='first'?'1° Primero':(rr.pos==='second'?'2° Segundo':'—')}`;
+    ctx.font='600 17px "Exo 2", sans-serif';ctx.fillStyle='#8db2d4';
+    ctx.fillText(igFitText(ctx,subStr,Math.max(60,maxOppW-(subX-textX))),subX,y+rowH/2+24);
+   }else{
+    ctx.fillText(igFitText(ctx,oppTitle,maxOppW),textX,y+rowH/2+7);
+   }
+   y+=rowH+rowGap;
+  });
+  if(extraCount>0){
+   ctx.font='700 18px "Exo 2", sans-serif';ctx.fillStyle='#8fb4d6';ctx.textAlign='center';
+   ctx.fillText(`+ ${extraCount} rondas más registradas en SEEDLOG`,innerX+innerW/2,y+24);
+   ctx.textAlign='left';
+  }
+ }
+
+ // Footer inside frame
+ const footY=topY+cardH-(isStory?44:34);
+ ctx.fillStyle='rgba(36,97,142,0.45)';ctx.fillRect(innerX,footY-34,innerW,2);
+ ctx.font='italic 800 17px Orbitron, "Exo 2", sans-serif';
+ ctx.fillStyle='#6fb6dc';ctx.textAlign='left';
+ ctx.fillText('SEEDLOG · GUNDAM TCG TRACKER',innerX,footY);
+ ctx.textAlign='right';
+ ctx.font='700 17px "Exo 2", sans-serif';
+ ctx.fillStyle='#8aa8c5';
+ ctx.fillText(`${season}${t.store?' · '+cleanStoreName(t.store):''}`,innerX+innerW,footY);
+ ctx.textAlign='left';
+
+ const capEl=document.getElementById('igCardCaption');
+ if(capEl)capEl.textContent=`${evTitle} · ${sum.w}W-${sum.l}L (${isStory?'1080×1920 Story':'1080×1350 Post'})`;
+ return canvas;
+}
+async function openTournamentIgModal(id){
+ const t=data.tournaments.find(x=>x.id===id);
+ if(!t){showToast('Torneo no encontrado');return}
+ window.igSummaryState.tournamentId=id;
+ document.querySelectorAll('#igFormatGroup .seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.igfmt===window.igSummaryState.format));
+ openModal('tournamentIgModal');
+ await renderTournamentIgCanvas();
+}
+function openTournamentIgFromModal(){
+ const id=window.activeTournamentId;
+ if(!id)return;
+ closeModal('tournamentMatchesModal');
+ openTournamentIgModal(id);
+}
+async function setTournamentIgFormat(fmt){
+ window.igSummaryState.format=fmt==='post'?'post':'story';
+ document.querySelectorAll('#igFormatGroup .seg-btn').forEach(b=>b.classList.toggle('active',b.dataset.igfmt===window.igSummaryState.format));
+ await renderTournamentIgCanvas();
+}
+function getTournamentIgFilename(){
+ const t=data.tournaments.find(x=>x.id===window.igSummaryState.tournamentId);
+ const slug=((t?formatEventTitle(t):'torneo')||'torneo').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const fmt=window.igSummaryState.format==='post'?'post':'story';
+ return `seedlog-${slug}-${fmt}-${t&&t.date?t.date:today()}.png`;
+}
+async function downloadTournamentIgPng(){
+ const canvas=await renderTournamentIgCanvas();
+ if(!canvas||!canvas.toBlob){showToast('No se pudo generar la imagen');return}
+ canvas.toBlob(blob=>{
+  if(!blob){showToast('Error al exportar PNG');return}
+  triggerBlobDownload(blob,getTournamentIgFilename());
+  showToast('Imagen resumen descargada');
+ },'image/png');
+}
+async function shareTournamentIgNative(){
+ const canvas=await renderTournamentIgCanvas();
+ if(!canvas||!canvas.toBlob){showToast('No se pudo generar la imagen');return}
+ const t=data.tournaments.find(x=>x.id===window.igSummaryState.tournamentId);
+ const fname=getTournamentIgFilename();
+ canvas.toBlob(async blob=>{
+  if(!blob){showToast('Error al exportar imagen');return}
+  try{
+   if(typeof File!=='undefined'&&navigator.share&&navigator.canShare){
+    const file=new File([blob],fname,{type:'image/png'});
+    if(navigator.canShare({files:[file]})){
+     await navigator.share({files:[file],title:`SEEDLOG · ${t?formatEventTitle(t):'Resumen torneo'}`,text:`Resumen de torneo en SEEDLOG (${t?formatEventTitle(t):''})`});
+     showToast('Imagen lista para Instagram');
+     return;
+    }
+   }
+  }catch(e){if(e&&e.name==='AbortError')return}
+  triggerBlobDownload(blob,fname);
+  showToast('Imagen PNG guardada para subir a Instagram');
+ },'image/png');
 }
 function syncAliasFromShare(){
  const alias=(document.getElementById('shareAliasInput')?.value||'').trim();
@@ -2745,11 +3237,794 @@ function skipFirstRun(){
  showToast('Puedes configurar tu perfil en Ajustes cuando quieras');
  if(window.pendingShareImport){const s=window.pendingShareImport;window.pendingShareImport=null;showCommunityImportPreview(s)}
 }
-function resetAll(){if(confirm('Esto borrará todos los datos locales. ¿Reiniciar e iniciar el asistente desde cero?')){localStorage.removeItem(STORAGE_KEY);data=freshData(false);persist();openFirstRun(false);showToast('Datos reiniciados')}}
+function resetAll(){
+ const signed=Boolean(window.SeedCloud&&window.SeedCloud.isSignedIn&&window.SeedCloud.isSignedIn());
+ const msg=signed?'Esto borrará tus datos locales y también los de tu cuenta en la nube. ¿Reiniciar desde cero?':'Esto borrará todos los datos locales. ¿Reiniciar e iniciar el asistente desde cero?';
+ if(confirm(msg)){localStorage.removeItem(STORAGE_KEY);data=freshData(false);persist();openFirstRun(false);showToast('Datos reiniciados')}
+}
+window.cloudSignIn=function(){if(window.SeedCloud&&window.SeedCloud.signIn)window.SeedCloud.signIn();else showToast('Inicializando nube Firebase…')};
+window.cloudSignOut=function(){if(window.SeedCloud&&window.SeedCloud.signOut)window.SeedCloud.signOut()};
+window.cloudSyncNow=function(){if(window.SeedCloud&&window.SeedCloud.syncNow)window.SeedCloud.syncNow()};
+window.onTopbarCloudClick=function(){
+ if(window.SeedCloud&&window.SeedCloud.isSignedIn&&window.SeedCloud.isSignedIn()){go('settings')}
+ else{window.cloudSignIn()}
+};
 renderAll();
 if(window.shouldAutoOpenFirstRun){window.shouldAutoOpenFirstRun=false;openFirstRun(false)}
 checkShareHash();
 window.addEventListener('hashchange',checkShareHash);
-if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!sessionStorage.getItem('seedlog_sw_rel_v23')){sessionStorage.setItem('seedlog_sw_rel_v23','1');location.reload()}});navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r&&r.update&&r.update()).catch(()=>{})})}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!sessionStorage.getItem('seedlog_sw_rel_v26')){sessionStorage.setItem('seedlog_sw_rel_v26','1');location.reload()}});navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r&&r.update&&r.update()).catch(()=>{})})}
+</script>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
+import {
+  getAuth,
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  signInWithPopup,
+  signOut,
+} from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
+import {
+  getFirestore,
+  doc,
+  collection,
+  query,
+  where,
+  limit,
+  getDoc,
+  getDocFromServer,
+  getDocs,
+  setDoc,
+  updateDoc,
+  writeBatch,
+  serverTimestamp,
+} from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
+
+const OperationType = {
+  CREATE: 'create',
+  UPDATE: 'update',
+  DELETE: 'delete',
+  LIST: 'list',
+  GET: 'get',
+  WRITE: 'write',
+};
+
+let app = null;
+let auth = null;
+let db = null;
+let googleProvider = null;
+let authReady = false;
+let currentUser = null;
+let syncBusy = false;
+let syncTimer = null;
+let lastSyncAt = 0;
+
+const cloudState = {
+  hasProfile: false,
+  profileHash: '',
+  tournaments: new Map(),
+  matches: new Map(),
+  archetypes: new Map(),
+  communityMembers: new Map(),
+};
+
+function resetCloudState() {
+  cloudState.hasProfile = false;
+  cloudState.profileHash = '';
+  cloudState.tournaments.clear();
+  cloudState.matches.clear();
+  cloudState.archetypes.clear();
+  cloudState.communityMembers.clear();
+}
+
+function handleFirestoreError(error, operationType, path) {
+  const errInfo = {
+    error: error instanceof Error ? error.message : String(error),
+    authInfo: {
+      userId: auth?.currentUser?.uid || null,
+      email: auth?.currentUser?.email || null,
+      emailVerified: auth?.currentUser?.emailVerified ?? null,
+      isAnonymous: auth?.currentUser?.isAnonymous ?? null,
+      tenantId: auth?.currentUser?.tenantId || null,
+      providerInfo: (auth?.currentUser?.providerData || []).map((p) => ({
+        providerId: p.providerId || null,
+        email: p.email || null,
+      })),
+    },
+    operationType,
+    path,
+  };
+  console.error('Firestore Error: ', JSON.stringify(errInfo));
+  throw new Error(JSON.stringify(errInfo));
+}
+
+function sanitizeDocId(raw, prefix = 'doc') {
+  const clean = String(raw || '').trim().replace(/[^a-zA-Z0-9_\-]/g, '_').slice(0, 128);
+  return clean || `${prefix}_${Date.now().toString(36)}`;
+}
+
+function clampStr(val, maxLen) {
+  return String(val ?? '').trim().slice(0, maxLen);
+}
+
+function clampInt(val, min, max) {
+  const n = Math.round(Number(val) || 0);
+  return Math.max(min, Math.min(max, n));
+}
+
+function clampFmt(val) {
+  const up = String(val || '').trim().toUpperCase();
+  return up === 'BO1' || up === 'BO3' || up === 'BO5' ? up : 'BO1';
+}
+
+function buildProfilePayload(uid) {
+  const p = normalizeProfile(data.profile);
+  return {
+    ownerId: uid,
+    playerId: clampStr(p.playerId, 64),
+    playerName: clampStr(p.playerName, 60),
+    mainDeck: clampStr(p.mainDeck, 80),
+    homeStore: clampStr(p.homeStore, 60),
+    defaultFormat: clampFmt(p.defaultFormat),
+    currentSeason: clampStr(normalizeSeason(p.currentSeason), 20),
+    onboardingDone: Boolean(p.onboardingDone),
+    onboardingCompletedAt: Math.max(0, Number(p.onboardingCompletedAt) || 0),
+  };
+}
+
+function buildTournamentPayload(t, uid) {
+  return {
+    ownerId: uid,
+    name: clampStr(t.name, 80),
+    format: clampFmt(t.format),
+    date: clampStr(t.date, 20),
+    rounds: clampInt(t.rounds, 0, 50),
+    wins: clampInt(t.wins, 0, 50),
+    losses: clampInt(t.losses, 0, 50),
+    placement: clampStr(t.placement, 40),
+    players: clampInt(t.players, 0, 2000),
+    store: clampStr(cleanStoreName(t.store || ''), 60),
+    deck: clampStr(t.deck, 80),
+    season: clampStr(normalizeSeason(t.season), 20),
+    notes: clampStr(t.notes, 1000),
+    finished: t.finished !== false,
+    dropped: Boolean(t.dropped),
+    clientCreated: Math.max(0, Number(t.created) || 0),
+  };
+}
+
+function buildMatchPayload(m, uid) {
+  const pos = m.position === 'first' || m.position === 'second' ? m.position : '';
+  const mul = m.mulligan === 'yes' || m.mulligan === 'no' ? m.mulligan : '';
+  const dice = m.diceWon === 'yes' || m.diceWon === 'no' ? m.diceWon : '';
+  const spec = m.special === 'BYE' || m.special === 'NO_SHOW' ? m.special : '';
+  return {
+    ownerId: uid,
+    date: clampStr(m.date, 20),
+    myDeck: clampStr(m.myDeck, 80),
+    opponent: clampStr(m.opponent, 80),
+    color: clampStr(m.color, 16),
+    position: pos,
+    format: clampFmt(m.format),
+    result: m.result === 'L' ? 'L' : 'W',
+    score: clampStr(m.score, 20),
+    round: clampInt(m.round, 0, 50),
+    mulligan: mul,
+    diceWon: dice,
+    store: clampStr(cleanStoreName(m.store || ''), 60),
+    tournamentId: clampStr(m.tournamentId, 128),
+    event: clampStr(m.event, 80),
+    season: clampStr(normalizeSeason(m.season), 20),
+    special: spec,
+    notes: clampStr(m.notes, 1000),
+    source: clampStr(m.source || 'user', 30),
+    clientCreated: Math.max(0, Number(m.created) || 0),
+  };
+}
+
+function buildArchetypePayload(a, uid) {
+  return {
+    ownerId: uid,
+    name: clampStr(a.name, 80),
+    color: clampStr(a.color, 16),
+    type: clampStr(a.type, 40),
+    notes: clampStr(a.notes, 1000),
+  };
+}
+
+function buildCommunityMemberPayload(m, uid, docId) {
+  const norm = normalizeMemberSnapshot(m);
+  const toDecks = (norm.decks || []).slice(0, 20).map((item) => {
+    if (Array.isArray(item)) {
+      return {
+        name: clampStr(item[0], 80),
+        color: clampStr(item[1], 16),
+        w: clampInt(item[2], 0, 10000),
+        l: clampInt(item[3], 0, 10000),
+        tCount: clampInt(item[4], 0, 1000),
+      };
+    }
+    return {
+      name: clampStr(item?.name, 80),
+      color: clampStr(item?.color, 16),
+      w: clampInt(item?.w, 0, 10000),
+      l: clampInt(item?.l, 0, 10000),
+      tCount: clampInt(item?.tCount, 0, 1000),
+    };
+  });
+  const toOpps = (norm.opps || []).slice(0, 20).map((item) => {
+    if (Array.isArray(item)) {
+      return {
+        name: clampStr(item[0], 80),
+        color: clampStr(item[1], 16),
+        w: clampInt(item[2], 0, 10000),
+        l: clampInt(item[3], 0, 10000),
+      };
+    }
+    return {
+      name: clampStr(item?.name, 80),
+      color: clampStr(item?.color, 16),
+      w: clampInt(item?.w, 0, 10000),
+      l: clampInt(item?.l, 0, 10000),
+    };
+  });
+  const toTourns = (norm.tourns || []).slice(0, 20).map((item) => {
+    if (Array.isArray(item)) {
+      return {
+        name: clampStr(item[0], 80),
+        date: clampStr(item[1], 20),
+        store: clampStr(item[2], 60),
+        fmt: clampFmt(item[3]),
+        w: clampInt(item[4], 0, 50),
+        l: clampInt(item[5], 0, 50),
+        rounds: clampInt(item[6], 0, 50),
+        placement: clampStr(item[7], 40),
+        players: clampInt(item[8], 0, 2000),
+        deck: clampStr(item[9], 80),
+        dropped: Boolean(item[10]),
+      };
+    }
+    return {
+      name: clampStr(item?.name, 80),
+      date: clampStr(item?.date, 20),
+      store: clampStr(item?.store, 60),
+      fmt: clampFmt(item?.fmt),
+      w: clampInt(item?.w, 0, 50),
+      l: clampInt(item?.l, 0, 50),
+      rounds: clampInt(item?.rounds, 0, 50),
+      placement: clampStr(item?.placement, 40),
+      players: clampInt(item?.players, 0, 2000),
+      deck: clampStr(item?.deck, 80),
+      dropped: Boolean(item?.dropped),
+    };
+  });
+  const toRecent = (norm.recent || []).slice(0, 20).map((item) => {
+    if (Array.isArray(item)) {
+      return {
+        date: clampStr(item[0], 20),
+        opponent: clampStr(item[1], 80),
+        color: clampStr(item[2], 16),
+        pos: clampInt(item[3], 0, 2),
+        result: item[4] === 'L' ? 'L' : 'W',
+        store: clampStr(item[5], 60),
+        round: clampInt(item[6], 0, 50),
+        myDeck: clampStr(item[7], 80),
+      };
+    }
+    return {
+      date: clampStr(item?.date, 20),
+      opponent: clampStr(item?.opponent, 80),
+      color: clampStr(item?.color, 16),
+      pos: clampInt(item?.pos, 0, 2),
+      result: item?.result === 'L' ? 'L' : 'W',
+      store: clampStr(item?.store, 60),
+      round: clampInt(item?.round, 0, 50),
+      myDeck: clampStr(item?.myDeck, 80),
+    };
+  });
+  return {
+    ownerId: uid,
+    memberId: clampStr(norm.id || docId, 128),
+    name: clampStr(norm.name || 'Piloto', 60),
+    deck: clampStr(norm.deck, 80),
+    store: clampStr(norm.store, 60),
+    fmt: clampFmt(norm.fmt),
+    season: clampStr(normalizeSeason(norm.season), 20),
+    snapshotTs: Math.max(0, Number(norm.ts) || 0),
+    st: {
+      w: Number(norm.st?.w) || 0,
+      l: Number(norm.st?.l) || 0,
+      n: Number(norm.st?.n) || 0,
+      wr: Number(norm.st?.wr) || 0,
+      fW: Number(norm.st?.fW) || 0,
+      fL: Number(norm.st?.fL) || 0,
+      sW: Number(norm.st?.sW) || 0,
+      sL: Number(norm.st?.sL) || 0,
+      streak: Number(norm.st?.streak) || 0,
+      bestStreak: Number(norm.st?.bestStreak) || 0,
+    },
+    pod: {
+      p1: Number(norm.pod?.p1) || 0,
+      p2: Number(norm.pod?.p2) || 0,
+      p3: Number(norm.pod?.p3) || 0,
+      total: Number(norm.pod?.total) || 0,
+      best: Number(norm.pod?.best) || 0,
+    },
+    decks: toDecks,
+    opps: toOpps,
+    tourns: toTourns,
+    recent: toRecent,
+  };
+}
+
+function hydrateCommunityMember(docId, d) {
+  return normalizeMemberSnapshot({
+    v: 1,
+    id: d.memberId || docId,
+    name: d.name || 'Piloto',
+    deck: d.deck || '',
+    store: d.store || '',
+    fmt: d.fmt || 'BO1',
+    season: d.season || DEFAULT_SEASON,
+    ts: Number(d.snapshotTs) || Date.now(),
+    st: d.st || {},
+    pod: d.pod || {},
+    decks: (d.decks || []).map((x) => Array.isArray(x) ? x : [x.name || '', x.color || '', Number(x.w) || 0, Number(x.l) || 0, Number(x.tCount) || 0]),
+    opps: (d.opps || []).map((x) => Array.isArray(x) ? x : [x.name || '', x.color || '', Number(x.w) || 0, Number(x.l) || 0]),
+    tourns: (d.tourns || []).map((x) => Array.isArray(x) ? x : [x.name || '', x.date || '', x.store || '', x.fmt || 'BO1', Number(x.w) || 0, Number(x.l) || 0, Number(x.rounds) || 0, x.placement || '', Number(x.players) || 0, x.deck || '', x.dropped ? 1 : 0]),
+    recent: (d.recent || []).map((x) => Array.isArray(x) ? x : [x.date || '', x.opponent || '', x.color || '', Number(x.pos) || 1, x.result || 'W', x.store || '', Number(x.round) || 0, x.myDeck || '']),
+  });
+}
+
+function payloadHash(obj) {
+  return JSON.stringify(obj);
+}
+
+function updateCloudUI() {
+  const topBtn = document.getElementById('topbarCloudBtn');
+  if (topBtn) {
+    topBtn.classList.toggle('cloud-on', Boolean(currentUser));
+    topBtn.title = currentUser ? `Nube conectada (${currentUser.displayName || currentUser.email || 'Google'})` : 'Conectar nube con Google';
+  }
+  const stEl = document.getElementById('settingsStorage');
+  if (stEl) stEl.textContent = currentUser ? 'Nube Firebase + Local' : 'Local / Safari';
+
+  const card = document.getElementById('cloudSyncCard');
+  const box = document.getElementById('cloudSyncBox');
+  if (!card || !box) return;
+  card.classList.toggle('connected', Boolean(currentUser));
+
+  if (!currentUser) {
+    box.innerHTML = `
+      <div class="eyebrow">BASE DE DATOS EN LA NUBE</div>
+      <h3 style="margin:8px 0 4px">Sincroniza tus datos con Google</h3>
+      <p class="tiny muted">Guarda tus torneos, partidas y arquetipos automáticamente en tu cuenta privada de Firebase Firestore para abrirlos en cualquier dispositivo.</p>
+      <button type="button" class="primary" style="width:100%;margin-top:8px" onclick="cloudSignIn()">☁ Conectar con Google</button>
+    `;
+    return;
+  }
+
+  const label = currentUser.displayName || currentUser.email || 'Cuenta Google';
+  const syncText = syncBusy ? 'Sincronizando…' : (lastSyncAt ? `Sincronizado ${new Date(lastSyncAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : 'Conectado');
+  box.innerHTML = `
+    <div class="eyebrow" style="color:#8ff3c6">NUBE FIRESTORE ACTIVA</div>
+    <h3 style="margin:8px 0 4px">${esc(label)}</h3>
+    <p class="tiny muted" style="margin-bottom:10px">${esc(syncText)} · Tus cambios se respaldan automáticamente en la nube.</p>
+    <div class="actions" style="margin-top:0">
+      <button type="button" class="primary" onclick="cloudSyncNow()" ${syncBusy ? 'disabled' : ''}>↻ Sincronizar ahora</button>
+      <button type="button" class="secondary" onclick="cloudSignOut()">Cerrar sesión</button>
+    </div>
+  `;
+}
+
+async function ensureParentUserDoc(uid) {
+  const payload = buildProfilePayload(uid);
+  const hash = payloadHash(payload);
+  const userPath = `users/${uid}`;
+  const userRef = doc(db, 'users', uid);
+
+  if (!cloudState.hasProfile) {
+    try {
+      await setDoc(userRef, { ...payload, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+      cloudState.hasProfile = true;
+      cloudState.profileHash = hash;
+    } catch (error) {
+      handleFirestoreError(error, OperationType.CREATE, userPath);
+    }
+  } else if (cloudState.profileHash !== hash) {
+    const { ownerId: _ignored, ...mutableFields } = payload;
+    try {
+      await updateDoc(userRef, { ...mutableFields, updatedAt: serverTimestamp() });
+      cloudState.profileHash = hash;
+    } catch (error) {
+      handleFirestoreError(error, OperationType.UPDATE, userPath);
+    }
+  }
+}
+
+async function commitOperationsInChunks(ops) {
+  const CHUNK_SIZE = 350;
+  for (let i = 0; i < ops.length; i += CHUNK_SIZE) {
+    const slice = ops.slice(i, i + CHUNK_SIZE);
+    const batch = writeBatch(db);
+    for (const op of slice) {
+      if (op.type === OperationType.CREATE) batch.set(op.ref, op.data);
+      else if (op.type === OperationType.UPDATE) batch.update(op.ref, op.data);
+      else if (op.type === OperationType.DELETE) batch.delete(op.ref);
+    }
+    try {
+      await batch.commit();
+    } catch (error) {
+      handleFirestoreError(error, OperationType.WRITE, slice[0]?.path || 'users');
+    }
+  }
+}
+
+async function pushDiffToCloud(uid) {
+  if (!uid || !db) return 0;
+  await ensureParentUserDoc(uid);
+
+  const ops = [];
+  const nextMaps = {
+    tournaments: new Map(cloudState.tournaments),
+    matches: new Map(cloudState.matches),
+    archetypes: new Map(cloudState.archetypes),
+    communityMembers: new Map(cloudState.communityMembers),
+  };
+
+  const syncCollection = (colName, items, idFn, builderFn) => {
+    const prevMap = cloudState[colName];
+    const nextMap = nextMaps[colName];
+    const seen = new Set();
+
+    for (const item of items) {
+      const docId = sanitizeDocId(idFn(item), colName.slice(0, 4));
+      if (item.id && item.id !== docId) item.id = docId;
+      seen.add(docId);
+
+      const payload = builderFn(item, uid, docId);
+      const hash = payloadHash(payload);
+      const path = `users/${uid}/${colName}/${docId}`;
+      const ref = doc(db, 'users', uid, colName, docId);
+
+      if (!prevMap.has(docId)) {
+        ops.push({
+          type: OperationType.CREATE,
+          path,
+          ref,
+          data: { ...payload, createdAt: serverTimestamp(), updatedAt: serverTimestamp() },
+        });
+        nextMap.set(docId, hash);
+      } else if (prevMap.get(docId) !== hash) {
+        const { ownerId: _ignored, ...mutableFields } = payload;
+        ops.push({
+          type: OperationType.UPDATE,
+          path,
+          ref,
+          data: { ...mutableFields, updatedAt: serverTimestamp() },
+        });
+        nextMap.set(docId, hash);
+      }
+    }
+
+    for (const oldId of prevMap.keys()) {
+      if (!seen.has(oldId)) {
+        ops.push({
+          type: OperationType.DELETE,
+          path: `users/${uid}/${colName}/${oldId}`,
+          ref: doc(db, 'users', uid, colName, oldId),
+        });
+        nextMap.delete(oldId);
+      }
+    }
+  };
+
+  syncCollection('tournaments', data.tournaments || [], (t) => t.id, buildTournamentPayload);
+  syncCollection('matches', data.matches || [], (m) => m.id, buildMatchPayload);
+  syncCollection('archetypes', data.archetypes || [], (a) => a.id, buildArchetypePayload);
+  syncCollection(
+    'communityMembers',
+    (normalizeCommunity(data.community).members || []),
+    (m) => m.id,
+    buildCommunityMemberPayload
+  );
+
+  if (ops.length > 0) {
+    await commitOperationsInChunks(ops);
+  }
+
+  cloudState.tournaments = nextMaps.tournaments;
+  cloudState.matches = nextMaps.matches;
+  cloudState.archetypes = nextMaps.archetypes;
+  cloudState.communityMembers = nextMaps.communityMembers;
+  lastSyncAt = Date.now();
+  return ops.length;
+}
+
+async function fetchSubcollection(uid, subName) {
+  const colPath = `users/${uid}/${subName}`;
+  try {
+    const q = query(collection(db, 'users', uid, subName), where('ownerId', '==', uid), limit(500));
+    const snap = await getDocs(q);
+    return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, colPath);
+  }
+}
+
+async function pullAndMergeFromCloud(user, showFeedback = false) {
+  const uid = user.uid;
+  syncBusy = true;
+  updateCloudUI();
+  try {
+    const userPath = `users/${uid}`;
+    let profileSnap;
+    try {
+      profileSnap = await getDoc(doc(db, 'users', uid));
+    } catch (error) {
+      handleFirestoreError(error, OperationType.GET, userPath);
+    }
+
+    const [cloudTourns, cloudMatches, cloudArchs, cloudMembers] = await Promise.all([
+      fetchSubcollection(uid, 'tournaments'),
+      fetchSubcollection(uid, 'matches'),
+      fetchSubcollection(uid, 'archetypes'),
+      fetchSubcollection(uid, 'communityMembers'),
+    ]);
+
+    resetCloudState();
+
+    if (profileSnap.exists()) {
+      const pd = profileSnap.data();
+      cloudState.hasProfile = true;
+      cloudState.profileHash = payloadHash({
+        ownerId: uid,
+        playerId: clampStr(pd.playerId, 64),
+        playerName: clampStr(pd.playerName, 60),
+        mainDeck: clampStr(pd.mainDeck, 80),
+        homeStore: clampStr(pd.homeStore, 60),
+        defaultFormat: clampFmt(pd.defaultFormat),
+        currentSeason: clampStr(normalizeSeason(pd.currentSeason), 20),
+        onboardingDone: Boolean(pd.onboardingDone),
+        onboardingCompletedAt: Math.max(0, Number(pd.onboardingCompletedAt) || 0),
+      });
+    }
+
+    const localTourns = Array.isArray(data.tournaments) ? data.tournaments : [];
+    const localMatches = Array.isArray(data.matches) ? data.matches : [];
+    const localArchs = Array.isArray(data.archetypes) ? data.archetypes : [];
+    const localMembers = normalizeCommunity(data.community).members || [];
+
+    const hasCloudData = cloudState.hasProfile || cloudTourns.length > 0 || cloudMatches.length > 0 || cloudArchs.length > 0 || cloudMembers.length > 0;
+
+    if (!hasCloudData) {
+      await pushDiffToCloud(uid);
+      if (showFeedback) showToast('Datos locales respaldados en la nube');
+    } else {
+      const hydratedTourns = cloudTourns.map((t) => {
+        const obj = {
+          id: t.id,
+          created: Number(t.clientCreated) || Date.now(),
+          name: t.name || 'Local',
+          format: clampFmt(t.format),
+          date: t.date || '',
+          rounds: Number(t.rounds) || 0,
+          wins: Number(t.wins) || 0,
+          losses: Number(t.losses) || 0,
+          placement: t.placement || '',
+          players: Number(t.players) || '',
+          store: t.store || '',
+          deck: t.deck || '',
+          season: normalizeSeason(t.season),
+          notes: t.notes || '',
+          finished: t.finished !== false,
+          dropped: Boolean(t.dropped),
+        };
+        cloudState.tournaments.set(t.id, payloadHash(buildTournamentPayload(obj, uid)));
+        return obj;
+      });
+
+      const hydratedMatches = cloudMatches.map((m) => {
+        const obj = {
+          id: m.id,
+          created: Number(m.clientCreated) || Date.now(),
+          date: m.date || '',
+          myDeck: m.myDeck || '',
+          opponent: m.opponent || '',
+          color: m.color || '',
+          position: m.position || '',
+          format: clampFmt(m.format),
+          result: m.result === 'L' ? 'L' : 'W',
+          score: m.score || '',
+          round: Number(m.round) || 1,
+          mulligan: m.mulligan || '',
+          diceWon: m.diceWon || '',
+          store: m.store || '',
+          tournamentId: m.tournamentId || '',
+          event: m.event || '',
+          season: normalizeSeason(m.season),
+          special: m.special || '',
+          notes: m.notes || '',
+          source: m.source || 'user',
+        };
+        cloudState.matches.set(m.id, payloadHash(buildMatchPayload(obj, uid)));
+        return obj;
+      });
+
+      const hydratedArchs = cloudArchs.map((a) => {
+        const obj = {
+          id: a.id,
+          name: a.name || '',
+          color: a.color || '',
+          type: a.type || '',
+          notes: a.notes || '',
+        };
+        cloudState.archetypes.set(a.id, payloadHash(buildArchetypePayload(obj, uid)));
+        return obj;
+      });
+
+      const hydratedMembers = cloudMembers.map((cm) => {
+        const obj = hydrateCommunityMember(cm.id, cm);
+        cloudState.communityMembers.set(cm.id, payloadHash(buildCommunityMemberPayload(obj, uid, cm.id)));
+        return obj;
+      });
+
+      const localHasHistory = localMatches.length > 0 || localTourns.length > 0;
+      const mergeById = (cloudList, localList) => {
+        const map = new Map(cloudList.map((item) => [item.id, item]));
+        for (const item of localList) {
+          const cid = sanitizeDocId(item.id);
+          if (!map.has(cid)) map.set(cid, { ...item, id: cid });
+        }
+        return Array.from(map.values());
+      };
+
+      const mergedProfile = profileSnap.exists()
+        ? normalizeProfile({ ...data.profile, ...profileSnap.data() })
+        : normalizeProfile(data.profile);
+
+      const mergedTourns = localHasHistory ? mergeById(hydratedTourns, localTourns) : hydratedTourns;
+      const mergedMatches = localHasHistory ? mergeById(hydratedMatches, localMatches) : hydratedMatches;
+      const mergedArchs = hydratedArchs.length > 0
+        ? (localHasHistory ? mergeById(hydratedArchs, localArchs) : hydratedArchs)
+        : localArchs;
+      const mergedMembers = mergeById(hydratedMembers, localMembers);
+
+      data = linkHistoricTournaments({
+        ...data,
+        matches: mergedMatches,
+        tournaments: mergedTourns,
+        archetypes: mergedArchs,
+        profile: mergedProfile,
+        community: normalizeCommunity({ name: data.community?.name, members: mergedMembers }),
+      });
+
+      if (mergedProfile.onboardingDone && document.getElementById('firstRunModal')?.classList.contains('open')) {
+        closeModal('firstRunModal');
+      }
+
+      persist(true);
+      await pushDiffToCloud(uid);
+      if (showFeedback) showToast('Nube sincronizada correctamente');
+    }
+    lastSyncAt = Date.now();
+  } catch (err) {
+    console.error(err);
+    showToast('Error al sincronizar con la nube');
+  } finally {
+    syncBusy = false;
+    updateCloudUI();
+  }
+}
+
+async function testConnection() {
+  try {
+    await getDocFromServer(doc(db, 'test', 'connection'));
+  } catch (error) {
+    if (error instanceof Error && error.message.includes('the client is offline')) {
+      console.error('Please check your Firebase configuration.');
+    }
+  }
+}
+
+async function initFirebase() {
+  try {
+    const res = await fetch('/firebase-applet-config.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const cfg = await res.json();
+    app = initializeApp(cfg);
+    auth = getAuth(app);
+    db = getFirestore(app, cfg.firestoreDatabaseId);
+    googleProvider = new GoogleAuthProvider();
+    testConnection();
+
+    onAuthStateChanged(auth, async (user) => {
+      authReady = true;
+      currentUser = user || null;
+      if (!currentUser) {
+        resetCloudState();
+        lastSyncAt = 0;
+        updateCloudUI();
+        return;
+      }
+      if (!currentUser.emailVerified) {
+        showToast('Verifica el correo de tu cuenta Google para usar la nube');
+        updateCloudUI();
+        return;
+      }
+      await pullAndMergeFromCloud(currentUser, false);
+    });
+  } catch (err) {
+    console.error('Firebase init failed:', err);
+  }
+}
+
+window.SeedCloud = {
+  isSignedIn: () => Boolean(authReady && currentUser && currentUser.emailVerified),
+  renderStatus: () => updateCloudUI(),
+  signIn: async () => {
+    if (!auth || !googleProvider) {
+      showToast('La nube aún se está cargando, intenta de nuevo');
+      return;
+    }
+    try {
+      const cred = await signInWithPopup(auth, googleProvider);
+      if (cred?.user) {
+        currentUser = cred.user;
+        await pullAndMergeFromCloud(cred.user, true);
+      }
+    } catch (err) {
+      const code = String(err?.code || '');
+      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') return;
+      if (code === 'auth/popup-blocked') {
+        showToast('El navegador bloqueó la ventana de Google. Permite pop-ups e intenta otra vez.');
+        return;
+      }
+      console.error('Sign-in error:', err);
+      showToast('No se pudo iniciar sesión con Google');
+    }
+  },
+  signOut: async () => {
+    if (!auth) return;
+    try {
+      clearTimeout(syncTimer);
+      await signOut(auth);
+      resetCloudState();
+      currentUser = null;
+      lastSyncAt = 0;
+      updateCloudUI();
+      showToast('Sesión cerrada · tus datos locales siguen aquí');
+    } catch (err) {
+      console.error('Sign-out error:', err);
+      showToast('No se pudo cerrar sesión');
+    }
+  },
+  scheduleSync: () => {
+    if (!authReady || !currentUser || !currentUser.emailVerified || !db) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(async () => {
+      if (!currentUser || syncBusy) return;
+      syncBusy = true;
+      updateCloudUI();
+      try {
+        await pushDiffToCloud(currentUser.uid);
+      } catch (err) {
+        console.error('Auto-sync error:', err);
+      } finally {
+        syncBusy = false;
+        updateCloudUI();
+      }
+    }, 900);
+  },
+  syncNow: async () => {
+    if (!authReady || !currentUser || !currentUser.emailVerified) {
+      showToast('Inicia sesión con Google primero');
+      return;
+    }
+    await pullAndMergeFromCloud(currentUser, true);
+  },
+};
+
+initFirebase();
 </script>
 </body></html>

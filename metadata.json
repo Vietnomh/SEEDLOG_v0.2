@@ -1,0 +1,6 @@
+{
+  "name": "SEEDLOG",
+  "description": "Registro competitivo personal de Gundam TCG (Tactical Card Log)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

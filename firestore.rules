@@ -1,0 +1,297 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function incoming() {
+      return request.resource.data;
+    }
+    function existing() {
+      return resource.data;
+    }
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+    function isValidStr(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+    function isValidFormat(val) {
+      return val is string && (val == 'BO1' || val == 'BO3' || val == 'BO5');
+    }
+    function hasParentUser(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId)) ||
+        existsAfter(/databases/$(database)/documents/users/$(userId));
+    }
+
+    // Entity Validators
+    function isValidUserProfile(d, userId) {
+      return d.keys().hasAll([
+          'ownerId', 'playerId', 'playerName', 'mainDeck', 'homeStore',
+          'defaultFormat', 'currentSeason', 'onboardingDone',
+          'onboardingCompletedAt', 'createdAt', 'updatedAt'
+        ]) &&
+        d.keys().hasOnly([
+          'ownerId', 'playerId', 'playerName', 'mainDeck', 'homeStore',
+          'defaultFormat', 'currentSeason', 'onboardingDone',
+          'onboardingCompletedAt', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(d.ownerId) &&
+        d.ownerId == request.auth.uid &&
+        d.ownerId == userId &&
+        isValidStr(d.playerId, 64) &&
+        isValidStr(d.playerName, 60) &&
+        isValidStr(d.mainDeck, 80) &&
+        isValidStr(d.homeStore, 60) &&
+        isValidFormat(d.defaultFormat) &&
+        isValidStr(d.currentSeason, 20) &&
+        d.onboardingDone is bool &&
+        d.onboardingCompletedAt is number &&
+        d.onboardingCompletedAt >= 0 &&
+        d.createdAt is timestamp &&
+        d.updatedAt is timestamp;
+    }
+
+    function isValidTournament(d, userId) {
+      return d.keys().hasAll([
+          'ownerId', 'name', 'format', 'date', 'rounds', 'wins', 'losses',
+          'placement', 'players', 'store', 'deck', 'season', 'notes',
+          'finished', 'dropped', 'clientCreated', 'createdAt', 'updatedAt'
+        ]) &&
+        d.keys().hasOnly([
+          'ownerId', 'name', 'format', 'date', 'rounds', 'wins', 'losses',
+          'placement', 'players', 'store', 'deck', 'season', 'notes',
+          'finished', 'dropped', 'clientCreated', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(d.ownerId) &&
+        d.ownerId == request.auth.uid &&
+        d.ownerId == userId &&
+        isValidStr(d.name, 80) &&
+        isValidFormat(d.format) &&
+        isValidStr(d.date, 20) &&
+        d.rounds is number && d.rounds >= 0 && d.rounds <= 50 &&
+        d.wins is number && d.wins >= 0 && d.wins <= 50 &&
+        d.losses is number && d.losses >= 0 && d.losses <= 50 &&
+        isValidStr(d.placement, 40) &&
+        d.players is number && d.players >= 0 && d.players <= 2000 &&
+        isValidStr(d.store, 60) &&
+        isValidStr(d.deck, 80) &&
+        isValidStr(d.season, 20) &&
+        isValidStr(d.notes, 1000) &&
+        d.finished is bool &&
+        d.dropped is bool &&
+        d.clientCreated is number && d.clientCreated >= 0 &&
+        d.createdAt is timestamp &&
+        d.updatedAt is timestamp;
+    }
+
+    function isValidMatch(d, userId) {
+      return d.keys().hasAll([
+          'ownerId', 'date', 'myDeck', 'opponent', 'color', 'position',
+          'format', 'result', 'score', 'round', 'mulligan', 'diceWon',
+          'store', 'tournamentId', 'event', 'season', 'special',
+          'notes', 'source', 'clientCreated', 'createdAt', 'updatedAt'
+        ]) &&
+        d.keys().hasOnly([
+          'ownerId', 'date', 'myDeck', 'opponent', 'color', 'position',
+          'format', 'result', 'score', 'round', 'mulligan', 'diceWon',
+          'store', 'tournamentId', 'event', 'season', 'special',
+          'notes', 'source', 'clientCreated', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(d.ownerId) &&
+        d.ownerId == request.auth.uid &&
+        d.ownerId == userId &&
+        isValidStr(d.date, 20) &&
+        isValidStr(d.myDeck, 80) &&
+        isValidStr(d.opponent, 80) &&
+        isValidStr(d.color, 16) &&
+        (d.position == '' || d.position == 'first' || d.position == 'second') &&
+        isValidFormat(d.format) &&
+        (d.result == 'W' || d.result == 'L') &&
+        isValidStr(d.score, 20) &&
+        d.round is number && d.round >= 0 && d.round <= 50 &&
+        (d.mulligan == '' || d.mulligan == 'yes' || d.mulligan == 'no') &&
+        (d.diceWon == '' || d.diceWon == 'yes' || d.diceWon == 'no') &&
+        isValidStr(d.store, 60) &&
+        isValidStr(d.tournamentId, 128) &&
+        isValidStr(d.event, 80) &&
+        isValidStr(d.season, 20) &&
+        (d.special == '' || d.special == 'BYE' || d.special == 'NO_SHOW') &&
+        isValidStr(d.notes, 1000) &&
+        isValidStr(d.source, 30) &&
+        d.clientCreated is number && d.clientCreated >= 0 &&
+        d.createdAt is timestamp &&
+        d.updatedAt is timestamp;
+    }
+
+    function isValidArchetype(d, userId) {
+      return d.keys().hasAll([
+          'ownerId', 'name', 'color', 'type', 'notes', 'createdAt', 'updatedAt'
+        ]) &&
+        d.keys().hasOnly([
+          'ownerId', 'name', 'color', 'type', 'notes', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(d.ownerId) &&
+        d.ownerId == request.auth.uid &&
+        d.ownerId == userId &&
+        isValidStr(d.name, 80) &&
+        isValidStr(d.color, 16) &&
+        isValidStr(d.type, 40) &&
+        isValidStr(d.notes, 1000) &&
+        d.createdAt is timestamp &&
+        d.updatedAt is timestamp;
+    }
+
+    function isValidBoundedMapList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is map);
+    }
+
+    function isValidCommunityMember(d, userId) {
+      return d.keys().hasAll([
+          'ownerId', 'memberId', 'name', 'deck', 'store', 'fmt', 'season',
+          'snapshotTs', 'st', 'pod', 'decks', 'opps', 'tourns', 'recent',
+          'createdAt', 'updatedAt'
+        ]) &&
+        d.keys().hasOnly([
+          'ownerId', 'memberId', 'name', 'deck', 'store', 'fmt', 'season',
+          'snapshotTs', 'st', 'pod', 'decks', 'opps', 'tourns', 'recent',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(d.ownerId) &&
+        d.ownerId == request.auth.uid &&
+        d.ownerId == userId &&
+        isValidStr(d.memberId, 128) &&
+        isValidStr(d.name, 60) &&
+        isValidStr(d.deck, 80) &&
+        isValidStr(d.store, 60) &&
+        isValidFormat(d.fmt) &&
+        isValidStr(d.season, 20) &&
+        d.snapshotTs is number && d.snapshotTs >= 0 &&
+        d.st is map && d.st.keys().size() <= 12 &&
+        d.pod is map && d.pod.keys().size() <= 8 &&
+        isValidBoundedMapList(d.decks, 20) &&
+        isValidBoundedMapList(d.opps, 20) &&
+        isValidBoundedMapList(d.tourns, 20) &&
+        isValidBoundedMapList(d.recent, 20) &&
+        d.createdAt is timestamp &&
+        d.updatedAt is timestamp;
+    }
+
+    // Pilot Profile & Subcollections
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId) && (resource == null || existing().ownerId == request.auth.uid);
+      allow list: if false;
+      allow create: if isValidId(userId) && isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'playerId', 'playerName', 'mainDeck', 'homeStore',
+          'defaultFormat', 'currentSeason', 'onboardingDone',
+          'onboardingCompletedAt', 'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isOwner(userId) && (resource == null || existing().ownerId == request.auth.uid);
+
+      match /tournaments/{tournamentId} {
+        allow get: if isValidId(userId) && isValidId(tournamentId) && isOwner(userId) && (resource == null || existing().ownerId == request.auth.uid);
+        allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(tournamentId) && isOwner(userId) &&
+          isValidTournament(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          hasParentUser(userId);
+        allow update: if isValidId(userId) && isValidId(tournamentId) && isOwner(userId) &&
+          isValidTournament(incoming(), userId) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'format', 'date', 'rounds', 'wins', 'losses',
+            'placement', 'players', 'store', 'deck', 'season', 'notes',
+            'finished', 'dropped', 'clientCreated', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(tournamentId) && isOwner(userId) && (resource == null || existing().ownerId == request.auth.uid);
+      }
+
+      match /matches/{matchId} {
+        allow get: if isValidId(userId) && isValidId(matchId) && isOwner(userId) && (resource == null || existing().ownerId == request.auth.uid);
+        allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(matchId) && isOwner(userId) &&
+          isValidMatch(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          hasParentUser(userId);
+        allow update: if isValidId(userId) && isValidId(matchId) && isOwner(userId) &&
+          isValidMatch(incoming(), userId) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'date', 'myDeck', 'opponent', 'color', 'position',
+            'format', 'result', 'score', 'round', 'mulligan', 'diceWon',
+            'store', 'tournamentId', 'event', 'season', 'special',
+            'notes', 'source', 'clientCreated', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(matchId) && isOwner(userId) && (resource == null || existing().ownerId == request.auth.uid);
+      }
+
+      match /archetypes/{archetypeId} {
+        allow get: if isValidId(userId) && isValidId(archetypeId) && isOwner(userId) && (resource == null || existing().ownerId == request.auth.uid);
+        allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(archetypeId) && isOwner(userId) &&
+          isValidArchetype(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          hasParentUser(userId);
+        allow update: if isValidId(userId) && isValidId(archetypeId) && isOwner(userId) &&
+          isValidArchetype(incoming(), userId) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'color', 'type', 'notes', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(archetypeId) && isOwner(userId) && (resource == null || existing().ownerId == request.auth.uid);
+      }
+
+      match /communityMembers/{memberId} {
+        allow get: if isValidId(userId) && isValidId(memberId) && isOwner(userId) && (resource == null || existing().ownerId == request.auth.uid);
+        allow list: if isValidId(userId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(memberId) && isOwner(userId) &&
+          isValidCommunityMember(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          hasParentUser(userId);
+        allow update: if isValidId(userId) && isValidId(memberId) && isOwner(userId) &&
+          isValidCommunityMember(incoming(), userId) &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'memberId', 'name', 'deck', 'store', 'fmt', 'season',
+            'snapshotTs', 'st', 'pod', 'decks', 'opps', 'tourns', 'recent',
+            'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(memberId) && isOwner(userId) && (resource == null || existing().ownerId == request.auth.uid);
+      }
+    }
+  }
+}
